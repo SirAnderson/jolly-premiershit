@@ -510,13 +510,11 @@ a.match__score--link:hover {
 }
 .rowhead span { font-weight: 450; color: var(--ink-3); font-size: 0.75rem; }
 
-.note {
+/* elenco dei rigoristi in coda al tabellino: testo, non un pannello */
+.rigoristi {
+  margin: 0 1rem 1rem;
   font-size: var(--step--1);
   color: var(--ink-2);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 0.6rem 0.75rem;
 }
 
 .empty { padding: 2.5rem 1rem; text-align: center; color: var(--ink-2); }

@@ -184,15 +184,9 @@ for (const s of index) {
 for (const t of alltime.values()) {
   if (!palmares.has(t.nome)) palmares.set(t.nome, { nome: t.nome, exNomi: t.exNomi, per: {}, totale: 0 });
 }
-const palmaresRows = [...palmares.values()]
-  .map((t) => ({ ...t, stagioni: alltime.get(t.nome)?.stagioni ?? null }))
-  .sort((a, b) => b.totale - a.totale ||
-    (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
-    a.nome.localeCompare(b.nome, 'it'));
-
 // Albo storico: piazzamenti registrati nei backup per stagioni che non sono in
-// archivio (la lega esisteva prima). Nomi di squadra e competizioni sono quelli
-// dell'epoca, quindi restano separati dal palmares moderno: nessuna fusione.
+// archivio (la lega esisteva prima). I nomi sono quelli dell'epoca; entrano nel
+// palmares solo se franchigie.json li riconduce a una squadra di oggi.
 const annoMinArchivio = Math.min(...index.map((s) => annoInizio(s)).filter(Boolean));
 const storicoMap = new Map();
 for (const s of index) {
@@ -202,15 +196,51 @@ for (const s of index) {
     storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
   }
 }
-const storico = [...storicoMap.values()].sort((a, b) => b.anno - a.anno || a.competizione.localeCompare(b.competizione) || a.posizione - b.posizione);
+// Una squadra dell'era pre-archivio si riconduce a una di oggi tramite
+// franchigie.json oppure, banalmente, perché porta lo stesso nome.
+const nomiOdierni = new Set([...alltime.keys()]);
+const franchigiaStorica = (nome) => aliasMap.get(nome) ?? (nomiOdierni.has(nome) ? nome : null);
+
+const storico = [...storicoMap.values()]
+  .map((r) => ({ ...r, franchigia: franchigiaStorica(r.squadra) }))
+  .sort((a, b) => b.anno - a.anno || a.competizione.localeCompare(b.competizione) || a.posizione - b.posizione);
 const storicoVittorie = new Map();
 for (const r of storico.filter((x) => x.posizione === 1)) {
-  const t = storicoVittorie.get(r.squadra) ?? { squadra: r.squadra, per: {}, totale: 0 };
-  // Nei primi anni si giocavano due stagioni per anno solare: va indicata.
+  const t = storicoVittorie.get(r.squadra) ?? { squadra: r.squadra, franchigia: r.franchigia, per: {}, totale: 0 };
+  // Solo l'anno: il campo `stagione` dell'albo è il contatore delle stagioni
+  // della lega (2009 = 1 … 2014 = 6), non un secondo campionato nello stesso anno.
   (t.per[r.competizione] ??= []).push({ anno: r.anno, stagione: r.stagione });
   t.totale++;
   storicoVittorie.set(r.squadra, t);
 }
+
+// I titoli pre-archivio entrano nel palmares quando franchigie.json li riconduce
+// a una squadra di oggi. Quelli non ricondotti restano col nome dell'epoca.
+for (const r of storico.filter((x) => x.posizione === 1)) {
+  const k = r.franchigia ?? r.squadra;
+  if (!ordineComp.includes(r.competizione)) ordineComp.push(r.competizione);
+  const t = palmares.get(k) ?? { nome: k, exNomi: [], per: {}, totale: 0 };
+  if (r.squadra !== k && !t.exNomi.includes(r.squadra)) t.exNomi.push(r.squadra);
+  (t.per[r.competizione] ??= []).push({
+    anno: String(r.anno),
+    come: r.squadra,
+    dettaglio: r.punti ? `${r.punti} pt` : '',
+    preArchivio: true,
+  });
+  t.totale++;
+  palmares.set(k, t);
+}
+for (const t of palmares.values()) {
+  for (const comp of Object.keys(t.per)) {
+    // Prima le annate recenti: gli anni pre-archivio sono numeri secchi.
+    t.per[comp].sort((a, b) => String(b.anno).localeCompare(String(a.anno), 'it'));
+  }
+}
+const palmaresRows = [...palmares.values()]
+  .map((t) => ({ ...t, stagioni: alltime.get(t.nome)?.stagioni ?? null }))
+  .sort((a, b) => b.totale - a.totale ||
+    (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
+    a.nome.localeCompare(b.nome, 'it'));
 
 const allTimeRows = [...alltime.values()].map((t) => ({
   ...t,
@@ -230,6 +260,17 @@ fs.writeFileSync(
     palmares: { competizioni: ordineComp, righe: palmaresRows },
     storico: {
       finoAl: annoMinArchivio ? annoMinArchivio - 1 : null,
+      // Vincitori raggruppati per stagione, per completare l'albo d'oro.
+      righe: (() => {
+        const per = new Map();
+        for (const r of storico.filter((x) => x.posizione === 1)) {
+          const k = `${r.anno}|${r.stagione}`;
+          const riga = per.get(k) ?? { anno: r.anno, stagione: r.stagione, per: {} };
+          riga.per[r.competizione] = { squadra: r.squadra, franchigia: r.franchigia, punti: r.punti };
+          per.set(k, riga);
+        }
+        return [...per.values()].sort((a, b) => b.anno - a.anno || b.stagione - a.stagione);
+      })(),
       vittorie: [...storicoVittorie.values()].sort((a, b) => b.totale - a.totale || a.squadra.localeCompare(b.squadra, 'it')),
       competizioni: [...new Set(storico.filter((r) => r.posizione === 1).map((r) => r.competizione))].sort(),
       piazzamenti: storico,

@@ -50,6 +50,14 @@ su tutte le celle numeriche, così le colonne restano allineate.
 - Ogni controllo ha default, hover, focus-visible e disabled. Skeleton al primo
   caricamento, stati vuoti che spiegano cosa fare.
 
+## Cosa non c'è
+
+Niente pannelli di spiegazione: come un dato è calcolato o da dove arriva sta nel README,
+non nell'interfaccia. Le informazioni che servono a leggere una tabella vivono nei `title`
+delle intestazioni, nelle etichette di gruppo e nei sottotitoli delle sezioni. I caveat che
+riguardano la correttezza di una singola riga (undici non ricostruiti, voti assenti) stanno
+dentro la riga o il pannello che riguardano, non in una nota a fondo pagina.
+
 ## Motion
 
 150–200 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Solo cambio vista (dissolvenza di 3px) e

@@ -1,15 +1,15 @@
 {
- "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per albo d'oro, palmares e classifica all-time: le pagine di stagione mostrano sempre il nome dell'epoca. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Il builder rifiuta un'unione se i nomi coinvolti compaiono nella stessa stagione. Modifica e rilancia 'node tools/build.mjs'.",
+ "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per albo d'oro, palmares e classifica all-time: le pagine di stagione mostrano sempre il nome dell'epoca. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Include anche i nomi dell'era pre-archivio (2005-2014), che compaiono solo nell'albo d'oro interno ai backup. Il builder rifiuta un'unione se i nomi coinvolti compaiono nella stessa stagione. Modifica e rilancia 'node tools/build.mjs'.",
  "unioni": [
   {
    "franchigia": "ChinaGhebber",
-   "nomi": ["ChinaGabber", "ChinaGhebber"],
-   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico"
+   "nomi": ["Shanga Ghebber", "ChinaGabber", "ChinaGhebber"],
+   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico. Shanga Ghebber e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Arro-Gandhi",
-   "nomi": ["The Animals", "Arro-Gandhi"],
-   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia"
+   "nomi": ["Animal Friends", "The Animals", "Arro-Gandhi"],
+   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia; Animal Friends e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Albanian Sniper",
@@ -23,13 +23,13 @@
   },
   {
    "franchigia": "Top Team",
-   "nomi": ["RC Auto", "Top Team"],
-   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky in entrambe"
+   "nomi": ["Seven Heaven", "RC Auto", "Top Team"],
+   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky; Seven Heaven e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Hellfire F.C.",
-   "nomi": ["Real Colizzati", "Hellfire F.C."],
-   "motivo": "indicato dagli allenatori della lega; consecutive (fino al 2021/22 e dal 2022/23), mai nella stessa stagione"
+   "nomi": ["L'Invincibile Armada", "Real Colizzati", "Hellfire F.C."],
+   "motivo": "indicato dagli allenatori della lega: L'Invincibile Armada nell'era pre-archivio, poi Real Colizzati fino al 2021/22 e Hellfire F.C. dal 2022/23"
   },
   {
    "franchigia": "Mappet",
@@ -37,6 +37,7 @@
    "motivo": "tre nomi consecutivi (2015/16, 2016-18, 2018/19), allenatore Pierini in tutti"
   }
  ],
+ "_noteEraPreArchivio": "Boomerang (Campionato 2010) e Inchinatevi allo Shogun Mitsokunimito (Coppa Jolly 2013) non sono stati ricondotti a nessuna squadra di oggi: restano nel palmares col nome dell'epoca. Duilio, Grande Fratello e I Cugini compaiono nell'albo senza titoli.",
  "candidatiIncerti": [
   {
    "nomi": ["New Day", "Acqua Brillante"],

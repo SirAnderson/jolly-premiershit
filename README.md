@@ -124,10 +124,16 @@ Scelte che vale la pena conoscere:
 - **Rigori.** Nelle fasi a eliminazione diretta i gol dei rigori si sommano al risultato:
   la finale di Coppa 2022/23, Arro-Gandhi 9-8, sono 2 gol da 74 fantapunti più 7 rigori
   contro 2 gol da 72,5 più 6. Il tabellino mostra i rigoristi e i loro voti.
-- **Palmarès storico.** Gli export `fcm` contengono un albo d'oro interno con i
-  piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Viene
-  mostrato in fondo alla pagina Palmarès, con i nomi di squadre e competizioni dell'epoca e
-  **senza** fusioni con quelli di oggi: le due tabelle non si sommano.
+- **Era pre-archivio.** Gli export `fcm` contengono un albo d'oro interno con i
+  piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Quei
+  titoli entrano nel palmarès e nell'albo d'oro quando `franchigie.json` riconduce il nome
+  dell'epoca a una squadra di oggi (Seven Heaven → Top Team, Shanga Ghebber → ChinaGhebber,
+  Animal Friends → Arro-Gandhi, L'Invincibile Armada → Hellfire F.C.), altrimenti restano
+  col nome dell'epoca (Boomerang, Inchinatevi allo Shogun Mitsokunimito). Nel palmarès gli
+  anni pre-archivio sono numeri secchi (`2013`) contro le annate dell'archivio (`2013/14`).
+  Attenzione: nell'albo interno il campo `stagione` è il contatore delle stagioni della
+  lega (2009 = 1 … 2014 = 6), **non** un secondo campionato nello stesso anno, quindi non
+  va mostrato come tale.
 - **Numero di stagione.** Nei backup 2020/21 e 2021/22 il campo `stagione` vale 12 in
   entrambi (errore nell'export originale). Ordinamenti e identificatori usano l'annata,
   che è univoca.

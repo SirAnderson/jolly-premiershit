@@ -231,7 +231,6 @@ function recordPanels(cur) {
       ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSub)} di fantamedia${conBase ? ` · ${f2.format(culo.mediaSubBase)} di media punti` : ''}`) : ''}
       ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSub)} di fantamedia${sfiga.mediaSubBase ? ` · ${f2.format(sfiga.mediaSubBase)} di media punti` : ''}`) : ''}
     </dl>
-    <p class="note" style="margin-top:0.75rem">Media dei punteggi realizzati dagli avversari incontrati: più è bassa, più li hai trovati in giornata scarsa. Il primato si legge sui fantapunti, quelli che decidono i gol; la media senza modificatore è riportata a fianco.</p>
     </div>
   </div>`;
 }
@@ -304,13 +303,13 @@ function viewCalendario(s) {
     <div>
       <h2>${sq ? h(s.squadre.find((t) => t.id === Number(sq))?.nome ?? '') : label ? `${h(gLabel(label))} giornata` : `Giornata ${gio}`}</h2>
       <p>${sq
-        ? `tutte le partite di ${h(comps.find((c) => c.id === compId)?.nome ?? '')} · ${mostrati.filter((m) => !m.riposo).length} incontri`
+        ? `tutte le partite di ${h(comps.find((c) => c.id === compId)?.nome ?? '')} · ${mostrati.filter((m) => !m.riposo).length} incontri${
+            mostrati.filter((m) => m.riposo).length ? ` · ${mostrati.filter((m) => m.riposo).length} turni di riposo` : ''}`
         : `${h(comps.find((c) => c.id === compId)?.nome ?? '')} · corrisponde alla ${gio}ª giornata di Serie A`}</p>
     </div>
   </div>
 
-  ${sq ? matchTableSquadra(mostrati, Number(sq)) : matchList(mostrati, true)}
-  ${mostrati.some((m) => /final/i.test(m.girone)) ? `<p class="note" style="margin-top:0.75rem">Nelle fasi a eliminazione diretta il punteggio può comprendere i calci di rigore: in caso di parità vince chi segna più penalty, quindi il risultato non sempre rispecchia i fantapunti.</p>` : ''}`;
+  ${sq ? matchTableSquadra(mostrati, Number(sq)) : matchList(mostrati, true)}`;
 }
 
 function matchList(matches, showGirone) {
@@ -382,7 +381,7 @@ function matchTableSquadra(matches, sqId) {
     { key: 'diff', label: 'Δ', get: (r) => (r.fp ?? 0) - (r.fpAvv ?? 0), html: (r) => { const d = (r.fp ?? 0) - (r.fpAvv ?? 0); return `<span class="${d > 0 ? 'res V' : d < 0 ? 'res P' : 'dim'}">${d > 0 ? '+' : ''}${f1.format(d)}</span>`; } },
     { key: 'gioSA', label: 'Serie A', get: (r) => r.gio, dec: 0, hide: true, title: 'Giornata di Serie A corrispondente' },
   ];
-  return table(cols, rows, { id: 'squadra' }) + (riposi ? `<p class="note" style="margin-top:0.5rem">${riposi} turno${riposi > 1 ? 'i' : ''} di riposo in questa competizione.</p>` : '');
+  return table(cols, rows, { id: 'squadra' });
 }
 
 /* --------------------------------------------------------------------- rose */
@@ -444,9 +443,7 @@ function viewRose(s) {
     <div class="panel panel--flush" style="margin-bottom:0.75rem">
       <div class="rowhead">${RUOLI[g.ruolo]}<span>${g.players.length}${g.players.some((p) => p.costo) ? ` · ${f0.format(g.players.reduce((a, p) => a + (p.costo ?? 0), 0))} crediti` : ''}</span></div>
       ${table(cols(g.ruolo), g.players, { id: `rosa-${g.ruolo}` })}
-    </div>`).join('') : emptyState('Nessun risultato', `Nessun giocatore corrisponde a “${state.params.get('q')}”.`)}
-
-  <p class="note">Statistiche di rendimento da <code>fmsQueryQ1.js</code> (stagione intera di Serie A, non solo le giornate in cui il giocatore è stato schierato). Le voci fra graffe — serie minore, serie estera, eliminata — sono giocatori usciti dalla Serie A durante l'anno.</p>`;
+    </div>`).join('') : emptyState('Nessun risultato', `Nessun giocatore corrisponde a “${state.params.get('q')}”.`)}`;
 }
 
 /* -------------------------------------------------------------- statistiche */
@@ -525,8 +522,7 @@ function viewStatistiche(s) {
     { key: 'ris', label: 'Risultato', sortable: false, html: (r) => `<b>${r.golCasa}–${r.golOspite}</b>` },
     { key: 'ospite', label: 'Ospite', l: true, html: (r) => `<b>${h(r.ospite)}</b> <span class="dim" title="fantapunti">${f1.format(r.fpOspite)}</span>` },
     { key: 'scarto', label: 'Scarto', get: (r) => Math.abs(r.golCasa - r.golOspite), dec: 0 },
-  ], s.statistiche.risultatiLarghi, { id: 'larghi' })}
-  <p class="note" style="margin-top:0.5rem">I numeri accanto alle squadre sono i fantapunti, quelli col modificatore, gli stessi da cui derivano i gol.</p>`;
+  ], s.statistiche.risultatiLarghi, { id: 'larghi' })}`;
 }
 
 /* ---------------------------------------------------------------- partita */
@@ -572,8 +568,7 @@ async function viewPartita(s) {
     { t: perSquadra(m.ospiteId), nome: m.ospite, dove: 'Fuori', fp: m.fpOspite, punti: m.fpBaseOspite, gol: m.golOspite },
   ].filter((b) => b.t);
 
-  return intestazione + `<div class="grid grid--2">${blocchi.map(bloccoSquadra).join('')}</div>
-  <p class="note" style="margin-top:0.75rem">Il <b>parziale</b> è la somma dei fantavoti degli undici che hanno contato: è il punteggio <b>senza modificatore</b>. Sommando fattore campo e modificatori si ottiene il <b>totale fanta</b>, quello che genera i gol.</p>`;
+  return intestazione + `<div class="grid grid--2">${blocchi.map(bloccoSquadra).join('')}</div>`;
 }
 
 function bloccoSquadra(b) {
@@ -613,11 +608,10 @@ function bloccoSquadra(b) {
 
   return `
   <div class="panel panel--flush">
-    <div class="rowhead">${h(b.nome)} <span>${h(b.dove)} · ${b.gol} gol</span></div>
+    <div class="rowhead">${h(b.nome)} <span>${h(b.dove)} · ${b.gol} gol${!t.senzaVoti && !t.ricostruito ? ' · undici non ricostruiti' : ''}</span></div>
     ${t.senzaVoti
       ? `<div class="empty"><b>Voti non presenti nel backup</b>Di questa partita restano solo i totali di squadra.</div>`
       : `${table(cols, titolari.length ? titolari : t.giocatori, { id: `part-${t.squadraId}-a` })}
-         ${!t.ricostruito ? `<p class="note" style="margin:0.5rem 0.75rem">Non è stato possibile stabilire con certezza quali undici hanno contato: la somma dei fantavoti non coincide col parziale dichiarato. Qui sono elencati tutti i convocati.</p>` : ''}
          ${titolari.length && altri.length ? `
            <details>
              <summary>Panchina e non utilizzati · ${altri.length}</summary>
@@ -630,8 +624,7 @@ function bloccoSquadra(b) {
       <dt>Gol</dt><dd class="strong">${t.gol}</dd>
       ${t.rigori ? `<dt>Calci di rigore</dt><dd class="strong">${t.rigori.gol}</dd>` : ''}
     </dl>
-    ${t.rigori ? `<p class="note" style="margin:0 1rem 1rem">Rigoristi: ${h(t.rigori.lista.map((nome, i) => `${nome} (${t.rigori.voti[i] ?? 'sv'})`).join(', '))}</p>` : ''}
-    ${!t.senzaVoti && titolari.length ? `<p class="note" style="margin:0 1rem 1rem">${titolari.length} giocatori conteggiati, somma ${f1.format(somma)}.</p>` : ''}
+    ${t.rigori ? `<p class="rigoristi">Rigoristi: ${h(t.rigori.lista.map((nome, i) => `${nome} (${t.rigori.voti[i] ?? 'sv'})`).join(', '))}</p>` : ''}
   </div>`;
 }
 
@@ -642,6 +635,11 @@ function viewPalmares() {
   const p = idx.palmares ?? { competizioni: [], righe: [] };
   if (!p.righe.length) return emptyState('Palmarès vuoto', 'Nessun titolo nelle stagioni in archivio.');
 
+  // Gli anni pre-archivio sono numeri secchi (2013) contro le annate (2013/14):
+  // già distinguibili, e resi più tenui perché vengono dall'albo interno.
+  const anniHtml = (v) => (v ?? [])
+    .map((x) => (x.preArchivio ? `<span class="dim" title="prima dell'archivio, come ${h(x.come)}">${h(x.anno)}</span>` : h(x.anno)))
+    .join(', ');
   const anni = (v) => (v ?? []).map((x) => x.anno).join(', ');
   const cols = [
     { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
@@ -659,7 +657,7 @@ function viewPalmares() {
       html: (r) => {
         const v = r.per[c];
         if (!v?.length) return '<span class="dim">·</span>';
-        return `<b title="${h(anni(v))}">${v.length}</b> <span class="dim hide-sm">${h(anni(v))}</span>`;
+        return `<b title="${h(anni(v))}">${v.length}</b> <span class="hide-sm">${anniHtml(v)}</span>`;
       },
     })),
     { key: 'stagioni', label: 'Stagioni', title: 'Stagioni di campionato disputate', dec: 0, cls: 'sep' },
@@ -674,6 +672,12 @@ function viewPalmares() {
   const storicoCols = st?.vittorie?.length ? [
     { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
     { key: 'squadra', label: 'Squadra dell’epoca', l: true, sticky: true, html: (r) => `<b>${h(r.squadra)}</b>` },
+    {
+      key: 'franchigia', label: 'Oggi', l: true,
+      html: (r) => (r.franchigia
+        ? (r.franchigia === r.squadra ? '<span class="dim">stesso nome</span>' : h(r.franchigia))
+        : '<span class="dim">non più in lega</span>'),
+    },
     { key: 'totale', label: 'Titoli', cls: 'strong', html: (r) => `<span class="chip chip--gold">${r.totale}</span>` },
     ...st.competizioni.map((c) => ({
       key: 'st-' + c, label: c, title: c, cls: 'sep',
@@ -681,8 +685,7 @@ function viewPalmares() {
       html: (r) => {
         const v = r.per[c];
         if (!v?.length) return '<span class="dim">·</span>';
-        const et = v.map((x) => (x.stagione > 1 ? `${x.anno} (${x.stagione}ª)` : String(x.anno))).join(', ');
-        return `<b>${v.length}</b> <span class="dim hide-sm">${h(et)}</span>`;
+        return `<b>${v.length}</b> <span class="dim hide-sm">${h(v.map((x) => x.anno).join(', '))}</span>`;
       },
     })),
   ] : null;
@@ -695,11 +698,9 @@ function viewPalmares() {
     </div>
   </div>
   ${table(cols, p.righe, { id: 'palmares', rowClass: (r) => (r.totale ? '' : 'dim') })}
-  ${(idx.franchigie ?? []).length ? `<p class="note" style="margin-top:0.5rem">Le squadre che hanno cambiato nome contano come un'unica franchigia: ${h(idx.franchigie.map((f) => f.nomi.join(' = ')).join(' · '))}. Nelle pagine di stagione resta il nome dell'epoca. La mappa è in <code>franchigie.json</code>.</p>` : ''}
 
   ${storicoCols ? `
     <h3 style="margin:1.5rem 0 0.5rem">Prima dell'archivio${st.finoAl ? ` · fino al ${st.finoAl}` : ''}</h3>
-    <p class="note" style="margin-bottom:0.5rem">Titoli registrati nell'albo d'oro dentro i backup, per stagioni di cui non esiste un backup completo. Nomi di squadre e competizioni sono quelli dell'epoca e <b>non</b> vengono uniti con quelli di oggi: le due tabelle non si sommano.</p>
     ${table(storicoCols, st.vittorie, { id: 'palmares-storico' })}` : ''}`;
 }
 
@@ -707,15 +708,35 @@ function viewPalmares() {
 
 function viewAlbo() {
   const idx = state.index;
-  const comps = [...new Set(idx.stagioni.flatMap((s) => (s.albo ?? []).map((a) => a.competizione)))];
+  const st = idx.storico ?? {};
+  // Le stagioni in archivio, poi quelle dell'era precedente ricavate dall'albo
+  // interno ai backup: colonne unite, righe in continuità.
+  const comps = [...new Set([
+    ...idx.stagioni.flatMap((s) => (s.albo ?? []).map((a) => a.competizione)),
+    ...(st.righe ?? []).flatMap((r) => Object.keys(r.per)),
+  ])];
 
-  const righeAlbo = idx.stagioni.map((s) => ({
-    anno: s.anno, stagione: s.stagione, id: s.id,
-    per: Object.fromEntries((s.albo ?? []).map((a) => [a.competizione, a])),
-  }));
+  const righeAlbo = [
+    ...idx.stagioni.map((s) => ({
+      anno: s.anno, stagione: s.stagione, id: s.id, pre: false,
+      per: Object.fromEntries((s.albo ?? []).map((a) => [a.competizione, a])),
+    })),
+    ...(st.righe ?? []).map((r) => ({
+      anno: String(r.anno), stagione: r.stagione, id: null, pre: true,
+      per: Object.fromEntries(Object.entries(r.per).map(([c, v]) => [c, {
+        vincitore: v.squadra,
+        dettaglio: v.franchigia && v.franchigia !== v.squadra ? `oggi ${v.franchigia}` : (v.punti ? `${v.punti} pt` : ''),
+      }])),
+    })),
+  ];
 
   const alboCols = [
-    { key: 'anno', label: 'Stagione', l: true, sticky: true, html: (r) => `<a href="#/${encodeURIComponent(r.id)}/classifica"><b>${h(r.anno ?? r.id)}</b></a>` },
+    {
+      key: 'anno', label: 'Stagione', l: true, sticky: true,
+      html: (r) => (r.pre
+        ? `<b class="dim" title="prima dell'archivio: nessun backup completo">${h(r.anno)}</b>`
+        : `<a href="#/${encodeURIComponent(r.id)}/classifica"><b>${h(r.anno ?? r.id)}</b></a>`),
+    },
     ...comps.map((c) => ({
       key: c, label: c, l: true, sortable: false,
       get: (r) => r.per[c]?.vincitore ?? '',
@@ -752,13 +773,13 @@ function viewAlbo() {
   <div class="viewhead">
     <div>
       <h2>Albo d'oro</h2>
-      <p>${idx.stagioni.length} stagioni in archivio${idx.stagioni.length ? ` · dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}` : ''}</p>
+      <p>${idx.stagioni.length} stagioni in archivio, dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}${
+        (st.righe ?? []).length ? ` · più ${st.righe.length} stagioni precedenti dall'albo interno ai backup` : ''}</p>
     </div>
   </div>
   ${table(alboCols, righeAlbo, { id: 'albo' })}
 
-  <h3 style="margin:1.5rem 0 0.5rem">Classifica all-time</h3>
-  <p class="note" style="margin-bottom:0.5rem">Somma di tutte le stagioni di campionato. Ordinata per punti a partita, perché non tutte le squadre hanno disputato lo stesso numero di stagioni.${(idx.franchigie ?? []).length ? ` Le squadre che hanno cambiato nome sono unite in un'unica franchigia: ${h(idx.franchigie.map((f) => f.nomi.join(' = ')).join(' · '))}. La mappa è in <code>franchigie.json</code>.` : ''}</p>
+  <h3 style="margin:1.5rem 0 0.5rem">Classifica all-time <span class="dim" style="font-weight:450; font-size:var(--step--1)">· ordinata per punti a partita</span></h3>
   ${table(atCols, at, { id: 'alltime' })}`;
 }
 

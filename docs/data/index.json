@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T15:50:42.041Z",
+ "generato": "2026-08-04T16:10:02.215Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -1229,12 +1229,15 @@
   "competizioni": [
    "Campionato",
    "Coppa Jolly",
-   "Supercoppa Jolly"
+   "Supercoppa Jolly",
+   "Champions League"
   ],
   "righe": [
    {
     "nome": "Arro-Gandhi",
-    "exNomi": [],
+    "exNomi": [
+     "Animal Friends"
+    ],
     "per": {
      "Supercoppa Jolly": [
       {
@@ -1268,6 +1271,12 @@
        "id": "2019-20",
        "come": "Arro-Gandhi",
        "dettaglio": "65 pt"
+      },
+      {
+       "anno": "2009",
+       "come": "Animal Friends",
+       "dettaglio": "69 pt",
+       "preArchivio": true
       }
      ],
      "Coppa Jolly": [
@@ -1276,6 +1285,163 @@
        "id": "2022-23",
        "come": "Arro-Gandhi",
        "dettaglio": "Arro-Gandhi 9-8 Hamana State Warriors"
+      },
+      {
+       "anno": "2010",
+       "come": "Animal Friends",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ]
+    },
+    "totale": 8,
+    "stagioni": 10
+   },
+   {
+    "nome": "Piazza Affari",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Piazza Affari",
+       "dettaglio": "67 pt"
+      },
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "Piazza Affari",
+       "dettaglio": "76 pt"
+      },
+      {
+       "anno": "2008",
+       "come": "Piazza Affari",
+       "dettaglio": "",
+       "preArchivio": true
+      },
+      {
+       "anno": "2007",
+       "come": "Piazza Affari",
+       "dettaglio": "",
+       "preArchivio": true
+      },
+      {
+       "anno": "2007",
+       "come": "Piazza Affari",
+       "dettaglio": "",
+       "preArchivio": true
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Piazza Affari",
+       "dettaglio": "Hamana State Warriors 1-2 Piazza Affari"
+      }
+     ]
+    },
+    "totale": 6,
+    "stagioni": 10
+   },
+   {
+    "nome": "ChinaGhebber",
+    "exNomi": [
+     "ChinaGabber",
+     "Shanga Ghebber"
+    ],
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "ChinaGhebber",
+       "dettaglio": "Acqua Brillante 6-7 ChinaGhebber"
+      },
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "ChinaGabber 3-1 Hamana State Warriors"
+      },
+      {
+       "anno": "2009",
+       "come": "Shanga Ghebber",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "63 pt"
+      },
+      {
+       "anno": "2014",
+       "come": "Shanga Ghebber",
+       "dettaglio": "67 pt",
+       "preArchivio": true
+      },
+      {
+       "anno": "2012",
+       "come": "Shanga Ghebber",
+       "dettaglio": "60 pt",
+       "preArchivio": true
+      }
+     ]
+    },
+    "totale": 6,
+    "stagioni": 10
+   },
+   {
+    "nome": "Top Team",
+    "exNomi": [
+     "Seven Heaven"
+    ],
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Top Team",
+       "dettaglio": "ChinaGhebber 0-4 Top Team"
+      },
+      {
+       "anno": "2012",
+       "come": "Seven Heaven",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      },
+      {
+       "anno": "2011",
+       "come": "Seven Heaven",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Top Team",
+       "dettaglio": "72 pt"
+      },
+      {
+       "anno": "2008",
+       "come": "Seven Heaven",
+       "dettaglio": "",
+       "preArchivio": true
+      }
+     ],
+     "Champions League": [
+      {
+       "anno": "2013",
+       "come": "Seven Heaven",
+       "dettaglio": "3 pt",
+       "preArchivio": true
       }
      ]
     },
@@ -1327,65 +1493,42 @@
     "stagioni": 5
    },
    {
-    "nome": "Piazza Affari",
-    "exNomi": [],
-    "per": {
-     "Campionato": [
-      {
-       "anno": "2024/25",
-       "id": "2024-25",
-       "come": "Piazza Affari",
-       "dettaglio": "67 pt"
-      },
-      {
-       "anno": "2018/19",
-       "id": "2018-19",
-       "come": "Piazza Affari",
-       "dettaglio": "76 pt"
-      }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2023/24",
-       "id": "2023-24",
-       "come": "Piazza Affari",
-       "dettaglio": "Hamana State Warriors 1-2 Piazza Affari"
-      }
-     ]
-    },
-    "totale": 3,
-    "stagioni": 10
-   },
-   {
-    "nome": "ChinaGhebber",
+    "nome": "Hellfire F.C.",
     "exNomi": [
-     "ChinaGabber"
+     "Real Colizzati",
+     "L'Invincibile Armada"
     ],
     "per": {
-     "Coppa Jolly": [
-      {
-       "anno": "2019/20",
-       "id": "2019-20",
-       "come": "ChinaGhebber",
-       "dettaglio": "Acqua Brillante 6-7 ChinaGhebber"
-      },
-      {
-       "anno": "2017/18",
-       "id": "2017-18",
-       "come": "ChinaGabber",
-       "dettaglio": "ChinaGabber 3-1 Hamana State Warriors"
-      }
-     ],
      "Campionato": [
       {
-       "anno": "2017/18",
-       "id": "2017-18",
-       "come": "ChinaGabber",
-       "dettaglio": "63 pt"
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "79 pt"
+      },
+      {
+       "anno": "2013",
+       "come": "L'Invincibile Armada",
+       "dettaglio": "71 pt",
+       "preArchivio": true
+      },
+      {
+       "anno": "2005",
+       "come": "L'Invincibile Armada",
+       "dettaglio": "",
+       "preArchivio": true
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
       }
      ]
     },
-    "totale": 3,
+    "totale": 4,
     "stagioni": 10
    },
    {
@@ -1469,54 +1612,36 @@
     "stagioni": 10
    },
    {
-    "nome": "Hellfire F.C.",
-    "exNomi": [
-     "Real Colizzati"
-    ],
+    "nome": "Boomerang",
+    "exNomi": [],
     "per": {
      "Campionato": [
       {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Real Colizzati",
-       "dettaglio": "79 pt"
-      }
-     ],
-     "Supercoppa Jolly": [
-      {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Real Colizzati",
-       "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
+       "anno": "2010",
+       "come": "Boomerang",
+       "dettaglio": "71 pt",
+       "preArchivio": true
       }
      ]
     },
-    "totale": 2,
-    "stagioni": 10
+    "totale": 1,
+    "stagioni": null
    },
    {
-    "nome": "Top Team",
+    "nome": "Inchinatevi allo Shogun Mitsokunimito",
     "exNomi": [],
     "per": {
      "Coppa Jolly": [
       {
-       "anno": "2024/25",
-       "id": "2024-25",
-       "come": "Top Team",
-       "dettaglio": "ChinaGhebber 0-4 Top Team"
-      }
-     ],
-     "Campionato": [
-      {
-       "anno": "2020/21",
-       "id": "2020-21",
-       "come": "Top Team",
-       "dettaglio": "72 pt"
+       "anno": "2013",
+       "come": "Inchinatevi allo Shogun Mitsokunimito",
+       "dettaglio": "3 pt",
+       "preArchivio": true
       }
      ]
     },
-    "totale": 2,
-    "stagioni": 10
+    "totale": 1,
+    "stagioni": null
    },
    {
     "nome": "Dick Dastardly",
@@ -1549,9 +1674,158 @@
  },
  "storico": {
   "finoAl": 2014,
+  "righe": [
+   {
+    "anno": 2014,
+    "stagione": 6,
+    "per": {
+     "Campionato": {
+      "squadra": "Shanga Ghebber",
+      "franchigia": "ChinaGhebber",
+      "punti": 67
+     }
+    }
+   },
+   {
+    "anno": 2013,
+    "stagione": 5,
+    "per": {
+     "Campionato": {
+      "squadra": "L'Invincibile Armada",
+      "franchigia": "Hellfire F.C.",
+      "punti": 71
+     },
+     "Champions League": {
+      "squadra": "Seven Heaven",
+      "franchigia": "Top Team",
+      "punti": 3
+     },
+     "Coppa Jolly": {
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+      "franchigia": null,
+      "punti": 3
+     }
+    }
+   },
+   {
+    "anno": 2012,
+    "stagione": 4,
+    "per": {
+     "Campionato": {
+      "squadra": "Shanga Ghebber",
+      "franchigia": "ChinaGhebber",
+      "punti": 60
+     },
+     "Coppa Jolly": {
+      "squadra": "Seven Heaven",
+      "franchigia": "Top Team",
+      "punti": 3
+     }
+    }
+   },
+   {
+    "anno": 2011,
+    "stagione": 3,
+    "per": {
+     "Coppa Jolly": {
+      "squadra": "Seven Heaven",
+      "franchigia": "Top Team",
+      "punti": 3
+     }
+    }
+   },
+   {
+    "anno": 2010,
+    "stagione": 2,
+    "per": {
+     "Campionato": {
+      "squadra": "Boomerang",
+      "franchigia": null,
+      "punti": 71
+     },
+     "Coppa Jolly": {
+      "squadra": "Animal Friends",
+      "franchigia": "Arro-Gandhi",
+      "punti": 3
+     }
+    }
+   },
+   {
+    "anno": 2009,
+    "stagione": 1,
+    "per": {
+     "Campionato": {
+      "squadra": "Animal Friends",
+      "franchigia": "Arro-Gandhi",
+      "punti": 69
+     },
+     "Coppa Jolly": {
+      "squadra": "Shanga Ghebber",
+      "franchigia": "ChinaGhebber",
+      "punti": 3
+     }
+    }
+   },
+   {
+    "anno": 2008,
+    "stagione": 2,
+    "per": {
+     "Campionato": {
+      "squadra": "Seven Heaven",
+      "franchigia": "Top Team",
+      "punti": 0
+     }
+    }
+   },
+   {
+    "anno": 2008,
+    "stagione": 1,
+    "per": {
+     "Campionato": {
+      "squadra": "Piazza Affari",
+      "franchigia": "Piazza Affari",
+      "punti": 0
+     }
+    }
+   },
+   {
+    "anno": 2007,
+    "stagione": 2,
+    "per": {
+     "Campionato": {
+      "squadra": "Piazza Affari",
+      "franchigia": "Piazza Affari",
+      "punti": 0
+     }
+    }
+   },
+   {
+    "anno": 2007,
+    "stagione": 1,
+    "per": {
+     "Campionato": {
+      "squadra": "Piazza Affari",
+      "franchigia": "Piazza Affari",
+      "punti": 0
+     }
+    }
+   },
+   {
+    "anno": 2005,
+    "stagione": 1,
+    "per": {
+     "Campionato": {
+      "squadra": "L'Invincibile Armada",
+      "franchigia": "Hellfire F.C.",
+      "punti": 0
+     }
+    }
+   }
+  ],
   "vittorie": [
    {
     "squadra": "Seven Heaven",
+    "franchigia": "Top Team",
     "per": {
      "Champions League": [
       {
@@ -1580,6 +1854,7 @@
    },
    {
     "squadra": "Piazza Affari",
+    "franchigia": "Piazza Affari",
     "per": {
      "Campionato": [
       {
@@ -1600,6 +1875,7 @@
    },
    {
     "squadra": "Shanga Ghebber",
+    "franchigia": "ChinaGhebber",
     "per": {
      "Campionato": [
       {
@@ -1622,6 +1898,7 @@
    },
    {
     "squadra": "Animal Friends",
+    "franchigia": "Arro-Gandhi",
     "per": {
      "Coppa Jolly": [
       {
@@ -1640,6 +1917,7 @@
    },
    {
     "squadra": "L'Invincibile Armada",
+    "franchigia": "Hellfire F.C.",
     "per": {
      "Campionato": [
       {
@@ -1656,6 +1934,7 @@
    },
    {
     "squadra": "Boomerang",
+    "franchigia": null,
     "per": {
      "Campionato": [
       {
@@ -1668,6 +1947,7 @@
    },
    {
     "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "franchigia": null,
     "per": {
      "Coppa Jolly": [
       {
@@ -1693,7 +1973,8 @@
     "posizione": 1,
     "allenatore": "Jurgen, Alle E Oddi",
     "punti": 67,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -1703,7 +1984,8 @@
     "posizione": 2,
     "allenatore": "Mana",
     "punti": 66,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1713,7 +1995,8 @@
     "posizione": 3,
     "allenatore": "Bob e Pedar",
     "punti": 59,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -1723,7 +2006,8 @@
     "posizione": 4,
     "allenatore": "Ricky e Ciba",
     "punti": 58,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Campionato",
@@ -1733,7 +2017,8 @@
     "posizione": 5,
     "allenatore": "Livro e Gabri",
     "punti": 51,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1743,7 +2028,8 @@
     "posizione": 6,
     "allenatore": "Manuel, Gugo e Pierini",
     "punti": 50,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1753,7 +2039,8 @@
     "posizione": 7,
     "allenatore": "Gaul e Peter",
     "punti": 49,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1763,7 +2050,8 @@
     "posizione": 8,
     "allenatore": "Ajo e Delle",
     "punti": 46,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Campionato",
@@ -1773,7 +2061,8 @@
     "posizione": 9,
     "allenatore": "Dag e Mascia",
     "punti": 45,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Campionato",
@@ -1783,7 +2072,8 @@
     "posizione": 10,
     "allenatore": "Christian e Boss",
     "punti": 18,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1793,7 +2083,8 @@
     "posizione": 1,
     "allenatore": "Ajo e Delle",
     "punti": 71,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Campionato",
@@ -1803,7 +2094,8 @@
     "posizione": 2,
     "allenatore": "Ricky e Pollo",
     "punti": 59,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Campionato",
@@ -1813,7 +2105,8 @@
     "posizione": 3,
     "allenatore": "Mana",
     "punti": 58,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1823,7 +2116,8 @@
     "posizione": 4,
     "allenatore": "Rasta",
     "punti": 56,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1833,7 +2127,8 @@
     "posizione": 5,
     "allenatore": "Livro e Gabri",
     "punti": 54,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1843,7 +2138,8 @@
     "posizione": 6,
     "allenatore": "Bob e Pedar",
     "punti": 53,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -1853,7 +2149,8 @@
     "posizione": 7,
     "allenatore": "Jurgen e Alle",
     "punti": 51,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -1863,7 +2160,8 @@
     "posizione": 8,
     "allenatore": "Gaul e Peter",
     "punti": 39,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1873,7 +2171,8 @@
     "posizione": 9,
     "allenatore": "Christian e Boss",
     "punti": 34,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1883,7 +2182,8 @@
     "posizione": 10,
     "allenatore": "Dag e Mascia",
     "punti": 27,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Champions League",
@@ -1893,7 +2193,8 @@
     "posizione": 1,
     "allenatore": "Ricky e Pollo",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Coppa Jolly",
@@ -1903,7 +2204,8 @@
     "posizione": 1,
     "allenatore": "Christian e Boss",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Coppa Jolly",
@@ -1913,7 +2215,8 @@
     "posizione": 2,
     "allenatore": "Ajo e Delle",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Europa League",
@@ -1923,7 +2226,8 @@
     "posizione": 2,
     "allenatore": "Livro e Gabri",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1933,7 +2237,8 @@
     "posizione": 1,
     "allenatore": "Jurgen e Alle",
     "punti": 60,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -1943,7 +2248,8 @@
     "posizione": 2,
     "allenatore": "Dag e Mascia",
     "punti": 60,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Campionato",
@@ -1953,7 +2259,8 @@
     "posizione": 3,
     "allenatore": "Ricky e Pollo",
     "punti": 59,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Campionato",
@@ -1963,7 +2270,8 @@
     "posizione": 4,
     "allenatore": "Livro e Gabri",
     "punti": 57,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1973,7 +2281,8 @@
     "posizione": 5,
     "allenatore": "Gaul e Peter",
     "punti": 57,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -1983,7 +2292,8 @@
     "posizione": 6,
     "allenatore": "Bob e Pedar",
     "punti": 47,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -1993,7 +2303,8 @@
     "posizione": 7,
     "allenatore": "Christian e Boss",
     "punti": 45,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2003,7 +2314,8 @@
     "posizione": 8,
     "allenatore": "Giorgio e Fra",
     "punti": 42,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2013,7 +2325,8 @@
     "posizione": 9,
     "allenatore": "Ajo e Delle",
     "punti": 40,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Campionato",
@@ -2023,7 +2336,8 @@
     "posizione": 10,
     "allenatore": "Meme",
     "punti": 38,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Coppa Jolly",
@@ -2033,7 +2347,8 @@
     "posizione": 1,
     "allenatore": "Ricky e Pollo",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Coppa Jolly",
@@ -2043,7 +2358,8 @@
     "posizione": 2,
     "allenatore": "Ajo e Delle",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Coppa Jolly",
@@ -2053,7 +2369,8 @@
     "posizione": 1,
     "allenatore": "Ricky e Pollo",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Coppa Jolly",
@@ -2063,7 +2380,8 @@
     "posizione": 2,
     "allenatore": "Giorgio e Fra",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2073,7 +2391,8 @@
     "posizione": 1,
     "allenatore": "Meme",
     "punti": 71,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2083,7 +2402,8 @@
     "posizione": 2,
     "allenatore": "Livro e Giorgio",
     "punti": 69,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2093,7 +2413,8 @@
     "posizione": 3,
     "allenatore": "Dag e Mascia",
     "punti": 56,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Campionato",
@@ -2103,7 +2424,8 @@
     "posizione": 4,
     "allenatore": "Bob e Pedar",
     "punti": 56,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -2113,7 +2435,8 @@
     "posizione": 5,
     "allenatore": "Ricky e Pollo",
     "punti": 56,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Campionato",
@@ -2123,7 +2446,8 @@
     "posizione": 6,
     "allenatore": "Paio",
     "punti": 48,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2133,7 +2457,8 @@
     "posizione": 7,
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 44,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -2143,7 +2468,8 @@
     "posizione": 8,
     "allenatore": "Christian e Boss",
     "punti": 41,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2153,7 +2479,8 @@
     "posizione": 9,
     "allenatore": "Piero",
     "punti": 31,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2163,7 +2490,8 @@
     "posizione": 10,
     "allenatore": "Ajo e Delle",
     "punti": 30,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Coppa Jolly",
@@ -2173,7 +2501,8 @@
     "posizione": 1,
     "allenatore": "Dag e Mascia",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Coppa Jolly",
@@ -2183,7 +2512,8 @@
     "posizione": 2,
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -2193,7 +2523,8 @@
     "posizione": 1,
     "allenatore": "Dag e Mascia",
     "punti": 69,
-    "note": ""
+    "note": "",
+    "franchigia": "Arro-Gandhi"
    },
    {
     "competizione": "Campionato",
@@ -2203,7 +2534,8 @@
     "posizione": 2,
     "allenatore": "Bob e Pedar",
     "punti": 69,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -2213,7 +2545,8 @@
     "posizione": 3,
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 59,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -2223,7 +2556,8 @@
     "posizione": 4,
     "allenatore": "Duilio",
     "punti": 56,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2233,7 +2567,8 @@
     "posizione": 5,
     "allenatore": "Ajo e Delle",
     "punti": 53,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    },
    {
     "competizione": "Campionato",
@@ -2243,7 +2578,8 @@
     "posizione": 6,
     "allenatore": "Piero",
     "punti": 52,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2253,7 +2589,8 @@
     "posizione": 7,
     "allenatore": "Christian e Boss",
     "punti": 47,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2263,7 +2600,8 @@
     "posizione": 8,
     "allenatore": "Meme",
     "punti": 42,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2273,7 +2611,8 @@
     "posizione": 9,
     "allenatore": "Batu e Stefano",
     "punti": 29,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2283,7 +2622,8 @@
     "posizione": 10,
     "allenatore": "Ricky e Pollo",
     "punti": 28,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Coppa Jolly",
@@ -2293,7 +2633,8 @@
     "posizione": 1,
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 3,
-    "note": ""
+    "note": "",
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Coppa Jolly",
@@ -2303,7 +2644,8 @@
     "posizione": 2,
     "allenatore": "Meme",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": null
    },
    {
     "competizione": "Campionato",
@@ -2313,7 +2655,8 @@
     "posizione": 1,
     "allenatore": "Pedar",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -2323,7 +2666,8 @@
     "posizione": 1,
     "allenatore": "Ricky",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Top Team"
    },
    {
     "competizione": "Campionato",
@@ -2333,7 +2677,8 @@
     "posizione": 1,
     "allenatore": "Bob",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -2343,7 +2688,8 @@
     "posizione": 1,
     "allenatore": "Bob",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Piazza Affari"
    },
    {
     "competizione": "Campionato",
@@ -2353,7 +2699,8 @@
     "posizione": 1,
     "allenatore": "Ajo",
     "punti": 0,
-    "note": ""
+    "note": "",
+    "franchigia": "Hellfire F.C."
    }
   ]
  },
@@ -2361,18 +2708,20 @@
   {
    "franchigia": "ChinaGhebber",
    "nomi": [
+    "Shanga Ghebber",
     "ChinaGabber",
     "ChinaGhebber"
    ],
-   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico"
+   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico. Shanga Ghebber e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Arro-Gandhi",
    "nomi": [
+    "Animal Friends",
     "The Animals",
     "Arro-Gandhi"
    ],
-   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia"
+   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia; Animal Friends e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Albanian Sniper",
@@ -2394,18 +2743,20 @@
   {
    "franchigia": "Top Team",
    "nomi": [
+    "Seven Heaven",
     "RC Auto",
     "Top Team"
    ],
-   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky in entrambe"
+   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky; Seven Heaven e' l'era pre-archivio, indicata dagli allenatori della lega"
   },
   {
    "franchigia": "Hellfire F.C.",
    "nomi": [
+    "L'Invincibile Armada",
     "Real Colizzati",
     "Hellfire F.C."
    ],
-   "motivo": "indicato dagli allenatori della lega; consecutive (fino al 2021/22 e dal 2022/23), mai nella stessa stagione"
+   "motivo": "indicato dagli allenatori della lega: L'Invincibile Armada nell'era pre-archivio, poi Real Colizzati fino al 2021/22 e Hellfire F.C. dal 2022/23"
   },
   {
    "franchigia": "Mappet",
