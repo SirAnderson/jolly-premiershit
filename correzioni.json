@@ -9,7 +9,23 @@
   },
   { "canonico": "Peter", "alias": ["Pietro"] },
   { "canonico": "Cina", "alias": ["Livro"] },
-  { "canonico": "Puch", "alias": ["Manuel"] }
+  { "canonico": "Puch", "alias": ["Manuel"] },
+  {
+   "canonico": "Ricky",
+   "alias": ["R"],
+   "nota": "Stessa persona: dal 2018/19 Top Team lo registra come 'R'. Senza questa equivalenza il 2018/19 sembrava un passaggio di mano"
+  }
+ ],
+
+ "alboPosizioni": [
+  {
+   "anno": 2012,
+   "stagione": 4,
+   "competizione": "Campionato",
+   "squadra": "Animal Friends",
+   "posizione": 1,
+   "motivo": "Nell'albo il campionato 2012 non conteggia l'ultima giornata e lascia Shanga Ghebber e Animal Friends a 60 punti pari: lo vince Animal Friends. Le altre posizioni di quella stagione restano quelle dell'albo, quindi incomplete"
+  }
  ],
 
  "alboScarta": [

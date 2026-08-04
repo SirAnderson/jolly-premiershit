@@ -15,6 +15,7 @@ tools/continuita.mjs  ricostruisce le franchigie dai presidenti, stagione per st
 franchigie.json       override manuali dell'identita delle squadre (di norma vuoto)
 correzioni.json       cio' che i backup non sanno: soprannomi della stessa persona,
                       nomi di squadra pre-archivio, righe dell'albo da scartare
+                      o da correggere
 ```
 
 ## Aggiungere una stagione
@@ -182,10 +183,13 @@ che entro quella stagione il nome era cambiato, non quando. I 9 cambi successivi
 fra due backup, sono datati con certezza. Sul sito i nomi dall'albo sono in grigio con la
 spiegazione nel titolo.
 
-Altri limiti dell'albo, da tenere presenti leggendo il palmarès: **manca il 2006**, del
-**2011** c'è solo la Coppa Jolly (non la classifica), e per il **2007 e il 2008** ci sono
-**due campionati per anno** (`stagione` 1 e 2), mentre dal 2009 quel campo diventa il
-contatore progressivo delle stagioni.
+Altri limiti dell'albo, emersi confrontandolo con chi c'era: **manca il 2006**, del **2011**
+c'è solo la Coppa Jolly (non la classifica), il **2007 e il 2008** avevano due campionati a
+testa (mai giocati: le righe in eccesso sono scartate in `correzioni.json`), e il campionato
+**2012** era registrato senza l'ultima giornata, con Shanga Ghebber e Animal Friends a 60
+punti pari e il titolo assegnato alla squadra sbagliata. Le posizioni corrette stanno in
+`alboPosizioni`: la riga si corregge, e tutta la classifica di quella stagione viene marcata
+come incompleta, perché se il primo posto era sbagliato non c'è motivo di fidarsi del resto.
 
 La ricostruzione è mostrata nella pagina Franchigie e **decide l'identità delle squadre in
 tutto il sito**: palmarès, albo d'oro e classifica all-time seguono lo slot, quindi chi

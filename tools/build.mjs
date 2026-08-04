@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findSeasonDirs, parseSeason } from './fms-parse.mjs';
-import { stagioniConSquadre, ricostruisci, presidentiStorico } from './continuita.mjs';
+import { stagioniConSquadre, ricostruisci, presidentiStorico, correggiAlbo } from './continuita.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
@@ -126,17 +126,17 @@ if (fs.existsSync(cFile)) {
   try { correzioni = JSON.parse(fs.readFileSync(cFile, 'utf8')); }
   catch (e) { console.error(`⚠ correzioni.json non valido (${e.message}): ignorato`); }
 }
-const scarta = new Set((correzioni.alboScarta ?? []).map((x) => `${x.anno}|${x.stagione}`));
-
-const alboTutto = new Map();
+// Righe dell'albo di tutti gli export, deduplicate e poi corrette una volta sola:
+// le usano sia la ricostruzione delle franchigie sia il palmarès.
+const alboGrezzo = new Map();
 for (const s of index) {
   for (const r of pieni.get(s.id).alboStorico ?? []) {
-    if (scarta.has(`${r.anno}|${r.stagione}`)) continue;
-    alboTutto.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
+    alboGrezzo.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
   }
 }
+const alboRighe = correggiAlbo([...alboGrezzo.values()], correzioni);
 
-const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()], correzioni);
+const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, alboRighe, correzioni);
 const { catene, passaggi, buchi } = ricostruisci(stagioniContinuita);
 const presidenti = presidentiStorico(stagioniContinuita, correzioni);
 
@@ -144,6 +144,8 @@ if ((correzioni.presidenti ?? []).length || (correzioni.nomiSquadra ?? []).lengt
   console.log('\nCorrezioni manuali applicate (correzioni.json):');
   for (const p of correzioni.presidenti ?? []) console.log(`  · ${p.canonico} = ${(p.alias ?? []).join(', ')}`);
   for (const nsq of correzioni.nomiSquadra ?? []) console.log(`  · ${nsq.anno}: "${nsq.albo}" → "${nsq.nome}"`);
+  for (const x of correzioni.alboScarta ?? []) console.log(`  · scartata la riga d'albo ${x.anno} stagione ${x.stagione}`);
+  for (const x of correzioni.alboPosizioni ?? []) console.log(`  · ${x.anno} ${x.competizione}: ${x.squadra} al posto ${x.posizione}`);
 }
 
 // Unioni derivate dalle catene: ogni catena è una franchigia, il nome attuale è
@@ -256,13 +258,9 @@ for (const t of alltime.values()) {
 // palmares solo se franchigie.json li riconduce a una squadra di oggi.
 const annoMinArchivio = Math.min(...index.map((s) => annoInizio(s)).filter(Boolean));
 const storicoMap = new Map();
-for (const s of index) {
-  const full = pieni.get(s.id);
-  for (const r of full.alboStorico ?? []) {
-    if (!r.anno || r.anno >= annoMinArchivio) continue; // evita sovrapposizioni con l'archivio
-    if (scarta.has(`${r.anno}|${r.stagione}`)) continue; // righe smentite da chi c'era
-    storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
-  }
+for (const r of alboRighe) {
+  if (!r.anno || r.anno >= annoMinArchivio) continue; // evita sovrapposizioni con l'archivio
+  storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
 }
 // Una squadra dell'era pre-archivio si riconduce a una di oggi tramite
 // franchigie.json oppure, banalmente, perché porta lo stesso nome.
@@ -348,7 +346,10 @@ fs.writeFileSync(
         for (const r of storico.filter((x) => x.posizione === 1)) {
           const k = `${r.anno}|${r.stagione}`;
           const riga = per.get(k) ?? { anno: r.anno, stagione: r.stagione, per: {} };
-          riga.per[r.competizione] = { squadra: r.squadra, franchigia: r.franchigia, punti: r.punti };
+          riga.per[r.competizione] = {
+            squadra: r.squadra, franchigia: r.franchigia, punti: r.punti,
+            corretta: !!r.posizioneCorretta, incompleta: !!r.classificaIncompleta,
+          };
           per.set(k, riga);
         }
         return [...per.values()].sort((a, b) => b.anno - a.anno || b.stagione - a.stagione);

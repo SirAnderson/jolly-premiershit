@@ -812,6 +812,7 @@ function viewAlbo() {
       per: Object.fromEntries(Object.entries(r.per).map(([c, v]) => [c, {
         vincitore: v.squadra,
         dettaglio: v.franchigia && v.franchigia !== v.squadra ? `oggi ${v.franchigia}` : (v.punti ? `${v.punti} pt` : ''),
+        corretta: v.corretta,
       }])),
     })),
   ];
@@ -829,7 +830,7 @@ function viewAlbo() {
       html: (r) => {
         const a = r.per[c];
         if (!a) return '<span class="dim">—</span>';
-        return `<span class="teamcell"><b>${h(a.vincitore)}</b> <small class="hide-sm">${h(a.dettaglio)}</small></span>`;
+        return `<span class="teamcell"><b>${h(a.vincitore)}</b>${a.corretta ? ' <span class="chip" title="Vincitore corretto a mano: l’albo non conteggiava l’ultima giornata">corretto</span>' : ''} <small class="hide-sm">${h(a.dettaglio)}</small></span>`;
       },
     })),
   ];

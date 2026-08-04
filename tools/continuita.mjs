@@ -27,6 +27,34 @@ export function presidenti(raw, alias = new Map()) {
     .map((x) => alias.get(x) ?? x);
 }
 
+/**
+ * Applica le correzioni manuali alle righe dell'albo d'oro: scarta quelle
+ * smentite da chi c'era e forza le posizioni sbagliate, scambiandole con chi
+ * occupava quel posto. La classifica corretta viene marcata come incompleta:
+ * se il primo posto era sbagliato perché mancava una giornata, non c'è motivo
+ * di fidarsi del resto dell'ordine.
+ */
+export function correggiAlbo(righe, correzioni = {}) {
+  const scarta = new Set((correzioni.alboScarta ?? []).map((x) => `${x.anno}|${x.stagione}`));
+  const out = righe
+    .filter((r) => !scarta.has(`${r.anno}|${r.stagione}`))
+    .map((r) => ({ ...r }));
+
+  for (const f of correzioni.alboPosizioni ?? []) {
+    const gruppo = out.filter((r) => r.anno === f.anno && r.stagione === f.stagione
+      && (!f.competizione || r.competizione === f.competizione));
+    const target = gruppo.find((r) => r.squadra === f.squadra);
+    if (!target) continue;
+    const occupante = gruppo.find((r) => r.posizione === f.posizione && r !== target);
+    const precedente = target.posizione;
+    target.posizione = f.posizione;
+    target.posizioneCorretta = true;
+    if (occupante) { occupante.posizione = precedente; occupante.posizioneCorretta = true; }
+    for (const r of gruppo) r.classificaIncompleta = true;
+  }
+  return out;
+}
+
 /** Mappa alias → canonico (tutto minuscolo) dalle correzioni manuali. */
 export function mappaAlias(correzioni) {
   const m = new Map();

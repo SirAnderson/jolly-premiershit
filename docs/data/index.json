@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T16:46:48.250Z",
+ "generato": "2026-08-04T16:53:07.092Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -1228,6 +1228,12 @@
        "dettaglio": "65 pt"
       },
       {
+       "anno": "2012",
+       "come": "Animal Friends",
+       "dettaglio": "60 pt",
+       "preArchivio": true
+      },
+      {
        "anno": "2009",
        "come": "Animal Friends",
        "dettaglio": "69 pt",
@@ -1249,7 +1255,7 @@
       }
      ]
     },
-    "totale": 8,
+    "totale": 9,
     "stagioni": 10
    },
    {
@@ -1328,59 +1334,6 @@
     "stagioni": 10
    },
    {
-    "nome": "Albanian Sniper",
-    "exNomi": [
-     "Los Pollos Chiarenzanos",
-     "Shanga Ghebber"
-    ],
-    "per": {
-     "Supercoppa Jolly": [
-      {
-       "anno": "2019/20",
-       "id": "2019-20",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos"
-      }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2018/19",
-       "id": "2018-19",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos"
-      },
-      {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos"
-      },
-      {
-       "anno": "2009",
-       "come": "Shanga Ghebber",
-       "dettaglio": "3 pt",
-       "preArchivio": true
-      }
-     ],
-     "Campionato": [
-      {
-       "anno": "2014",
-       "come": "Shanga Ghebber",
-       "dettaglio": "67 pt",
-       "preArchivio": true
-      },
-      {
-       "anno": "2012",
-       "come": "Shanga Ghebber",
-       "dettaglio": "60 pt",
-       "preArchivio": true
-      }
-     ]
-    },
-    "totale": 6,
-    "stagioni": 10
-   },
-   {
     "nome": "Top Team",
     "exNomi": [
      "Seven Heaven"
@@ -1430,6 +1383,53 @@
      ]
     },
     "totale": 6,
+    "stagioni": 10
+   },
+   {
+    "nome": "Albanian Sniper",
+    "exNomi": [
+     "Los Pollos Chiarenzanos",
+     "Shanga Ghebber"
+    ],
+    "per": {
+     "Supercoppa Jolly": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos"
+      },
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos"
+      },
+      {
+       "anno": "2009",
+       "come": "Shanga Ghebber",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2014",
+       "come": "Shanga Ghebber",
+       "dettaglio": "67 pt",
+       "preArchivio": true
+      }
+     ]
+    },
+    "totale": 5,
     "stagioni": 10
    },
    {
@@ -2940,7 +2940,6 @@
      "ricky",
      "pollo",
      "ciba",
-     "r",
      "gnappo",
      "andre"
     ],
@@ -3013,7 +3012,7 @@
       "etichetta": "2018/19",
       "nome": "Top Team",
       "allenatore": "R e Gnappo",
-      "passaggio": true,
+      "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
      },
@@ -3260,15 +3259,6 @@
     "aPresidenti": "Gabri e Cina",
     "motivo": "presidenti in comune: gabri, cina",
     "dataIncerta": false
-   },
-   {
-    "annata": "2018/19",
-    "tipo": "passaggio",
-    "da": "Top Team",
-    "daPresidenti": "Ricky",
-    "a": "Top Team",
-    "aPresidenti": "R e Gnappo",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
    },
    {
     "annata": "2018/19",
@@ -3879,6 +3869,98 @@
     ]
    },
    {
+    "nome": "ricky",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "RC Auto"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Top Team"
+     }
+    ],
+    "alias": [
+     "R"
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Seven Heaven",
+     "RC Auto",
+     "Top Team"
+    ]
+   },
+   {
     "nome": "sir",
     "tappe": [
      {
@@ -4483,54 +4565,6 @@
     ]
    },
    {
-    "nome": "r",
-    "tappe": [
-     {
-      "annata": "2018/19",
-      "anno": 2018,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2019/20",
-      "anno": 2019,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2020/21",
-      "anno": 2020,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2021/22",
-      "anno": 2021,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2022/23",
-      "anno": 2022,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2023/24",
-      "anno": 2023,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2024/25",
-      "anno": 2024,
-      "squadra": "Top Team"
-     }
-    ],
-    "alias": [],
-    "stagioni": 7,
-    "dal": "2018/19",
-    "al": "2024/25",
-    "attivo": true,
-    "squadre": [
-     "Top Team"
-    ]
-   },
-   {
     "nome": "andre",
     "tappe": [
      {
@@ -4992,61 +5026,6 @@
     ]
    },
    {
-    "nome": "ricky",
-    "tappe": [
-     {
-      "annata": "2009",
-      "anno": 2009,
-      "squadra": "Seven Heaven"
-     },
-     {
-      "annata": "2010",
-      "anno": 2010,
-      "squadra": "Seven Heaven"
-     },
-     {
-      "annata": "2012",
-      "anno": 2012,
-      "squadra": "Seven Heaven"
-     },
-     {
-      "annata": "2013",
-      "anno": 2013,
-      "squadra": "Seven Heaven"
-     },
-     {
-      "annata": "2014",
-      "anno": 2014,
-      "squadra": "Seven Heaven"
-     },
-     {
-      "annata": "2015/16",
-      "anno": 2015,
-      "squadra": "RC Auto"
-     },
-     {
-      "annata": "2016/17",
-      "anno": 2016,
-      "squadra": "Top Team"
-     },
-     {
-      "annata": "2017/18",
-      "anno": 2017,
-      "squadra": "Top Team"
-     }
-    ],
-    "alias": [],
-    "stagioni": 8,
-    "dal": "2009",
-    "al": "2017/18",
-    "attivo": false,
-    "squadre": [
-     "Seven Heaven",
-     "RC Auto",
-     "Top Team"
-    ]
-   },
-   {
     "nome": "ciba",
     "tappe": [
      {
@@ -5491,7 +5470,9 @@
      "Campionato": {
       "squadra": "Shanga Ghebber",
       "franchigia": "Albanian Sniper",
-      "punti": 67
+      "punti": 67,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5502,17 +5483,23 @@
      "Campionato": {
       "squadra": "L'Invincibile Armada",
       "franchigia": "Hellfire F.C.",
-      "punti": 71
+      "punti": 71,
+      "corretta": false,
+      "incompleta": false
      },
      "Champions League": {
       "squadra": "Seven Heaven",
       "franchigia": "Top Team",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      },
      "Coppa Jolly": {
       "squadra": "Inchinatevi allo Shogun Mitsokunimito",
       "franchigia": "Acqua Brillante",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5521,14 +5508,18 @@
     "stagione": 4,
     "per": {
      "Campionato": {
-      "squadra": "Shanga Ghebber",
-      "franchigia": "Albanian Sniper",
-      "punti": 60
+      "squadra": "Animal Friends",
+      "franchigia": "Arro-Gandhi",
+      "punti": 60,
+      "corretta": true,
+      "incompleta": true
      },
      "Coppa Jolly": {
       "squadra": "Seven Heaven",
       "franchigia": "Top Team",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5539,7 +5530,9 @@
      "Coppa Jolly": {
       "squadra": "Seven Heaven",
       "franchigia": "Top Team",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5550,12 +5543,16 @@
      "Campionato": {
       "squadra": "Boomerang",
       "franchigia": "Justice League Unlimited",
-      "punti": 71
+      "punti": 71,
+      "corretta": false,
+      "incompleta": false
      },
      "Coppa Jolly": {
       "squadra": "Animal Friends",
       "franchigia": "Arro-Gandhi",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5566,12 +5563,16 @@
      "Campionato": {
       "squadra": "Animal Friends",
       "franchigia": "Arro-Gandhi",
-      "punti": 69
+      "punti": 69,
+      "corretta": false,
+      "incompleta": false
      },
      "Coppa Jolly": {
       "squadra": "Shanga Ghebber",
       "franchigia": "Albanian Sniper",
-      "punti": 3
+      "punti": 3,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5582,7 +5583,9 @@
      "Campionato": {
       "squadra": "Seven Heaven",
       "franchigia": "Top Team",
-      "punti": 0
+      "punti": 0,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5593,7 +5596,9 @@
      "Campionato": {
       "squadra": "Piazza Affari",
       "franchigia": "Piazza Affari",
-      "punti": 0
+      "punti": 0,
+      "corretta": false,
+      "incompleta": false
      }
     }
    },
@@ -5604,7 +5609,9 @@
      "Campionato": {
       "squadra": "L'Invincibile Armada",
       "franchigia": "Hellfire F.C.",
-      "punti": 0
+      "punti": 0,
+      "corretta": false,
+      "incompleta": false
      }
     }
    }
@@ -5640,46 +5647,27 @@
     "totale": 4
    },
    {
-    "squadra": "Shanga Ghebber",
-    "franchigia": "Albanian Sniper",
+    "squadra": "Animal Friends",
+    "franchigia": "Arro-Gandhi",
     "per": {
      "Campionato": [
       {
-       "anno": 2014,
-       "stagione": 6
-      },
-      {
        "anno": 2012,
        "stagione": 4
-      }
-     ],
-     "Coppa Jolly": [
+      },
       {
        "anno": 2009,
        "stagione": 1
       }
-     ]
-    },
-    "totale": 3
-   },
-   {
-    "squadra": "Animal Friends",
-    "franchigia": "Arro-Gandhi",
-    "per": {
+     ],
      "Coppa Jolly": [
       {
        "anno": 2010,
        "stagione": 2
       }
-     ],
-     "Campionato": [
-      {
-       "anno": 2009,
-       "stagione": 1
-      }
      ]
     },
-    "totale": 2
+    "totale": 3
    },
    {
     "squadra": "L'Invincibile Armada",
@@ -5692,6 +5680,25 @@
       },
       {
        "anno": 2005,
+       "stagione": 1
+      }
+     ]
+    },
+    "totale": 2
+   },
+   {
+    "squadra": "Shanga Ghebber",
+    "franchigia": "Albanian Sniper",
+    "per": {
+     "Campionato": [
+      {
+       "anno": 2014,
+       "stagione": 6
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": 2009,
        "stagione": 1
       }
      ]
@@ -6034,27 +6041,31 @@
    },
    {
     "competizione": "Campionato",
-    "squadra": "Shanga Ghebber",
-    "idSquadra": 7,
-    "anno": 2012,
-    "stagione": 4,
-    "posizione": 1,
-    "allenatore": "Jurgen e Alle",
-    "punti": 60,
-    "note": "",
-    "franchigia": "Albanian Sniper"
-   },
-   {
-    "competizione": "Campionato",
     "squadra": "Animal Friends",
     "idSquadra": 8,
     "anno": 2012,
     "stagione": 4,
-    "posizione": 2,
+    "posizione": 1,
     "allenatore": "Dag e Mascia",
     "punti": 60,
     "note": "",
+    "posizioneCorretta": true,
+    "classificaIncompleta": true,
     "franchigia": "Arro-Gandhi"
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "idSquadra": 7,
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 2,
+    "allenatore": "Jurgen e Alle",
+    "punti": 60,
+    "note": "",
+    "posizioneCorretta": true,
+    "classificaIncompleta": true,
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -6066,6 +6077,7 @@
     "allenatore": "Ricky e Pollo",
     "punti": 59,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Top Team"
    },
    {
@@ -6078,6 +6090,7 @@
     "allenatore": "Livro e Gabri",
     "punti": 57,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "ChinaGhebber"
    },
    {
@@ -6090,6 +6103,7 @@
     "allenatore": "Gaul e Peter",
     "punti": 57,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Bancomat"
    },
    {
@@ -6102,6 +6116,7 @@
     "allenatore": "Bob e Pedar",
     "punti": 47,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Piazza Affari"
    },
    {
@@ -6114,6 +6129,7 @@
     "allenatore": "Christian e Boss",
     "punti": 45,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Acqua Brillante"
    },
    {
@@ -6126,6 +6142,7 @@
     "allenatore": "Giorgio e Fra",
     "punti": 42,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Baroque Works"
    },
    {
@@ -6138,6 +6155,7 @@
     "allenatore": "Ajo e Delle",
     "punti": 40,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Hellfire F.C."
    },
    {
@@ -6150,6 +6168,7 @@
     "allenatore": "Meme",
     "punti": 38,
     "note": "",
+    "classificaIncompleta": true,
     "franchigia": "Justice League Unlimited"
    },
    {
