@@ -35,6 +35,40 @@ fs.mkdirSync(tabDir, { recursive: true });
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(outDir, f));
 for (const f of fs.readdirSync(tabDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(tabDir, f));
 
+// Conoscenza che i backup non contengono, messa a mano da chi c'era: soprannomi
+// diversi della stessa persona, presidenti mancanti, nomi di squadra dell'era
+// pre-archivio, righe dell'albo da scartare o da correggere. Serve già durante il
+// parsing delle stagioni, quindi si legge per prima.
+let correzioni = {};
+const cFile = path.join(repo, 'correzioni.json');
+if (fs.existsSync(cFile)) {
+  try { correzioni = JSON.parse(fs.readFileSync(cFile, 'utf8')); }
+  catch (e) { console.error(`⚠ correzioni.json non valido (${e.message}): ignorato`); }
+}
+
+/**
+ * Presidenti corretti a mano. I backup registrano una sola stringa per stagione e
+ * a volte è incompleta (un co-presidente aggiunto tardi). La stringa originale
+ * resta nel JSON come `allenatoreBackup`, così la correzione è verificabile.
+ */
+const presidentiCorretti = new Map(
+  (correzioni.presidentiSquadra ?? []).map((c) => [c.squadra, c]),
+);
+let correzioniApplicate = 0;
+function correggiPresidenti(s) {
+  const applica = (obj) => {
+    const c = presidentiCorretti.get(obj.nome);
+    if (!c) return;
+    if (c.anni && !c.anni.includes(s.anno)) return;
+    if (obj.allenatore === c.presidenti) return;
+    obj.allenatoreBackup = obj.allenatore;
+    obj.allenatore = c.presidenti;
+    correzioniApplicate++;
+  };
+  for (const t of s.squadre) applica(t);
+  for (const cl of s.classifiche) for (const r of cl.righe) applica(r);
+}
+
 const index = [];
 let problemi = 0;
 
@@ -56,6 +90,7 @@ for (const dir of dirs) {
     continue;
   }
   const id = s.id;
+  correggiPresidenti(s);
 
   // Tabellini fuori dal file di stagione, uno per giornata.
   const tabellini = s.tabellini ?? [];
@@ -117,15 +152,6 @@ const archivioPerContinuita = [...index].reverse().map((s) => {
   const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
   return { id: full.id, anno: full.anno, stagione: full.stagione, righe: camp?.righe ?? [] };
 });
-// Conoscenza che i backup non contengono: soprannomi diversi della stessa
-// persona, nomi di squadra dell'era pre-archivio (dove l'albo ne tiene uno solo)
-// e righe dell'albo da scartare perché contraddette da chi c'era.
-let correzioni = {};
-const cFile = path.join(repo, 'correzioni.json');
-if (fs.existsSync(cFile)) {
-  try { correzioni = JSON.parse(fs.readFileSync(cFile, 'utf8')); }
-  catch (e) { console.error(`⚠ correzioni.json non valido (${e.message}): ignorato`); }
-}
 // Righe dell'albo di tutti gli export, deduplicate e poi corrette una volta sola:
 // le usano sia la ricostruzione delle franchigie sia il palmarès.
 const alboGrezzo = new Map();
@@ -146,6 +172,8 @@ if ((correzioni.presidenti ?? []).length || (correzioni.nomiSquadra ?? []).lengt
   for (const nsq of correzioni.nomiSquadra ?? []) console.log(`  · ${nsq.anno}: "${nsq.albo}" → "${nsq.nome}"`);
   for (const x of correzioni.alboScarta ?? []) console.log(`  · scartata la riga d'albo ${x.anno} stagione ${x.stagione}`);
   for (const x of correzioni.alboPosizioni ?? []) console.log(`  · ${x.anno} ${x.competizione}: ${x.squadra} al posto ${x.posizione}`);
+  for (const x of correzioni.presidentiSquadra ?? []) console.log(`  · ${x.squadra}: presidenti "${x.presidenti}" in ogni stagione`);
+  if (correzioniApplicate) console.log(`  → ${correzioniApplicate} righe di presidenti riscritte nei dati generati`);
 }
 
 // Unioni derivate dalle catene: ogni catena è una franchigia, il nome attuale è

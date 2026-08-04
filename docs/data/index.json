@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T16:53:07.092Z",
+ "generato": "2026-08-04T17:12:47.549Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -1259,45 +1259,6 @@
     "stagioni": 10
    },
    {
-    "nome": "Hellfire F.C.",
-    "exNomi": [
-     "Real Colizzati",
-     "L'Invincibile Armada"
-    ],
-    "per": {
-     "Campionato": [
-      {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Real Colizzati",
-       "dettaglio": "79 pt"
-      },
-      {
-       "anno": "2013",
-       "come": "L'Invincibile Armada",
-       "dettaglio": "71 pt",
-       "preArchivio": true
-      },
-      {
-       "anno": "2005",
-       "come": "L'Invincibile Armada",
-       "dettaglio": "",
-       "preArchivio": true
-      }
-     ],
-     "Supercoppa Jolly": [
-      {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Real Colizzati",
-       "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
-      }
-     ]
-    },
-    "totale": 4,
-    "stagioni": 10
-   },
-   {
     "nome": "Piazza Affari",
     "exNomi": [],
     "per": {
@@ -1383,6 +1344,39 @@
      ]
     },
     "totale": 6,
+    "stagioni": 10
+   },
+   {
+    "nome": "Hellfire F.C.",
+    "exNomi": [
+     "Real Colizzati",
+     "L'Invincibile Armada"
+    ],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "79 pt"
+      },
+      {
+       "anno": "2013",
+       "come": "L'Invincibile Armada",
+       "dettaglio": "71 pt",
+       "preArchivio": true
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
+      }
+     ]
+    },
+    "totale": 3,
     "stagioni": 10
    },
    {
@@ -1818,7 +1812,7 @@
     "presidenti": [
      "gabri",
      "jurgen",
-     "alle",
+     "teppenny",
      "oddi",
      "iaco",
      "giorgio"
@@ -2244,11 +2238,10 @@
      "puch",
      "gugo",
      "pierini",
-     "alle",
+     "teppenny",
      "gare",
      "ciba",
      "gnappo",
-     "teppenny",
      "oddi"
     ],
     "tappe": [
@@ -2335,7 +2328,7 @@
      {
       "etichetta": "2020/21",
       "nome": "Baroque Works",
-      "allenatore": "Teppenny",
+      "allenatore": "Teppenny e Oddi",
       "passaggio": true,
       "fonte": "backup",
       "nomeAlbo": null
@@ -2343,7 +2336,7 @@
      {
       "etichetta": "2021/22",
       "nome": "Baroque Works",
-      "allenatore": "Teppenny",
+      "allenatore": "Teppenny e Oddi",
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
@@ -2351,7 +2344,7 @@
      {
       "etichetta": "2022/23",
       "nome": "Baroque Works",
-      "allenatore": "Teppenny",
+      "allenatore": "Teppenny e Oddi",
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
@@ -2359,7 +2352,7 @@
      {
       "etichetta": "2023/24",
       "nome": "Baroque Works",
-      "allenatore": "Teppenny",
+      "allenatore": "Teppenny e Oddi",
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
@@ -3075,7 +3068,8 @@
     "daPresidenti": "Batu e Stefano",
     "a": "I Cugini",
     "aPresidenti": "Livro e Giorgio",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2010",
@@ -3084,7 +3078,8 @@
     "daPresidenti": "Duilio",
     "a": "Duilio",
     "aPresidenti": "Paio",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2012",
@@ -3093,7 +3088,8 @@
     "daPresidenti": "Paio",
     "a": "Duilio",
     "aPresidenti": "Gaul e Peter",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2012",
@@ -3102,7 +3098,8 @@
     "daPresidenti": "Piero",
     "a": "Gli Adoni",
     "aPresidenti": "Giorgio e Fra",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2013",
@@ -3111,7 +3108,8 @@
     "daPresidenti": "Meme",
     "a": "Boomerang",
     "aPresidenti": "Mana",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2013",
@@ -3120,7 +3118,8 @@
     "daPresidenti": "Giorgio e Fra",
     "a": "Grande Fratello",
     "aPresidenti": "Rasta",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2014",
@@ -3129,7 +3128,8 @@
     "daPresidenti": "Rasta",
     "a": "Grande Fratello",
     "aPresidenti": "Manuel, Gugo e Pierini",
-    "motivo": "stesso posto in classifica ma nessun presidente in comune"
+    "motivo": "stesso posto in classifica ma nessun presidente in comune",
+    "ritorni": []
    },
    {
     "annata": "2015/16",
@@ -3198,7 +3198,7 @@
     "daPresidenti": "Jurgen, Alle E Oddi",
     "a": "Los Pollos Chiarenzanos",
     "aPresidenti": "Jurgen, Alle E Oddi",
-    "motivo": "presidenti in comune: jurgen, alle, oddi",
+    "motivo": "presidenti in comune: jurgen, teppenny, oddi",
     "dataIncerta": true
    },
    {
@@ -3208,7 +3208,8 @@
     "daPresidenti": "Christian e Boss",
     "a": "Acqua Brillante",
     "aPresidenti": "Maggio e Martins",
-    "motivo": "passaggio di mano"
+    "motivo": "passaggio di mano",
+    "ritorni": []
    },
    {
     "annata": "2015/16",
@@ -3267,7 +3268,7 @@
     "daPresidenti": "Pierini Alle e Gare",
     "a": "Mappet",
     "aPresidenti": "Alle Pierini e Gare",
-    "motivo": "presidenti in comune: alle, pierini, gare",
+    "motivo": "presidenti in comune: teppenny, pierini, gare",
     "dataIncerta": false
    },
    {
@@ -3296,8 +3297,11 @@
     "da": "Dick Dastardly",
     "daPresidenti": "Gare Ciba e Gnappo",
     "a": "Baroque Works",
-    "aPresidenti": "Teppenny",
-    "motivo": "passaggio di mano"
+    "aPresidenti": "Teppenny e Oddi",
+    "motivo": "passaggio di mano",
+    "ritorni": [
+     "teppenny"
+    ]
    },
    {
     "annata": "2021/22",
@@ -4140,6 +4144,95 @@
     ]
    },
    {
+    "nome": "teppenny",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Mappet"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Baroque Works"
+     }
+    ],
+    "alias": [
+     "Alle"
+    ],
+    "stagioni": 14,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos",
+     "New Day",
+     "Mappet",
+     "Baroque Works"
+    ]
+   },
+   {
     "nome": "gaul",
     "tappe": [
      {
@@ -4565,6 +4658,66 @@
     ]
    },
    {
+    "nome": "oddi",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Baroque Works"
+     }
+    ],
+    "alias": [],
+    "stagioni": 9,
+    "dal": "2014",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos",
+     "Baroque Works"
+    ]
+   },
+   {
     "nome": "andre",
     "tappe": [
      {
@@ -4605,84 +4758,6 @@
     "attivo": true,
     "squadre": [
      "Top Team"
-    ]
-   },
-   {
-    "nome": "oddi",
-    "tappe": [
-     {
-      "annata": "2014",
-      "anno": 2014,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2015/16",
-      "anno": 2015,
-      "squadra": "Los Pollos Chiarenzanos"
-     },
-     {
-      "annata": "2016/17",
-      "anno": 2016,
-      "squadra": "Los Pollos Chiarenzanos"
-     },
-     {
-      "annata": "2017/18",
-      "anno": 2017,
-      "squadra": "Los Pollos Chiarenzanos"
-     },
-     {
-      "annata": "2024/25",
-      "anno": 2024,
-      "squadra": "Baroque Works"
-     }
-    ],
-    "alias": [],
-    "stagioni": 5,
-    "dal": "2014",
-    "al": "2024/25",
-    "attivo": true,
-    "squadre": [
-     "Shanga Ghebber",
-     "Los Pollos Chiarenzanos",
-     "Baroque Works"
-    ]
-   },
-   {
-    "nome": "teppenny",
-    "tappe": [
-     {
-      "annata": "2020/21",
-      "anno": 2020,
-      "squadra": "Baroque Works"
-     },
-     {
-      "annata": "2021/22",
-      "anno": 2021,
-      "squadra": "Baroque Works"
-     },
-     {
-      "annata": "2022/23",
-      "anno": 2022,
-      "squadra": "Baroque Works"
-     },
-     {
-      "annata": "2023/24",
-      "anno": 2023,
-      "squadra": "Baroque Works"
-     },
-     {
-      "annata": "2024/25",
-      "anno": 2024,
-      "squadra": "Baroque Works"
-     }
-    ],
-    "alias": [],
-    "stagioni": 5,
-    "dal": "2020/21",
-    "al": "2024/25",
-    "attivo": true,
-    "squadre": [
-     "Baroque Works"
     ]
    },
    {
@@ -4900,67 +4975,6 @@
      "New Day",
      "Mappet",
      "Acqua Brillante"
-    ]
-   },
-   {
-    "nome": "alle",
-    "tappe": [
-     {
-      "annata": "2009",
-      "anno": 2009,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2010",
-      "anno": 2010,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2012",
-      "anno": 2012,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2013",
-      "anno": 2013,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2014",
-      "anno": 2014,
-      "squadra": "Shanga Ghebber"
-     },
-     {
-      "annata": "2015/16",
-      "anno": 2015,
-      "squadra": "Los Pollos Chiarenzanos"
-     },
-     {
-      "annata": "2016/17",
-      "anno": 2016,
-      "squadra": "New Day"
-     },
-     {
-      "annata": "2017/18",
-      "anno": 2017,
-      "squadra": "New Day"
-     },
-     {
-      "annata": "2018/19",
-      "anno": 2018,
-      "squadra": "Mappet"
-     }
-    ],
-    "alias": [],
-    "stagioni": 9,
-    "dal": "2009",
-    "al": "2018/19",
-    "attivo": false,
-    "squadre": [
-     "Shanga Ghebber",
-     "Los Pollos Chiarenzanos",
-     "New Day",
-     "Mappet"
     ]
    },
    {
@@ -5601,19 +5615,6 @@
       "incompleta": false
      }
     }
-   },
-   {
-    "anno": 2005,
-    "stagione": 1,
-    "per": {
-     "Campionato": {
-      "squadra": "L'Invincibile Armada",
-      "franchigia": "Hellfire F.C.",
-      "punti": 0,
-      "corretta": false,
-      "incompleta": false
-     }
-    }
    }
   ],
   "vittorie": [
@@ -5670,23 +5671,6 @@
     "totale": 3
    },
    {
-    "squadra": "L'Invincibile Armada",
-    "franchigia": "Hellfire F.C.",
-    "per": {
-     "Campionato": [
-      {
-       "anno": 2013,
-       "stagione": 5
-      },
-      {
-       "anno": 2005,
-       "stagione": 1
-      }
-     ]
-    },
-    "totale": 2
-   },
-   {
     "squadra": "Shanga Ghebber",
     "franchigia": "Albanian Sniper",
     "per": {
@@ -5723,6 +5707,19 @@
     "franchigia": "Acqua Brillante",
     "per": {
      "Coppa Jolly": [
+      {
+       "anno": 2013,
+       "stagione": 5
+      }
+     ]
+    },
+    "totale": 1
+   },
+   {
+    "squadra": "L'Invincibile Armada",
+    "franchigia": "Hellfire F.C.",
+    "per": {
+     "Campionato": [
       {
        "anno": 2013,
        "stagione": 5
@@ -6530,18 +6527,6 @@
     "punti": 0,
     "note": "",
     "franchigia": "Piazza Affari"
-   },
-   {
-    "competizione": "Campionato",
-    "squadra": "L'Invincibile Armada",
-    "idSquadra": 3,
-    "anno": 2005,
-    "stagione": 1,
-    "posizione": 1,
-    "allenatore": "Ajo",
-    "punti": 0,
-    "note": "",
-    "franchigia": "Hellfire F.C."
    }
   ]
  },

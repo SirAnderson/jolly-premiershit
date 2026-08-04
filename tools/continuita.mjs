@@ -216,13 +216,19 @@ export function ricostruisci(stagioni) {
           a.motivo = 'stesso posto in classifica ma nessun presidente in comune';
         }
         if (a.passaggio) {
+          // Chi arriva può essere già stato in questo stesso posto in passato:
+          // non è un volto nuovo, è un ritorno.
+          const passati = new Set(a.catena.tappe.flatMap((t) => t.presidenti));
+          const ritorni = sq.presidenti.filter((p) => passati.has(p));
           passaggi.push({
             annata: st.etichetta, tipo: 'passaggio',
             da: ultima.nome, daPresidenti: ultima.allenatore,
             a: sq.nome, aPresidenti: sq.allenatore,
             motivo: a.motivo ?? 'nessun presidente in comune: unica uscita e unico ingresso della stagione',
+            ritorni,
           });
           tappa.passaggio = true;
+          if (ritorni.length) tappa.ritorni = ritorni;
         } else if (ultima.nome !== sq.nome) {
           // Se il nome precedente viene dall'albo, sappiamo che il cambio è
           // avvenuto *entro* questa stagione, non che sia avvenuto qui: l'albo

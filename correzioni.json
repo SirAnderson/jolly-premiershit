@@ -14,6 +14,11 @@
    "canonico": "Ricky",
    "alias": ["R"],
    "nota": "Stessa persona: dal 2018/19 Top Team lo registra come 'R'. Senza questa equivalenza il 2018/19 sembrava un passaggio di mano"
+  },
+  {
+   "canonico": "Teppenny",
+   "alias": ["Alle"],
+   "nota": "Stessa persona: 'Alle' fino a Mappet nel 2018/19, 'Teppenny' da Baroque Works nel 2020/21"
   }
  ],
 
@@ -30,6 +35,11 @@
 
  "alboScarta": [
   {
+   "anno": 2005,
+   "stagione": 1,
+   "motivo": "Troppo vecchio per il palmares: l'unica riga del 2005 e' il campionato de L'Invincibile Armada"
+  },
+  {
    "anno": 2007,
    "stagione": 2,
    "motivo": "L'albo registra due campionati per il 2007 e per il 2008: non e' mai stato cosi'. Del 2007 resta la riga di Piazza Affari (stagione 1)"
@@ -38,6 +48,14 @@
    "anno": 2008,
    "stagione": 1,
    "motivo": "Del 2008 resta la riga di Seven Heaven (stagione 2)"
+  }
+ ],
+
+ "presidentiSquadra": [
+  {
+   "squadra": "Baroque Works",
+   "presidenti": "Teppenny e Oddi",
+   "motivo": "Oddi e' co-presidente da quando la squadra esiste: i backup lo registrano solo dal 2024/25. Vale per ogni stagione in cui Baroque Works ha partecipato"
   }
  ],
 

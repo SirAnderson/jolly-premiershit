@@ -751,7 +751,11 @@ function viewFranchigie() {
 
   const passCols = [
     { key: 'annata', label: 'Stagione', l: true, sticky: true, html: (p) => `${h(p.annata)}${p.dataIncerta ? ' <span class="dim" title="Il nome precedente viene dall’albo, che ne conserva uno solo per il 2009-2014: il cambio è avvenuto entro questa stagione">o prima</span>' : ''}` },
-    { key: 'tipo', label: '', l: true, html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>` },
+    {
+      key: 'tipo', label: '', l: true,
+      html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>` +
+        (p.ritorni?.length ? ` <span class="chip" style="text-transform:capitalize" title="Era già stato in questa squadra">rientra ${h(p.ritorni.join(', '))}</span>` : ''),
+    },
     { key: 'da', label: 'Prima', l: true, html: (p) => `<b>${h(p.da)}</b> <span class="dim">${h(p.daPresidenti ?? '')}</span>` },
     { key: 'a', label: 'Dopo', l: true, html: (p) => `<b>${h(p.a)}</b> <span class="dim">${h(p.aPresidenti ?? '')}</span>` },
   ];
