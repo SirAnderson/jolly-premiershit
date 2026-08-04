@@ -536,8 +536,16 @@ a.match__score--link:hover {
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 720px) {
-  /* il risultato è il bersaglio da toccare per aprire il tabellino: 44px */
-  a.match__score--link { min-height: 44px; display: grid; place-items: center; }
+  /* Il risultato è il bersaglio da toccare per aprire il tabellino: 44px.
+     Flex e non grid: con grid le tre parti del punteggio (2, –, 0) diventano
+     tre righe della griglia e il risultato va a capo. */
+  a.match__score--link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
   .brandmark span { display: none; }
   .viewhead { align-items: flex-start; }
   .hide-sm { display: none; }

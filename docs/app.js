@@ -530,6 +530,33 @@ function viewStatistiche(s) {
 
 const RUOLO_LETTERA = { 1: 'P', 2: 'D', 3: 'C', 4: 'A', 5: 'P', 6: 'D', 7: 'C', 8: 'A' };
 
+const maiuscolo = (t) => t === t.toLocaleUpperCase('it') && /[A-ZÀ-Þ]/.test(t);
+
+/** "NICOLUSSI CAVIGLIA Hans" → "Nicolussi Caviglia H.", per stringere la tabella. */
+function nomeBreve(raw) {
+  const tok = String(raw ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!tok.length) return '';
+  // Nei backup il cognome è in maiuscolo e viene prima: è quello il confine.
+  let i = 0;
+  while (i < tok.length && maiuscolo(tok[i])) i++;
+  if (i === 0) return String(raw); // formato inatteso: meglio lasciarlo intero
+  const cap = (w) => w.toLocaleLowerCase('it')
+    .replace(/(^|['’-])([a-zà-ÿ])/g, (_, sep, c) => sep + c.toLocaleUpperCase('it'));
+  const nomi = tok.slice(i);
+  return tok.slice(0, i).map(cap).join(' ') + (nomi.length ? ` ${nomi[0][0].toLocaleUpperCase('it')}.` : '');
+}
+
+/** Cella del nome giocatore: abbreviata, con il nome intero nel titolo. */
+function cellaNome(nome) {
+  // Alcuni tabellini portano un id al posto del nome: il giocatore non è più in
+  // archivio. Meglio dirlo che mostrare "-1".
+  if (/^-?\d+$/.test(String(nome).trim())) {
+    return '<span class="dim" title="Giocatore non presente nell’archivio di questo backup">sconosciuto</span>';
+  }
+  const breve = nomeBreve(nome);
+  return `<b${breve !== nome ? ` title="${h(nome)}"` : ''}>${h(breve)}</b>`;
+}
+
 async function loadTabellini(seasonId, gio) {
   const k = `${seasonId}-${gio}`;
   if (state.tabellini.has(k)) return state.tabellini.get(k);
@@ -587,7 +614,7 @@ function bloccoSquadra(b) {
         return `<span class="chip chip--role" title="${entrato ? 'dalla panchina' : 'titolare'}">${l}${entrato ? '<span aria-hidden="true">↑</span>' : ''}</span>`;
       },
     },
-    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (g) => `<b>${h(g.nome)}</b>` },
+    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (g) => cellaNome(g.nome) },
     { key: 'serieA', label: 'Squadra', l: true, html: (g) => (/^\{/.test(g.serieA) ? `<span class="dim">${h(g.serieA.replace(/[{}]/g, '').toLowerCase())}</span>` : h(g.serieA)) },
     { key: 'voto', label: 'Voto', html: (g) => (g.voto == null ? '<span class="dim">sv</span>' : f1.format(g.voto)) },
     {
@@ -625,7 +652,7 @@ function bloccoSquadra(b) {
       <dt>Gol</dt><dd class="strong">${t.gol}</dd>
       ${t.rigori ? `<dt>Calci di rigore</dt><dd class="strong">${t.rigori.gol}</dd>` : ''}
     </dl>
-    ${t.rigori ? `<p class="rigoristi">Rigoristi: ${h(t.rigori.lista.map((nome, i) => `${nome} (${t.rigori.voti[i] ?? 'sv'})`).join(', '))}</p>` : ''}
+    ${t.rigori ? `<p class="rigoristi">Rigoristi: ${h(t.rigori.lista.map((nome, i) => `${nomeBreve(nome)} (${t.rigori.voti[i] ?? 'sv'})`).join(', '))}</p>` : ''}
   </div>`;
 }
 
