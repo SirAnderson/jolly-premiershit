@@ -98,11 +98,11 @@ Scelte che vale la pena conoscere:
 - **Costo dei giocatori.** Nelle rose il campo che sembra il numero di maglia sono in
   realtà i **crediti pagati**: verificato confrontandolo col registro dei bilanci
   (371 movimenti su 373 coincidono; le 2 eccezioni sono riacquisti a zero).
-- **Statistiche dei giocatori.** Vengono da `fmsQueryQ1.js` e valgono per l'intera
-  stagione di Serie A, non solo per le giornate in cui il giocatore è stato schierato.
+- **Statistiche dei giocatori.** Valgono per l'intera stagione di Serie A, non solo per le
+  giornate in cui il giocatore è stato schierato: quel dato, più preciso, sta nei tabellini.
 - **Eliminazione diretta.** Nelle finali e semifinali di coppa il punteggio comprende i
   calci di rigore, quindi può non rispecchiare i fantapunti (es. una finale 9-8 con 74
-  contro 72,5). È indicato in una nota nel calendario.
+  contro 72,5): il tabellino della partita lo mostra riga per riga.
 - **Squadre che cambiano nome.** Le pagine di stagione mostrano sempre il nome dell'epoca.
   Per palmarès, albo d'oro e all-time i nomi vengono uniti secondo `franchigie.json`, che è
   esplicito e modificabile: contiene anche i casi **non** uniti e il perché. Il builder
