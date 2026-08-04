@@ -11,7 +11,8 @@ tools/build.mjs       genera docs/data/*.json dalle cartelle-stagione
 tools/serve.mjs       server statico per l'anteprima locale
 docs/                 il sito pubblicato da GitHub Pages
 docs/data/            JSON generati (index.json + una stagione per file)
-franchigie.json       quali nomi diversi sono la stessa squadra (solo albo e all-time)
+tools/continuita.mjs  ricostruisce le franchigie dai presidenti, stagione per stagione
+franchigie.json       override manuali dell'identita delle squadre (di norma vuoto)
 ```
 
 ## Aggiungere una stagione
@@ -104,13 +105,11 @@ Scelte che vale la pena conoscere:
   calci di rigore, quindi può non rispecchiare i fantapunti (es. una finale 9-8 con 74
   contro 72,5): il tabellino della partita lo mostra riga per riga.
 - **Squadre che cambiano nome.** Le pagine di stagione mostrano sempre il nome dell'epoca.
-  Per palmarès, albo d'oro e all-time i nomi vengono uniti secondo `franchigie.json`, che è
-  esplicito e modificabile: contiene anche i casi **non** uniti e il perché. Il builder
-  **valida** ogni unione: se due nomi uniti compaiono nella stessa stagione, l'unione viene
+  Per palmarès, albo d'oro e all-time l'identità della squadra viene dalla ricostruzione dai
+  presidenti (vedi sotto), non da una mappa scritta a mano.  serve solo
+  come override per i casi che i dati non possono risolvere, e di norma è vuoto. Il builder
+  **valida** ogni unione: se due nomi uniti compaiono nella stessa stagione l'unione viene
   scartata con un avviso, perché due squadre in campo insieme non possono essere la stessa.
-  È così che si è scoperto che New Day non è Acqua Brillante: coesistono nel 2016/17 e
-  2017/18 (l'allenatore Pierini passa ad Acqua Brillante nel 2019/20, ma è un allenatore
-  che cambia squadra, non una franchigia che continua).
 - **Tabellini.** Un file per giornata sotto `docs/data/tabellini/` (~35 kB), scaricato
   solo quando si apre una partita. Per ogni squadra: formazione con voti, bonus e
   fantavoti, modificatore scomposto per reparto, fattore campo, parziale, totale e gol.
@@ -166,6 +165,7 @@ Risultato: 10 franchigie, tutte presenti dal 2009 al 2024/25, 17 cambi di nome e
 di mano (Inchinatevi allo Shogun → Acqua Brillante nel 2015/16, Dick Dastardly → Baroque
 Works nel 2020/21, Real Colizzati → Hellfire F.C. nel 2022/23).
 
-La ricostruzione è mostrata nella pagina Franchigie ed è un **fatto derivato dai dati**;
-`franchigie.json` resta l'ultima parola per palmarès e all-time, perché l'identità di una
-squadra è anche una convenzione della lega. Dove le due non concordano, il build lo scrive.
+La ricostruzione è mostrata nella pagina Franchigie e **decide l'identità delle squadre in
+tutto il sito**: palmarès, albo d'oro e classifica all-time seguono lo slot, quindi chi
+prende una squadra ne eredita storia e trofei. Le decisioni prese dalla lega su casi
+ambigui sono registrate in  sotto .

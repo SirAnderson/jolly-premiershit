@@ -1,51 +1,22 @@
 {
- "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per albo d'oro, palmares e classifica all-time: le pagine di stagione mostrano sempre il nome dell'epoca. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Include anche i nomi dell'era pre-archivio (2005-2014), che compaiono solo nell'albo d'oro interno ai backup. Il builder rifiuta un'unione se i nomi coinvolti compaiono nella stessa stagione. Modifica e rilancia 'node tools/build.mjs'.",
- "unioni": [
+ "_nota": "Override manuali dell'identita' delle squadre. Di norma NON servono: le franchigie vengono ricostruite dai presidenti stagione per stagione (tools/continuita.mjs) e quella ricostruzione vale per palmares, albo d'oro e all-time. Un'unione elencata qui vince sulla ricostruzione per tutti i nomi che cita, ed e' segnata con ⚑ nell'output del build. Serve solo dove i dati non bastano: per esempio se una stagione mancasse e la catena si spezzasse. Dopo ogni modifica: node tools/build.mjs",
+ "unioni": [],
+
+ "_decisioni": [
   {
-   "franchigia": "ChinaGhebber",
-   "nomi": ["Shanga Ghebber", "ChinaGabber", "ChinaGhebber"],
-   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico. Shanga Ghebber e' l'era pre-archivio, indicata dagli allenatori della lega"
+   "caso": "Shanga Ghebber",
+   "scelta": "segue lo slot e i presidenti: Shanga Ghebber → Los Pollos Chiarenzanos → Albanian Sniper",
+   "perche": "Gabri lascia Shanga Ghebber nel 2012 e passa a I Cugini (poi ChinaGabber, poi ChinaGhebber). I campionati 2012 e 2014 di Shanga Ghebber li vince il gruppo di Jurgen e Alle, senza Gabri, quindi vanno alla catena di Albanian Sniper. Il nome 'Ghebber' ha seguito Gabri, i risultati no."
   },
   {
-   "franchigia": "Arro-Gandhi",
-   "nomi": ["Animal Friends", "The Animals", "Arro-Gandhi"],
-   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia; Animal Friends e' l'era pre-archivio, indicata dagli allenatori della lega"
+   "caso": "passaggi di mano",
+   "scelta": "la nuova gestione eredita storia e trofei della precedente",
+   "perche": "In una lega a numero chiuso il posto e' la franchigia. I tre passaggi ricostruiti sono Inchinatevi allo Shogun → Acqua Brillante (2015/16), Dick Dastardly → Baroque Works (2020/21), Real Colizzati → Hellfire F.C. (2022/23)."
   },
   {
-   "franchigia": "Albanian Sniper",
-   "nomi": ["Los Pollos Chiarenzanos", "Albanian Sniper"],
-   "motivo": "consecutive (fino al 2020/21 e dal 2021/22), allenatore Jurgen in continuita'"
-  },
-  {
-   "franchigia": "Justice League Unlimited",
-   "nomi": ["Hamana Club", "Hamana State Warriors", "Justice League Unlimited"],
-   "motivo": "tre nomi consecutivi (2015-17, 2017-24, 2024-), allenatore Mana in tutti"
-  },
-  {
-   "franchigia": "Top Team",
-   "nomi": ["Seven Heaven", "RC Auto", "Top Team"],
-   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky; Seven Heaven e' l'era pre-archivio, indicata dagli allenatori della lega"
-  },
-  {
-   "franchigia": "Hellfire F.C.",
-   "nomi": ["L'Invincibile Armada", "Real Colizzati", "Hellfire F.C."],
-   "motivo": "indicato dagli allenatori della lega: L'Invincibile Armada nell'era pre-archivio, poi Real Colizzati fino al 2021/22 e Hellfire F.C. dal 2022/23"
-  },
-  {
-   "franchigia": "Mappet",
-   "nomi": ["New Team", "New Day", "Mappet"],
-   "motivo": "tre nomi consecutivi (2015/16, 2016-18, 2018/19), allenatore Pierini in tutti"
-  }
- ],
- "_noteEraPreArchivio": "Boomerang (Campionato 2010) e Inchinatevi allo Shogun Mitsokunimito (Coppa Jolly 2013) non sono stati ricondotti a nessuna squadra di oggi: restano nel palmares col nome dell'epoca. Duilio, Grande Fratello e I Cugini compaiono nell'albo senza titoli.",
- "candidatiIncerti": [
-  {
-   "nomi": ["New Day", "Acqua Brillante"],
-   "motivo": "NON unibili: coesistono nel 2016/17 e 2017/18 (e Mappet con Acqua Brillante nel 2018/19, New Team nel 2015/16). Pierini passa ad Acqua Brillante come co-allenatore dal 2019/20, ma si tratta di un allenatore che cambia squadra, non della stessa franchigia."
-  },
-  {
-   "nomi": ["Dick Dastardly", "Baroque Works"],
-   "motivo": "consecutive (2019/20 e dal 2020/21) e mai insieme, ma allenatori diversi (Gare, Ciba e Gnappo contro Teppenny): NON unite in assenza di conferma."
+   "caso": "New Day e Acqua Brillante",
+   "scelta": "squadre diverse",
+   "perche": "Coesistono nel 2016/17 e 2017/18. Pierini passa ad Acqua Brillante come co-presidente nel 2019/20, ma e' una persona che cambia squadra. La catena di New Day e' Grande Fratello → New Team → New Day → Mappet → Dick Dastardly → Baroque Works."
   }
  ]
 }

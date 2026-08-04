@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T16:20:06.664Z",
+ "generato": "2026-08-04T16:31:06.445Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -322,21 +322,26 @@
  "allTime": [
   {
    "nome": "Baroque Works",
-   "allenatore": "Teppenny",
-   "exNomi": [],
-   "stagioni": 5,
-   "pt": 296,
-   "g": 180,
-   "v": 87,
-   "n": 35,
-   "p": 58,
-   "gf": 324,
-   "gs": 285,
-   "totFp": 13076,
+   "allenatore": "Manuel, Gugo e Pierini",
+   "exNomi": [
+    "Dick Dastardly",
+    "Mappet",
+    "New Day",
+    "New Team"
+   ],
+   "stagioni": 10,
+   "pt": 544,
+   "g": 360,
+   "v": 158,
+   "n": 70,
+   "p": 132,
+   "gf": 601,
+   "gs": 586,
+   "totFp": 25889.5,
    "titoli": 1,
    "coppe": 4,
-   "podi": 3,
-   "ultimi": 0,
+   "podi": 4,
+   "ultimi": 1,
    "posizioni": [
     {
      "stagione": 16,
@@ -367,12 +372,42 @@
      "anno": "2020/21",
      "pos": 5,
      "nome": "Baroque Works"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 8,
+     "nome": "Dick Dastardly"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 10,
+     "nome": "Mappet"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 5,
+     "nome": "New Day"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 4,
+     "nome": "New Day"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 3,
+     "nome": "New Team"
     }
    ],
-   "dr": 39,
-   "mediaPt": 1.64,
-   "mediaFp": 72.644,
-   "posMedia": 3.6
+   "dr": 15,
+   "mediaPt": 1.51,
+   "mediaFp": 71.915,
+   "posMedia": 4.8
   },
   {
    "nome": "Piazza Affari",
@@ -713,57 +748,6 @@
    "posMedia": 5.1
   },
   {
-   "nome": "Mappet",
-   "allenatore": "Manuel, Gugo e Pierini",
-   "exNomi": [
-    "New Day",
-    "New Team"
-   ],
-   "stagioni": 4,
-   "pt": 202,
-   "g": 144,
-   "v": 59,
-   "n": 25,
-   "p": 60,
-   "gf": 230,
-   "gs": 247,
-   "totFp": 10291,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 1,
-   "ultimi": 1,
-   "posizioni": [
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 10,
-     "nome": "Mappet"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 5,
-     "nome": "New Day"
-    },
-    {
-     "stagione": 8,
-     "anno": "2016/17",
-     "pos": 4,
-     "nome": "New Day"
-    },
-    {
-     "stagione": 7,
-     "anno": "2015/16",
-     "pos": 3,
-     "nome": "New Team"
-    }
-   ],
-   "dr": -17,
-   "mediaPt": 1.4,
-   "mediaFp": 71.465,
-   "posMedia": 5.5
-  },
-  {
    "nome": "Top Team",
    "allenatore": "Ricky e Ciba",
    "exNomi": [
@@ -1022,36 +1006,6 @@
    "posMedia": 5.2
   },
   {
-   "nome": "Dick Dastardly",
-   "allenatore": "Gare Ciba e Gnappo",
-   "exNomi": [],
-   "stagioni": 1,
-   "pt": 46,
-   "g": 36,
-   "v": 12,
-   "n": 10,
-   "p": 14,
-   "gf": 47,
-   "gs": 54,
-   "totFp": 2522.5,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 0,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 8,
-     "nome": "Dick Dastardly"
-    }
-   ],
-   "dr": -7,
-   "mediaPt": 1.28,
-   "mediaFp": 70.069,
-   "posMedia": 8
-  },
-  {
    "nome": "ChinaGhebber",
    "allenatore": "Livro e Gabri",
    "exNomi": [
@@ -1142,7 +1096,8 @@
    "allenatore": "Mana",
    "exNomi": [
     "Hamana State Warriors",
-    "Hamana Club"
+    "Hamana Club",
+    "Boomerang"
    ],
    "stagioni": 10,
    "pt": 402,
@@ -1346,24 +1301,32 @@
     "stagioni": 10
    },
    {
-    "nome": "ChinaGhebber",
+    "nome": "Albanian Sniper",
     "exNomi": [
-     "ChinaGabber",
+     "Los Pollos Chiarenzanos",
      "Shanga Ghebber"
     ],
     "per": {
-     "Coppa Jolly": [
+     "Supercoppa Jolly": [
       {
        "anno": "2019/20",
        "id": "2019-20",
-       "come": "ChinaGhebber",
-       "dettaglio": "Acqua Brillante 6-7 ChinaGhebber"
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos"
       },
       {
-       "anno": "2017/18",
-       "id": "2017-18",
-       "come": "ChinaGabber",
-       "dettaglio": "ChinaGabber 3-1 Hamana State Warriors"
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos"
       },
       {
        "anno": "2009",
@@ -1373,12 +1336,6 @@
       }
      ],
      "Campionato": [
-      {
-       "anno": "2017/18",
-       "id": "2017-18",
-       "come": "ChinaGabber",
-       "dettaglio": "63 pt"
-      },
       {
        "anno": "2014",
        "come": "Shanga Ghebber",
@@ -1490,7 +1447,7 @@
      ]
     },
     "totale": 5,
-    "stagioni": 5
+    "stagioni": 10
    },
    {
     "nome": "Hellfire F.C.",
@@ -1532,40 +1489,10 @@
     "stagioni": 10
    },
    {
-    "nome": "Albanian Sniper",
-    "exNomi": [
-     "Los Pollos Chiarenzanos"
-    ],
-    "per": {
-     "Supercoppa Jolly": [
-      {
-       "anno": "2019/20",
-       "id": "2019-20",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos"
-      }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2018/19",
-       "id": "2018-19",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos"
-      },
-      {
-       "anno": "2015/16",
-       "id": "2015-16",
-       "come": "Los Pollos Chiarenzanos",
-       "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos"
-      }
-     ]
-    },
-    "totale": 3,
-    "stagioni": 10
-   },
-   {
     "nome": "Acqua Brillante",
-    "exNomi": [],
+    "exNomi": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ],
     "per": {
      "Campionato": [
       {
@@ -1581,10 +1508,48 @@
        "id": "2016-17",
        "come": "Acqua Brillante",
        "dettaglio": "Acqua Brillante 2-1 Bancomat"
+      },
+      {
+       "anno": "2013",
+       "come": "Inchinatevi allo Shogun Mitsokunimito",
+       "dettaglio": "3 pt",
+       "preArchivio": true
       }
      ]
     },
-    "totale": 2,
+    "totale": 3,
+    "stagioni": 10
+   },
+   {
+    "nome": "ChinaGhebber",
+    "exNomi": [
+     "ChinaGabber"
+    ],
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "ChinaGhebber",
+       "dettaglio": "Acqua Brillante 6-7 ChinaGhebber"
+      },
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "ChinaGabber 3-1 Hamana State Warriors"
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "63 pt"
+      }
+     ]
+    },
+    "totale": 3,
     "stagioni": 10
    },
    {
@@ -1612,8 +1577,12 @@
     "stagioni": 10
    },
    {
-    "nome": "Boomerang",
-    "exNomi": [],
+    "nome": "Justice League Unlimited",
+    "exNomi": [
+     "Hamana State Warriors",
+     "Hamana Club",
+     "Boomerang"
+    ],
     "per": {
      "Campionato": [
       {
@@ -1625,50 +1594,7 @@
      ]
     },
     "totale": 1,
-    "stagioni": null
-   },
-   {
-    "nome": "Inchinatevi allo Shogun Mitsokunimito",
-    "exNomi": [],
-    "per": {
-     "Coppa Jolly": [
-      {
-       "anno": "2013",
-       "come": "Inchinatevi allo Shogun Mitsokunimito",
-       "dettaglio": "3 pt",
-       "preArchivio": true
-      }
-     ]
-    },
-    "totale": 1,
-    "stagioni": null
-   },
-   {
-    "nome": "Dick Dastardly",
-    "exNomi": [],
-    "per": {},
-    "totale": 0,
-    "stagioni": 1
-   },
-   {
-    "nome": "Justice League Unlimited",
-    "exNomi": [
-     "Hamana State Warriors",
-     "Hamana Club"
-    ],
-    "per": {},
-    "totale": 0,
     "stagioni": 10
-   },
-   {
-    "nome": "Mappet",
-    "exNomi": [
-     "New Day",
-     "New Team"
-    ],
-    "per": {},
-    "totale": 0,
-    "stagioni": 4
    }
   ]
  },
@@ -5126,59 +5052,7 @@
     "anniMancanti": 1
    }
   ],
-  "divergenze": [
-   {
-    "unione": [
-     "Shanga Ghebber",
-     "ChinaGabber",
-     "ChinaGhebber"
-    ],
-    "ricostruzione": [
-     "Albanian Sniper",
-     "ChinaGhebber"
-    ]
-   },
-   {
-    "franchigia": "Acqua Brillante",
-    "nonUniti": [
-     "Inchinatevi allo Shogun Mitsokunimito"
-    ]
-   },
-   {
-    "franchigia": "Albanian Sniper",
-    "nonUniti": [
-     "Shanga Ghebber"
-    ]
-   },
-   {
-    "franchigia": "Bancomat",
-    "nonUniti": [
-     "Duilio"
-    ]
-   },
-   {
-    "franchigia": "Baroque Works",
-    "nonUniti": [
-     "Grande Fratello",
-     "New Team",
-     "New Day",
-     "Mappet",
-     "Dick Dastardly"
-    ]
-   },
-   {
-    "franchigia": "ChinaGhebber",
-    "nonUniti": [
-     "I Cugini"
-    ]
-   },
-   {
-    "franchigia": "Justice League Unlimited",
-    "nonUniti": [
-     "Boomerang"
-    ]
-   }
-  ]
+  "forzate": []
  },
  "storico": {
   "finoAl": 2014,
@@ -5189,7 +5063,7 @@
     "per": {
      "Campionato": {
       "squadra": "Shanga Ghebber",
-      "franchigia": "ChinaGhebber",
+      "franchigia": "Albanian Sniper",
       "punti": 67
      }
     }
@@ -5210,7 +5084,7 @@
      },
      "Coppa Jolly": {
       "squadra": "Inchinatevi allo Shogun Mitsokunimito",
-      "franchigia": null,
+      "franchigia": "Acqua Brillante",
       "punti": 3
      }
     }
@@ -5221,7 +5095,7 @@
     "per": {
      "Campionato": {
       "squadra": "Shanga Ghebber",
-      "franchigia": "ChinaGhebber",
+      "franchigia": "Albanian Sniper",
       "punti": 60
      },
      "Coppa Jolly": {
@@ -5248,7 +5122,7 @@
     "per": {
      "Campionato": {
       "squadra": "Boomerang",
-      "franchigia": null,
+      "franchigia": "Justice League Unlimited",
       "punti": 71
      },
      "Coppa Jolly": {
@@ -5269,7 +5143,7 @@
      },
      "Coppa Jolly": {
       "squadra": "Shanga Ghebber",
-      "franchigia": "ChinaGhebber",
+      "franchigia": "Albanian Sniper",
       "punti": 3
      }
     }
@@ -5383,7 +5257,7 @@
    },
    {
     "squadra": "Shanga Ghebber",
-    "franchigia": "ChinaGhebber",
+    "franchigia": "Albanian Sniper",
     "per": {
      "Campionato": [
       {
@@ -5442,7 +5316,7 @@
    },
    {
     "squadra": "Boomerang",
-    "franchigia": null,
+    "franchigia": "Justice League Unlimited",
     "per": {
      "Campionato": [
       {
@@ -5455,7 +5329,7 @@
    },
    {
     "squadra": "Inchinatevi allo Shogun Mitsokunimito",
-    "franchigia": null,
+    "franchigia": "Acqua Brillante",
     "per": {
      "Coppa Jolly": [
       {
@@ -5482,7 +5356,7 @@
     "allenatore": "Jurgen, Alle E Oddi",
     "punti": 67,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -5493,7 +5367,7 @@
     "allenatore": "Mana",
     "punti": 66,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Campionato",
@@ -5526,7 +5400,7 @@
     "allenatore": "Livro e Gabri",
     "punti": 51,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -5537,7 +5411,7 @@
     "allenatore": "Manuel, Gugo e Pierini",
     "punti": 50,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -5548,7 +5422,7 @@
     "allenatore": "Gaul e Peter",
     "punti": 49,
     "note": "",
-    "franchigia": null
+    "franchigia": "Bancomat"
    },
    {
     "competizione": "Campionato",
@@ -5581,7 +5455,7 @@
     "allenatore": "Christian e Boss",
     "punti": 18,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Campionato",
@@ -5614,7 +5488,7 @@
     "allenatore": "Mana",
     "punti": 58,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Campionato",
@@ -5625,7 +5499,7 @@
     "allenatore": "Rasta",
     "punti": 56,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -5636,7 +5510,7 @@
     "allenatore": "Livro e Gabri",
     "punti": 54,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -5658,7 +5532,7 @@
     "allenatore": "Jurgen e Alle",
     "punti": 51,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -5669,7 +5543,7 @@
     "allenatore": "Gaul e Peter",
     "punti": 39,
     "note": "",
-    "franchigia": null
+    "franchigia": "Bancomat"
    },
    {
     "competizione": "Campionato",
@@ -5680,7 +5554,7 @@
     "allenatore": "Christian e Boss",
     "punti": 34,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Campionato",
@@ -5713,7 +5587,7 @@
     "allenatore": "Christian e Boss",
     "punti": 3,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Coppa Jolly",
@@ -5735,7 +5609,7 @@
     "allenatore": "Livro e Gabri",
     "punti": 0,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -5746,7 +5620,7 @@
     "allenatore": "Jurgen e Alle",
     "punti": 60,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -5779,7 +5653,7 @@
     "allenatore": "Livro e Gabri",
     "punti": 57,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -5790,7 +5664,7 @@
     "allenatore": "Gaul e Peter",
     "punti": 57,
     "note": "",
-    "franchigia": null
+    "franchigia": "Bancomat"
    },
    {
     "competizione": "Campionato",
@@ -5812,7 +5686,7 @@
     "allenatore": "Christian e Boss",
     "punti": 45,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Campionato",
@@ -5823,7 +5697,7 @@
     "allenatore": "Giorgio e Fra",
     "punti": 42,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -5845,7 +5719,7 @@
     "allenatore": "Meme",
     "punti": 38,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Coppa Jolly",
@@ -5889,7 +5763,7 @@
     "allenatore": "Giorgio e Fra",
     "punti": 0,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -5900,7 +5774,7 @@
     "allenatore": "Meme",
     "punti": 71,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Campionato",
@@ -5911,7 +5785,7 @@
     "allenatore": "Livro e Giorgio",
     "punti": 69,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -5955,7 +5829,7 @@
     "allenatore": "Paio",
     "punti": 48,
     "note": "",
-    "franchigia": null
+    "franchigia": "Bancomat"
    },
    {
     "competizione": "Campionato",
@@ -5966,7 +5840,7 @@
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 44,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -5977,7 +5851,7 @@
     "allenatore": "Christian e Boss",
     "punti": 41,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Campionato",
@@ -5988,7 +5862,7 @@
     "allenatore": "Piero",
     "punti": 31,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -6021,7 +5895,7 @@
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 0,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -6054,7 +5928,7 @@
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 59,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Campionato",
@@ -6065,7 +5939,7 @@
     "allenatore": "Duilio",
     "punti": 56,
     "note": "",
-    "franchigia": null
+    "franchigia": "Bancomat"
    },
    {
     "competizione": "Campionato",
@@ -6087,7 +5961,7 @@
     "allenatore": "Piero",
     "punti": 52,
     "note": "",
-    "franchigia": null
+    "franchigia": "Baroque Works"
    },
    {
     "competizione": "Campionato",
@@ -6098,7 +5972,7 @@
     "allenatore": "Christian e Boss",
     "punti": 47,
     "note": "",
-    "franchigia": null
+    "franchigia": "Acqua Brillante"
    },
    {
     "competizione": "Campionato",
@@ -6109,7 +5983,7 @@
     "allenatore": "Meme",
     "punti": 42,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Campionato",
@@ -6120,7 +5994,7 @@
     "allenatore": "Batu e Stefano",
     "punti": 29,
     "note": "",
-    "franchigia": null
+    "franchigia": "ChinaGhebber"
    },
    {
     "competizione": "Campionato",
@@ -6142,7 +6016,7 @@
     "allenatore": "Gabri, Jurgen e Alle",
     "punti": 3,
     "note": "",
-    "franchigia": "ChinaGhebber"
+    "franchigia": "Albanian Sniper"
    },
    {
     "competizione": "Coppa Jolly",
@@ -6153,7 +6027,7 @@
     "allenatore": "Meme",
     "punti": 0,
     "note": "",
-    "franchigia": null
+    "franchigia": "Justice League Unlimited"
    },
    {
     "competizione": "Campionato",
@@ -6214,13 +6088,21 @@
  },
  "franchigie": [
   {
-   "franchigia": "ChinaGhebber",
+   "franchigia": "Acqua Brillante",
+   "nomi": [
+    "Inchinatevi allo Shogun Mitsokunimito",
+    "Acqua Brillante"
+   ],
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+  },
+  {
+   "franchigia": "Albanian Sniper",
    "nomi": [
     "Shanga Ghebber",
-    "ChinaGabber",
-    "ChinaGhebber"
+    "Los Pollos Chiarenzanos",
+    "Albanian Sniper"
    ],
-   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico. Shanga Ghebber e' l'era pre-archivio, indicata dagli allenatori della lega"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
    "franchigia": "Arro-Gandhi",
@@ -6229,33 +6111,36 @@
     "The Animals",
     "Arro-Gandhi"
    ],
-   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia; Animal Friends e' l'era pre-archivio, indicata dagli allenatori della lega"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
-   "franchigia": "Albanian Sniper",
+   "franchigia": "Bancomat",
    "nomi": [
-    "Los Pollos Chiarenzanos",
-    "Albanian Sniper"
+    "Duilio",
+    "Bancomat"
    ],
-   "motivo": "consecutive (fino al 2020/21 e dal 2021/22), allenatore Jurgen in continuita'"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
-   "franchigia": "Justice League Unlimited",
+   "franchigia": "Baroque Works",
    "nomi": [
-    "Hamana Club",
-    "Hamana State Warriors",
-    "Justice League Unlimited"
+    "Grande Fratello",
+    "New Team",
+    "New Day",
+    "Mappet",
+    "Dick Dastardly",
+    "Baroque Works"
    ],
-   "motivo": "tre nomi consecutivi (2015-17, 2017-24, 2024-), allenatore Mana in tutti"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
-   "franchigia": "Top Team",
+   "franchigia": "ChinaGhebber",
    "nomi": [
-    "Seven Heaven",
-    "RC Auto",
-    "Top Team"
+    "I Cugini",
+    "ChinaGabber",
+    "ChinaGhebber"
    ],
-   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky; Seven Heaven e' l'era pre-archivio, indicata dagli allenatori della lega"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
    "franchigia": "Hellfire F.C.",
@@ -6264,16 +6149,26 @@
     "Real Colizzati",
     "Hellfire F.C."
    ],
-   "motivo": "indicato dagli allenatori della lega: L'Invincibile Armada nell'era pre-archivio, poi Real Colizzati fino al 2021/22 e Hellfire F.C. dal 2022/23"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   },
   {
-   "franchigia": "Mappet",
+   "franchigia": "Justice League Unlimited",
    "nomi": [
-    "New Team",
-    "New Day",
-    "Mappet"
+    "Boomerang",
+    "Hamana Club",
+    "Hamana State Warriors",
+    "Justice League Unlimited"
    ],
-   "motivo": "tre nomi consecutivi (2015/16, 2016-18, 2018/19), allenatore Pierini in tutti"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+  },
+  {
+   "franchigia": "Top Team",
+   "nomi": [
+    "Seven Heaven",
+    "RC Auto",
+    "Top Team"
+   ],
+   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
   }
  ]
 }

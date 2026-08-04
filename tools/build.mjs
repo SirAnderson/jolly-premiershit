@@ -103,23 +103,61 @@ for (const dir of dirs) {
 const annoInizio = (s) => Number(String(s.anno ?? '').slice(0, 4)) || 0;
 index.sort((a, b) => annoInizio(b) - annoInizio(a) || String(b.id).localeCompare(String(a.id)));
 
-// Franchigie: unione dei nomi che indicano la stessa squadra tra stagioni diverse.
-// Mappa esplicita e modificabile (franchigie.json), mai euristiche silenziose.
-let franchigie = { unioni: [] };
+// Le stagioni servono più volte qui sotto: si leggono una volta sola.
+const pieni = new Map(index.map((s) => [s.id, JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'))]));
+
+// ---------------------------------------------------------------------------
+// Continuità delle franchigie, ricostruita dai presidenti stagione per stagione.
+// Copre anche l'era pre-archivio: l'albo interno ai backup vecchi riporta le
+// classifiche complete con i presidenti dal 2009 al 2014 (manca il 2011).
+// È questa ricostruzione a definire l'identità delle squadre in tutto il sito.
+// ---------------------------------------------------------------------------
+const archivioPerContinuita = [...index].reverse().map((s) => {
+  const full = pieni.get(s.id);
+  const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
+  return { id: full.id, anno: full.anno, stagione: full.stagione, righe: camp?.righe ?? [] };
+});
+const alboTutto = new Map();
+for (const s of index) {
+  for (const r of pieni.get(s.id).alboStorico ?? []) {
+    alboTutto.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
+  }
+}
+const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()]);
+const { catene, passaggi, buchi } = ricostruisci(stagioniContinuita);
+const presidenti = presidentiStorico(stagioniContinuita);
+
+// Unioni derivate dalle catene: ogni catena è una franchigia, il nome attuale è
+// quello dell'ultima stagione. franchigie.json resta come override manuale per i
+// casi che la ricostruzione non può risolvere (per esempio stagioni mancanti).
+const unioniDerivate = catene
+  .filter((c) => c.exNomi.length)
+  .map((c) => ({
+    franchigia: c.nome,
+    nomi: [...c.exNomi, c.nome],
+    motivo: `ricostruzione dai presidenti, ${c.dal} → ${c.al}`,
+    derivata: true,
+  }));
+
+let override = { unioni: [] };
 const fFile = path.join(repo, 'franchigie.json');
 if (fs.existsSync(fFile)) {
-  try { franchigie = JSON.parse(fs.readFileSync(fFile, 'utf8')); }
+  try { override = JSON.parse(fs.readFileSync(fFile, 'utf8')); }
   catch (e) { console.error(`⚠ franchigie.json non valido (${e.message}): ignorato`); }
 }
+const nomiInOverride = new Set((override.unioni ?? []).flatMap((u) => u.nomi ?? []));
+const unioni = [
+  ...(override.unioni ?? []),
+  // una derivata cade solo se un override rivendica uno dei suoi nomi
+  ...unioniDerivate.filter((u) => !u.nomi.some((n) => nomiInOverride.has(n))),
+];
+
 // Validazione: due nomi possono essere la stessa franchigia solo se non hanno mai
 // giocato nella stessa stagione. Un'unione che non passa il controllo viene
 // scartata e segnalata, invece di falsare in silenzio palmares e all-time.
-const squadrePerStagione = index.map((s) => {
-  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
-  return { anno: s.anno, nomi: new Set(full.squadre.map((t) => t.nome)) };
-});
+const squadrePerStagione = index.map((s) => ({ anno: s.anno, nomi: new Set(pieni.get(s.id).squadre.map((t) => t.nome)) }));
 const unioniValide = [];
-for (const u of franchigie.unioni ?? []) {
+for (const u of unioni) {
   const nomi = u.nomi ?? [];
   const scontri = squadrePerStagione
     .filter((st) => nomi.filter((n) => st.nomi.has(n)).length > 1)
@@ -136,10 +174,23 @@ const aliasMap = new Map();
 for (const u of unioniValide) for (const n of u.nomi ?? []) aliasMap.set(n, u.franchigia);
 const franchigiaDi = (nome) => aliasMap.get(nome) ?? nome;
 
+const forzate = unioniValide.filter((u) => !u.derivata);
+console.log(`\nFranchigie: ${unioniValide.length} unioni su ${catene.length} squadre ` +
+  `(${unioniValide.length - forzate.length} dalla ricostruzione` +
+  (forzate.length ? `, ${forzate.length} forzate da franchigie.json` : '') + ')');
+for (const u of unioniValide) {
+  console.log(`  ${u.derivata ? '·' : '⚑'} ${u.nomi.join(' → ')}`);
+}
+console.log(`Continuità: ${catene.length} squadre su ${stagioniContinuita.length} stagioni ` +
+  `(${stagioniContinuita[0].etichetta} → ${stagioniContinuita[stagioniContinuita.length - 1].etichetta}), ` +
+  `${passaggi.filter((p) => p.tipo === 'rinomina').length} cambi di nome, ` +
+  `${passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano` +
+  (buchi.length ? `, manca ${buchi.map((b) => `${b.da}→${b.a}`).join(', ')}` : ''));
+
 // Albo d'oro e classifica all-time aggregati su tutte le stagioni
 const alltime = new Map();
 for (const s of index) {
-  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  const full = pieni.get(s.id);
   const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
   if (!camp) continue;
   camp.righe.forEach((r) => {
@@ -162,10 +213,6 @@ for (const s of index) {
     const t = alltime.get(franchigiaDi(a.vincitore));
     if (t) t.coppe++;
   }
-}
-if (aliasMap.size) {
-  console.log(`\nFranchigie unite (da franchigie.json): ` +
-    unioniValide.map((u) => u.nomi.join(' = ')).join(' · '));
 }
 // Palmares: vittorie per franchigia e competizione, con gli anni di ogni titolo.
 const ordineComp = [];
@@ -191,7 +238,7 @@ for (const t of alltime.values()) {
 const annoMinArchivio = Math.min(...index.map((s) => annoInizio(s)).filter(Boolean));
 const storicoMap = new Map();
 for (const s of index) {
-  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  const full = pieni.get(s.id);
   for (const r of full.alboStorico ?? []) {
     if (!r.anno || r.anno >= annoMinArchivio) continue; // evita sovrapposizioni con l'archivio
     storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
@@ -243,51 +290,6 @@ const palmaresRows = [...palmares.values()]
     (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
     a.nome.localeCompare(b.nome, 'it'));
 
-// Continuità delle franchigie ricostruita dai presidenti, stagione per stagione.
-// Copre anche l'era pre-archivio, dove l'albo interno riporta le classifiche
-// complete con i presidenti (2009-2014, manca il 2011).
-const archivioPerContinuita = [...index].reverse().map((s) => {
-  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
-  const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
-  return { id: full.id, anno: full.anno, stagione: full.stagione, righe: camp?.righe ?? [] };
-});
-const alboTutto = new Map();
-for (const s of index) {
-  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
-  for (const r of full.alboStorico ?? []) {
-    alboTutto.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
-  }
-}
-const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()]);
-const { catene, passaggi, buchi } = ricostruisci(stagioniContinuita);
-const presidenti = presidentiStorico(stagioniContinuita);
-
-// La ricostruzione è un fatto; franchigie.json resta l'ultima parola. Dove le due
-// non concordano lo si dice, invece di far vincere una in silenzio.
-const divergenze = [];
-for (const u of unioniValide) {
-  const trovate = [...new Set(u.nomi.map((n) => catene.find((c) => c.nome === n || c.exNomi.includes(n))?.nome ?? '?'))];
-  if (trovate.length > 1) divergenze.push({ unione: u.nomi, ricostruzione: trovate });
-}
-for (const c of catene) {
-  const nomiUniti = new Set([c.nome, ...c.exNomi]);
-  const unione = unioniValide.find((u) => u.franchigia === c.nome);
-  const mancanti = [...nomiUniti].filter((n) => n !== c.nome && !(unione?.nomi ?? []).includes(n));
-  if (mancanti.length) divergenze.push({ franchigia: c.nome, nonUniti: mancanti });
-}
-if (divergenze.length) {
-  console.log('\nRicostruzione dai presidenti: differenze rispetto a franchigie.json');
-  for (const d of divergenze) {
-    if (d.unione) console.log(`  ⚠ ${d.unione.join(' = ')} → la ricostruzione le separa in ${d.ricostruzione.join(' | ')}`);
-    else console.log(`  · ${d.franchigia}: la ricostruzione include anche ${d.nonUniti.join(', ')}`);
-  }
-}
-console.log(`\nContinuità: ${catene.length} franchigie su ${stagioniContinuita.length} stagioni ` +
-  `(${stagioniContinuita[0].etichetta} → ${stagioniContinuita[stagioniContinuita.length - 1].etichetta})` +
-  `, ${passaggi.filter((p) => p.tipo === 'rinomina').length} rinomine, ` +
-  `${passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano` +
-  (buchi.length ? `, ${buchi.length} buco/hi (${buchi.map((b) => `${b.da}→${b.a}`).join(', ')})` : ''));
-
 const allTimeRows = [...alltime.values()].map((t) => ({
   ...t,
   dr: t.gf - t.gs,
@@ -314,7 +316,7 @@ fs.writeFileSync(
       passaggi,
       presidenti,
       buchi,
-      divergenze,
+      forzate: forzate.map((u) => ({ franchigia: u.franchigia, nomi: u.nomi, motivo: u.motivo ?? '' })),
     },
     storico: {
       finoAl: annoMinArchivio ? annoMinArchivio - 1 : null,
