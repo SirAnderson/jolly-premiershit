@@ -184,7 +184,7 @@ function computeStandings(matches, teamsById) {
     squadraId: id, nome, pt: 0, g: 0, v: 0, n: 0, p: 0,
     vc: 0, nc: 0, pc: 0, vf: 0, nf: 0, pf: 0,
     gf: 0, gs: 0, gfc: 0, gsc: 0, gff: 0, gsf: 0,
-    totFp: 0, totFpBase: 0, totSub: 0, maxFp: null, minFp: null,
+    totFp: 0, totFpBase: 0, totSub: 0, totSubBase: 0, maxFp: null, minFp: null,
     cleanSheet: 0, forma: [], migliore: null, peggiore: null,
   });
   // Chiave sul nome, non sull'id: gli id squadra sono locali alla lega e in un
@@ -197,13 +197,14 @@ function computeStandings(matches, teamsById) {
   for (const m of matches) {
     if (!m.giocata || m.riposo) continue;
     const sides = [
-      { t: get(m.casaId, m.casa), gf: m.golCasa, gs: m.golOspite, fp: m.fp, fpBase: m.fpBase, sub: m.fpAvv, casa: true, opp: m.ospite },
-      { t: get(m.ospiteId, m.ospite), gf: m.golOspite, gs: m.golCasa, fp: m.fpAvv, fpBase: m.fpBaseAvv, sub: m.fp, casa: false, opp: m.casa },
+      { t: get(m.casaId, m.casa), gf: m.golCasa, gs: m.golOspite, fp: m.fp, fpBase: m.fpBase, sub: m.fpAvv, subBase: m.fpBaseAvv, casa: true, opp: m.ospite },
+      { t: get(m.ospiteId, m.ospite), gf: m.golOspite, gs: m.golCasa, fp: m.fpAvv, fpBase: m.fpBaseAvv, sub: m.fp, subBase: m.fpBase, casa: false, opp: m.casa },
     ];
     for (const s of sides) {
       const t = s.t;
       t.g++; t.gf += s.gf; t.gs += s.gs;
-      t.totFp += s.fp ?? 0; t.totFpBase += s.fpBase ?? 0; t.totSub += s.sub ?? 0;
+      t.totFp += s.fp ?? 0; t.totFpBase += s.fpBase ?? 0;
+      t.totSub += s.sub ?? 0; t.totSubBase += s.subBase ?? 0;
       if (s.fp != null) {
         if (t.maxFp == null || s.fp > t.maxFp) { t.maxFp = s.fp; t.migliore = { gio: m.gio, fp: s.fp, avv: s.opp }; }
         if (t.minFp == null || s.fp < t.minFp) { t.minFp = s.fp; t.peggiore = { gio: m.gio, fp: s.fp, avv: s.opp }; }
@@ -222,6 +223,7 @@ function computeStandings(matches, teamsById) {
     t.mediaFp = t.g ? +(t.totFp / t.g).toFixed(3) : 0;
     t.mediaFpBase = t.g ? +(t.totFpBase / t.g).toFixed(3) : 0;
     t.mediaSub = t.g ? +(t.totSub / t.g).toFixed(3) : 0;
+    t.mediaSubBase = t.g ? +(t.totSubBase / t.g).toFixed(3) : 0;
     t.totFp = +t.totFp.toFixed(2);
     t.totFpBase = +t.totFpBase.toFixed(2);
     let run = 0, bestV = 0, unb = 0, bestU = 0;
@@ -348,7 +350,10 @@ export function parseSeason(dir) {
       pen: num(f.length - 1) ?? 0,
       mediaFp: num(off) ?? 0, minFp: num(off + 1), maxFp: num(off + 2),
       devSt: num(off + 3) || null, mediaSub: num(off + 4) ?? 0, totFp: num(off + 5) ?? 0,
-      mediaFpBase: num(base) ?? 0, totFpBase: num(base + 5) ?? 0,
+      // Anche la media dell'avversario esiste in due versioni: PAvv (senza
+      // modificatore) e TAvv (con). Vanno tenute distinte come tutto il resto.
+      mediaFpBase: num(base) ?? 0, mediaSubBase: num(base + 4) ?? 0, totFpBase: num(base + 5) ?? 0,
+      devStBase: num(base + 3) || null,
     };
   };
   const official = rawCla.map(mapOfficial);

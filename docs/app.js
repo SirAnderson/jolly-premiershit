@@ -160,6 +160,7 @@ function viewClassifica(s) {
 
     { group: NORM, key: 'mediaFpBase', label: 'Media', title: 'Media punti senza modificatore', dec: 2, cls: 'sep', hide: true },
     { group: NORM, key: 'totFpBase', label: 'Totale', title: 'Punti totali senza modificatore', dec: 1, hide: true },
+    { group: NORM, key: 'mediaSubBase', label: 'Avv.', title: 'Media punti dell’avversario, senza modificatore', dec: 2, hide: true },
 
     { key: 'casa', label: 'Casa', title: 'Vittorie-pareggi-sconfitte e reti in casa', l: true, hide: true, cls: 'sep', sortable: false, html: (r) => `<span class="dim">${r.vc}-${r.nc}-${r.pc}</span> ${r.gfc}:${r.gsc}` },
     { key: 'fuori', label: 'Fuori', title: 'Vittorie-pareggi-sconfitte e reti fuori casa', l: true, hide: true, sortable: false, html: (r) => `<span class="dim">${r.vf}-${r.nf}-${r.pf}</span> ${r.gff}:${r.gsf}` },
@@ -201,10 +202,7 @@ function viewClassifica(s) {
 }
 
 function recordPanels(cur) {
-  const conMigliore = cur.righe.filter((r) => r.migliore);
-  if (!conMigliore.length) return '';
-  const best = conMigliore.slice().sort((a, b) => b.migliore.fp - a.migliore.fp)[0];
-  const worst = conMigliore.filter((r) => r.peggiore).slice().sort((a, b) => a.peggiore.fp - b.peggiore.fp)[0];
+  if (!cur.righe.some((r) => r.migliore)) return '';
   const attacco = cur.righe.slice().sort((a, b) => b.gf - a.gf)[0];
   const difesa = cur.righe.slice().sort((a, b) => a.gs - b.gs)[0];
   const media = cur.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp)[0];
@@ -217,6 +215,7 @@ function recordPanels(cur) {
   const culo = conAvv.slice().sort((a, b) => a.mediaSub - b.mediaSub)[0];
   const sfiga = conAvv.slice().sort((a, b) => b.mediaSub - a.mediaSub)[0];
   const item = (k, v, d) => `<dt>${k}</dt><dd>${v}${d ? ` <span class="dim">${d}</span>` : ''}</dd>`;
+  const conBase = culo && culo.mediaSubBase;
   return `
   <div class="grid" style="margin-top:0.75rem">
     <div class="panel"><h3>Primati della competizione</h3><dl class="deflist">
@@ -226,14 +225,12 @@ function recordPanels(cur) {
       ${mediaNorm.mediaFpBase ? item('Miglior media punti', h(mediaNorm.nome), f2.format(mediaNorm.mediaFpBase)) : ''}
       ${clean && clean.cleanSheet ? item('Più partite senza subire', h(clean.nome), `${clean.cleanSheet}`) : ''}
       ${filotto && filotto.filottoV ? item('Filotto di vittorie', h(filotto.nome), `${filotto.filottoV}`) : ''}
-      ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSub)} di media`) : ''}
-      ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSub)} di media`) : ''}
     </dl></div>
-    <div class="panel"><h3>Fantapunteggi estremi</h3><dl class="deflist">
-      ${item('Miglior fantapunteggio', h(best.nome), `${f1.format(best.migliore.fp)} · ${best.migliore.gio}ª vs ${h(best.migliore.avv)}`)}
-      ${worst ? item('Peggior fantapunteggio', h(worst.nome), `${f1.format(worst.peggiore.fp)} · ${worst.peggiore.gio}ª vs ${h(worst.peggiore.avv)}`) : ''}
+    <div class="panel"><h3>Fortuna del calendario</h3><dl class="deflist">
+      ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSub)} di fantamedia${conBase ? ` · ${f2.format(culo.mediaSubBase)} di media punti` : ''}`) : ''}
+      ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSub)} di fantamedia${sfiga.mediaSubBase ? ` · ${f2.format(sfiga.mediaSubBase)} di media punti` : ''}`) : ''}
     </dl>
-    <p class="note" style="margin-top:0.75rem">FantaCulo e FantaSfiga misurano la fortuna del calendario: la media dei fantapunti realizzati dagli avversari incontrati. Più è bassa, più li hai trovati in giornata scarsa.</p>
+    <p class="note" style="margin-top:0.75rem">Media dei punteggi realizzati dagli avversari incontrati: più è bassa, più li hai trovati in giornata scarsa. Il primato si legge sui fantapunti, quelli che decidono i gol; la media senza modificatore è riportata a fianco.</p>
     </div>
   </div>`;
 }
