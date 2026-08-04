@@ -106,7 +106,7 @@ Scelte che vale la pena conoscere:
   contro 72,5): il tabellino della partita lo mostra riga per riga.
 - **Squadre che cambiano nome.** Le pagine di stagione mostrano sempre il nome dell'epoca.
   Per palmarès, albo d'oro e all-time l'identità della squadra viene dalla ricostruzione dai
-  presidenti (vedi sotto), non da una mappa scritta a mano.  serve solo
+  presidenti (vedi sotto), non da una mappa scritta a mano. `franchigie.json` serve solo
   come override per i casi che i dati non possono risolvere, e di norma è vuoto. Il builder
   **valida** ogni unione: se due nomi uniti compaiono nella stessa stagione l'unione viene
   scartata con un avviso, perché due squadre in campo insieme non possono essere la stessa.
@@ -124,12 +124,11 @@ Scelte che vale la pena conoscere:
   la finale di Coppa 2022/23, Arro-Gandhi 9-8, sono 2 gol da 74 fantapunti più 7 rigori
   contro 2 gol da 72,5 più 6. Il tabellino mostra i rigoristi e i loro voti.
 - **Era pre-archivio.** Gli export `fcm` contengono un albo d'oro interno con i
-  piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Quei
-  titoli entrano nel palmarès e nell'albo d'oro quando `franchigie.json` riconduce il nome
-  dell'epoca a una squadra di oggi (Seven Heaven → Top Team, Shanga Ghebber → ChinaGhebber,
-  Animal Friends → Arro-Gandhi, L'Invincibile Armada → Hellfire F.C.), altrimenti restano
-  col nome dell'epoca (Boomerang, Inchinatevi allo Shogun Mitsokunimito). Nel palmarès gli
-  anni pre-archivio sono numeri secchi (`2013`) contro le annate dell'archivio (`2013/14`).
+  piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Per il
+  2009-2014 riporta le classifiche complete **con i presidenti**, e questo permette di
+  ricondurre ogni titolo dell'epoca alla squadra di oggi: nessun vincitore resta orfano.
+  Nel palmarès gli anni pre-archivio sono numeri secchi (`2013`) contro le annate
+  dell'archivio (`2013/14`).
   Attenzione: nell'albo interno il campo `stagione` è il contatore delle stagioni della
   lega (2009 = 1 … 2014 = 6), **non** un secondo campionato nello stesso anno, quindi non
   va mostrato come tale.
@@ -167,5 +166,6 @@ Works nel 2020/21, Real Colizzati → Hellfire F.C. nel 2022/23).
 
 La ricostruzione è mostrata nella pagina Franchigie e **decide l'identità delle squadre in
 tutto il sito**: palmarès, albo d'oro e classifica all-time seguono lo slot, quindi chi
-prende una squadra ne eredita storia e trofei. Le decisioni prese dalla lega su casi
-ambigui sono registrate in  sotto .
+prende una squadra ne eredita storia e trofei. Le decisioni prese dalla lega sui casi
+ambigui sono registrate in `franchigie.json` sotto `_decisioni`, e le unioni forzate a mano
+si riconoscono nell'output del build: `⚑` invece di `·`.
