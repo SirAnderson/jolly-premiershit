@@ -1,0 +1,525 @@
+/**
+ * Parser dei backup FMS (FantaMaster Suite / skin ReVo).
+ *
+ * I file di backup sono sorgenti JavaScript che dichiarano array di oggetti
+ * costruiti con costruttori a posizione fissa: `a[1]=new C(7,2,3,1,"Piazza Affari",...)`.
+ * Le stringhe ricorrenti sono deduplicate in variabili-etichetta (`xg153`, `xa21`, `xc60`)
+ * definite nello stesso file o in un file fratello.
+ *
+ * Questo modulo non valuta il JavaScript: estrae le chiamate `new X(...)` con un
+ * tokenizer che rispetta stringhe e parentesi, poi risolve le etichette.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+/** Legge un file di backup gestendo sia UTF-8 sia Windows-1252 (export vecchi). */
+export function readSource(file) {
+  const buf = fs.readFileSync(file);
+  let text = buf.toString('utf8');
+  if (text.includes('�')) text = buf.toString('latin1');
+  return text;
+}
+
+/** Raccoglie le variabili-etichetta (`xg12="..."`, `var xc60="..."`) di un sorgente. */
+export function collectLabels(text, into = {}) {
+  for (const m of text.matchAll(/^\s*(?:var\s+)?(x[a-zA-Z]+\d+)\s*=\s*(["'])([\s\S]*?)\2\s*$/gm)) {
+    into[m[1]] = m[3];
+  }
+  return into;
+}
+
+/** Divide una lista di argomenti su virgole di primo livello, rispettando stringhe. */
+function splitArgs(src) {
+  const out = [];
+  let cur = '', quote = null, depth = 0;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (quote) {
+      cur += ch;
+      if (ch === quote && src[i - 1] !== '\\') quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    else if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+/** Converte un token di argomento nel suo valore (stringa, numero o etichetta risolta). */
+function coerce(token, labels) {
+  if (token === '') return '';
+  const q = token[0];
+  if (q === '"' || q === "'") return token.slice(1, -1).replace(/\\(['"])/g, '$1');
+  if (Object.prototype.hasOwnProperty.call(labels, token)) return labels[token];
+  if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(token)) return Number(token);
+  return token;
+}
+
+/**
+ * Estrae tutte le chiamate `new <ctor>(...)` di un sorgente come array di valori.
+ * Cammina fino alla parentesi di chiusura corrispondente: robusto a virgole nelle stringhe.
+ */
+export function extractCalls(text, ctor, labels = {}) {
+  const rows = [];
+  const needle = new RegExp(`new\\s+${ctor}\\s*\\(`, 'g');
+  let m;
+  while ((m = needle.exec(text))) {
+    let i = m.index + m[0].length, depth = 1, quote = null, body = '';
+    for (; i < text.length && depth > 0; i++) {
+      const ch = text[i];
+      if (quote) {
+        if (ch === quote && text[i - 1] !== '\\') quote = null;
+      } else if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === '(') depth++;
+      else if (ch === ')') { depth--; if (depth === 0) break; }
+      body += ch;
+    }
+    rows.push(splitArgs(body).map((t) => coerce(t, labels)));
+    needle.lastIndex = i;
+  }
+  return rows;
+}
+
+/** Estrae `var nome="valore"` / `var nome=123` di primo livello. */
+export function extractVars(text) {
+  const out = {};
+  for (const m of text.matchAll(/^\s*var\s+([A-Za-z_]\w*)\s*=\s*(?:(["'])([\s\S]*?)\2|([-\d.]+))\s*;?\s*$/gm)) {
+    out[m[1]] = m[2] ? m[3] : Number(m[4]);
+  }
+  return out;
+}
+
+const RUOLI = { 1: 'P', 2: 'D', 3: 'C', 4: 'A' };
+export const RUOLO_NOME = { P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti' };
+
+/** Trova ricorsivamente le cartelle-stagione (quelle che contengono fmsLegaDati.js). */
+export function findSeasonDirs(roots, maxDepth = 3) {
+  const found = new Set();
+  const walk = (dir, depth) => {
+    let entries;
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    if (entries.some((e) => e.isFile() && e.name.toLowerCase() === 'fmslegadati.js')) {
+      found.add(path.resolve(dir));
+      return; // una cartella-stagione non contiene altre stagioni
+    }
+    if (depth >= maxDepth) return;
+    for (const e of entries) {
+      if (!e.isDirectory() || e.name.startsWith('.') || e.name === 'node_modules') continue;
+      walk(path.join(dir, e.name), depth + 1);
+    }
+  };
+  for (const r of roots) walk(path.resolve(r), 0);
+  return [...found].sort();
+}
+
+/** Legge tutti i file di una cartella-stagione e costruisce la mappa etichette condivisa. */
+function loadSeasonFiles(dir) {
+  const files = {};
+  const labels = {};
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.toLowerCase().endsWith('.js')) continue; // ignora i .php gemelli
+    const text = readSource(path.join(dir, name));
+    files[name] = text;
+    collectLabels(text, labels);
+  }
+  return { files, labels };
+}
+
+const pick = (files, base) =>
+  files[Object.keys(files).find((k) => k.toLowerCase() === base.toLowerCase()) ?? ''] ?? '';
+
+const pickAll = (files, re) =>
+  Object.keys(files).filter((k) => re.test(k)).sort((a, b) => {
+    const n = (s) => Number(s.match(/(\d+)\.js$/)?.[1] ?? 0);
+    return n(a) - n(b);
+  }).map((k) => ({ name: k, text: files[k] }));
+
+/**
+ * Sceglie quale coppia di fantapunti dell'incontro genera i gol.
+ * Le stagioni recenti espongono sia il punteggio base sia quello col modificatore
+ * difesa; il secondo è quello ufficiale. Invece di assumerlo, misuriamo quale
+ * coppia concorda meglio col risultato in gol.
+ */
+function detectOfficialPair(matches) {
+  const score = (a, b) => {
+    let ok = 0, tot = 0;
+    for (const m of matches) {
+      if (m[a] == null || m[b] == null) continue;
+      if (!m.giocata) continue;
+      const df = Math.sign(m[a] - m[b]), dg = Math.sign(m.golCasa - m.golOspite);
+      if (df === 0 && dg === 0) { ok++; tot++; continue; }
+      if (df !== 0) { tot++; if (df === dg || dg === 0) ok++; }
+    }
+    return tot ? ok / tot : 0;
+  };
+  const hasMod = matches.some((m) => m.fpModCasa != null);
+  if (!hasMod) return 'base';
+  return score('fpModCasa', 'fpModOspite') >= score('fpCasa', 'fpOspite') ? 'mod' : 'base';
+}
+
+/** Ricalcola una classifica dagli incontri: usata come verifica e come fallback. */
+function computeStandings(matches, teamsById) {
+  const T = new Map();
+  const blank = (id, nome) => ({
+    squadraId: id, nome, pt: 0, g: 0, v: 0, n: 0, p: 0,
+    vc: 0, nc: 0, pc: 0, vf: 0, nf: 0, pf: 0,
+    gf: 0, gs: 0, gfc: 0, gsc: 0, gff: 0, gsf: 0,
+    totFp: 0, totFpBase: 0, totSub: 0, maxFp: null, minFp: null,
+    cleanSheet: 0, forma: [], migliore: null, peggiore: null,
+  });
+  const get = (id, nome) => {
+    if (!T.has(id)) T.set(id, blank(id, nome || teamsById.get(id)?.nome || String(id)));
+    return T.get(id);
+  };
+  for (const m of matches) {
+    if (!m.giocata || m.riposo) continue;
+    const sides = [
+      { t: get(m.casaId, m.casa), gf: m.golCasa, gs: m.golOspite, fp: m.fp, fpBase: m.fpBase, sub: m.fpAvv, casa: true, opp: m.ospite },
+      { t: get(m.ospiteId, m.ospite), gf: m.golOspite, gs: m.golCasa, fp: m.fpAvv, fpBase: m.fpBaseAvv, sub: m.fp, casa: false, opp: m.casa },
+    ];
+    for (const s of sides) {
+      const t = s.t;
+      t.g++; t.gf += s.gf; t.gs += s.gs;
+      t.totFp += s.fp ?? 0; t.totFpBase += s.fpBase ?? 0; t.totSub += s.sub ?? 0;
+      if (s.fp != null) {
+        if (t.maxFp == null || s.fp > t.maxFp) { t.maxFp = s.fp; t.migliore = { gio: m.gio, fp: s.fp, avv: s.opp }; }
+        if (t.minFp == null || s.fp < t.minFp) { t.minFp = s.fp; t.peggiore = { gio: m.gio, fp: s.fp, avv: s.opp }; }
+      }
+      if (s.gs === 0) t.cleanSheet++;
+      const res = s.gf > s.gs ? 'V' : s.gf === s.gs ? 'N' : 'P';
+      t.forma.push(res);
+      if (res === 'V') { t.v++; t.pt += 3; s.casa ? t.vc++ : t.vf++; }
+      else if (res === 'N') { t.n++; t.pt += 1; s.casa ? t.nc++ : t.nf++; }
+      else { t.p++; s.casa ? t.pc++ : t.pf++; }
+      if (s.casa) { t.gfc += s.gf; t.gsc += s.gs; } else { t.gff += s.gf; t.gsf += s.gs; }
+    }
+  }
+  for (const t of T.values()) {
+    t.dr = t.gf - t.gs;
+    t.mediaFp = t.g ? +(t.totFp / t.g).toFixed(3) : 0;
+    t.mediaFpBase = t.g ? +(t.totFpBase / t.g).toFixed(3) : 0;
+    t.mediaSub = t.g ? +(t.totSub / t.g).toFixed(3) : 0;
+    t.totFp = +t.totFp.toFixed(2);
+    t.totFpBase = +t.totFpBase.toFixed(2);
+    let run = 0, bestV = 0, unb = 0, bestU = 0;
+    for (const r of t.forma) {
+      run = r === 'V' ? run + 1 : 0; bestV = Math.max(bestV, run);
+      unb = r !== 'P' ? unb + 1 : 0; bestU = Math.max(bestU, unb);
+    }
+    t.filottoV = bestV; t.imbattuto = bestU;
+  }
+  return [...T.values()].sort(
+    (a, b) => b.pt - a.pt || b.dr - a.dr || b.gf - a.gf || b.totFp - a.totFp || a.nome.localeCompare(b.nome),
+  );
+}
+
+/** Posizione in classifica dopo ogni giornata (per il grafico andamento). */
+function computeAndamento(matches) {
+  const giornate = [...new Set(matches.filter((m) => m.giocata && !m.riposo).map((m) => m.gio))].sort((a, b) => a - b);
+  const acc = new Map();
+  const out = new Map();
+  for (const gio of giornate) {
+    for (const m of matches.filter((x) => x.gio === gio && x.giocata && !x.riposo)) {
+      for (const [id, gf, gs, fp] of [
+        [m.casaId, m.golCasa, m.golOspite, m.fp],
+        [m.ospiteId, m.golOspite, m.golCasa, m.fpAvv],
+      ]) {
+        const t = acc.get(id) ?? { pt: 0, dr: 0, gf: 0, fp: 0 };
+        t.pt += gf > gs ? 3 : gf === gs ? 1 : 0;
+        t.dr += gf - gs; t.gf += gf; t.fp += fp ?? 0;
+        acc.set(id, t);
+      }
+    }
+    const ord = [...acc.entries()].sort((a, b) => b[1].pt - a[1].pt || b[1].dr - a[1].dr || b[1].gf - a[1].gf || b[1].fp - a[1].fp);
+    ord.forEach(([id, t], i) => {
+      if (!out.has(id)) out.set(id, []);
+      out.get(id).push({ gio, pos: i + 1, pt: t.pt });
+    });
+  }
+  return Object.fromEntries(out);
+}
+
+/** Parsa una singola cartella-stagione in un oggetto JSON pronto per il sito. */
+export function parseSeason(dir) {
+  const warnings = [];
+  const { files, labels } = loadSeasonFiles(dir);
+  const lega = extractVars(pick(files, 'fmsLegaDati.js'));
+  if (!lega.stagione && !lega.anno) warnings.push('fmsLegaDati.js: stagione/anno non trovati');
+
+  // --- squadre -------------------------------------------------------------
+  const squadre = extractCalls(pick(files, 'fmsFantasquadreDati.js'), 'F', labels).map((f) => ({
+    id: Number(f[0]), nome: String(f[1]), allenatore: String(f[2] ?? ''),
+    crediti: typeof f[8] === 'number' ? f[8] : null,
+  }));
+  const teamsById = new Map(squadre.map((s) => [s.id, s]));
+
+  // --- competizioni e gironi ----------------------------------------------
+  const compSrc = pick(files, 'fmsCompetizioniDati.js');
+  const competizioni = extractCalls(compSrc, 'Competizione', labels).map((f) => ({ id: Number(f[0]), nome: String(f[1]) }));
+  const gironi = extractCalls(compSrc, 'Girone', labels).map((f) => ({
+    id: Number(f[0]), compId: Number(f[1]), nome: String(f[3] ?? ''),
+  }));
+  const gironeById = new Map(gironi.map((g) => [g.id, g]));
+  const compById = new Map(competizioni.map((c) => [c.id, c]));
+
+  // --- calendario / incontri ----------------------------------------------
+  const rawInc = extractCalls(pick(files, 'fmsCalendarioDati.js'), 'I', labels);
+  let matches = rawInc.map((f) => {
+    const arity = f.length;
+    const casaId = Number(f[11]) || 0, ospiteId = Number(f[12]) || 0;
+    const casa = String(f[15] ?? ''), ospite = String(f[16] ?? '');
+    const golCasa = Number(f[17]) || 0, golOspite = Number(f[18]) || 0;
+    const fpBaseCasa = arity > 20 ? Number(f[19]) : null;
+    const fpBaseOspite = arity > 20 ? Number(f[20]) : null;
+    const fpModCasa = arity > 22 ? Number(f[21]) : null;
+    const fpModOspite = arity > 22 ? Number(f[22]) : null;
+    const riposo = ospiteId === 0 || casaId === 0 || ospite === '0' || casa === '0' || ospite === '' || casa === '';
+    return {
+      id: Number(f[0]), compId: Number(f[6]), comp: String(f[7] ?? ''),
+      gironeId: Number(f[8]), girone: String(f[9] ?? ''),
+      gio: Number(f[10]), label: String(f[5] ?? ''),
+      casaId, ospiteId, casa, ospite, golCasa, golOspite,
+      fpCasa: fpBaseCasa, fpOspite: fpBaseOspite, fpModCasa, fpModOspite,
+      riposo,
+      giocata: !riposo && !(golCasa === 0 && golOspite === 0 && !fpBaseCasa && !fpModCasa),
+    };
+  });
+  const pairKind = detectOfficialPair(matches);
+  matches = matches.map((m) => ({
+    ...m,
+    fp: pairKind === 'mod' ? m.fpModCasa : m.fpCasa,
+    fpAvv: pairKind === 'mod' ? m.fpModOspite : m.fpOspite,
+    fpBase: m.fpCasa,
+    fpBaseAvv: m.fpOspite,
+  }));
+  if (pairKind === 'base' && matches.some((m) => m.fpModCasa != null)) {
+    warnings.push('fantapunti ufficiali = colonna base (il modificatore non spiega i gol)');
+  }
+
+  // --- classifiche ufficiali (file) + ricalcolo di verifica ----------------
+  const rawCla = extractCalls(pick(files, 'fmsClassificaDati.js'), 'C', labels);
+  const twoBlocks = rawCla.length > 0 && rawCla[0].length >= 31;
+  const mapOfficial = (f) => {
+    const base = twoBlocks ? 18 : 18;
+    const off = twoBlocks ? 24 : 18; // blocco col modificatore quando presente
+    const num = (i) => (typeof f[i] === 'number' ? f[i] : null);
+    const vc = num(7) ?? 0, nc = num(8) ?? 0, pc = num(9) ?? 0;
+    const vf = num(10) ?? 0, nf = num(11) ?? 0, pf = num(12) ?? 0;
+    const gfc = num(13) ?? 0, gsc = num(14) ?? 0, gff = num(15) ?? 0, gsf = num(16) ?? 0;
+    return {
+      squadraId: Number(f[0]), gironeId: Number(f[1]), pos: Number(f[3]),
+      nome: String(f[4]), allenatore: String(f[5] ?? ''), pt: num(6) ?? 0,
+      vc, nc, pc, vf, nf, pf,
+      v: vc + vf, n: nc + nf, p: pc + pf, g: vc + nc + pc + vf + nf + pf,
+      gfc, gsc, gff, gsf, gf: gfc + gff, gs: gsc + gsf, dr: gfc + gff - gsc - gsf,
+      pen: num(17) ?? 0,
+      mediaFp: num(off) ?? 0, minFp: num(off + 1), maxFp: num(off + 2),
+      mediaSub: num(off + 4) ?? 0, totFp: num(off + 5) ?? 0,
+      mediaFpBase: num(base) ?? 0, totFpBase: num(base + 5) ?? 0,
+    };
+  };
+  const official = rawCla.map(mapOfficial);
+  if (rawCla.length && !twoBlocks) warnings.push(`fmsClassificaDati.js: arità ${rawCla[0].length} (atteso 31) — statistiche mappate sul blocco singolo`);
+
+  const classifiche = [];
+  const gruppiGirone = [...new Set([...official.map((r) => r.gironeId), ...matches.map((m) => m.gironeId)])]
+    .filter((g) => g > 0).sort((a, b) => a - b);
+
+  for (const gid of gruppiGirone) {
+    const g = gironeById.get(gid);
+    const inc = matches.filter((m) => m.gironeId === gid);
+    const computed = computeStandings(inc, teamsById);
+    const byId = new Map(computed.map((c) => [c.squadraId, c]));
+    let righe = official.filter((r) => r.gironeId === gid).sort((a, b) => a.pos - b.pos);
+    let fonte = 'file';
+    if (!righe.length) {
+      fonte = 'ricalcolo';
+      righe = computed.map((c, i) => ({ ...c, pos: i + 1, gironeId: gid, allenatore: teamsById.get(c.squadraId)?.allenatore ?? '' }));
+    } else {
+      for (const r of righe) {
+        const c = byId.get(r.squadraId);
+        if (!c) continue;
+        if (c.pt !== r.pt || c.gf !== r.gf || c.gs !== r.gs) {
+          warnings.push(`girone ${gid} · ${r.nome}: file ${r.pt}pt ${r.gf}:${r.gs} vs ricalcolo ${c.pt}pt ${c.gf}:${c.gs}`);
+        }
+        Object.assign(r, {
+          forma: c.forma, cleanSheet: c.cleanSheet, filottoV: c.filottoV, imbattuto: c.imbattuto,
+          migliore: c.migliore, peggiore: c.peggiore,
+        });
+      }
+    }
+    const compId = g?.compId ?? inc[0]?.compId ?? 0;
+    classifiche.push({
+      gironeId: gid, girone: g?.nome ?? inc[0]?.girone ?? `Girone ${gid}`,
+      compId, comp: compById.get(compId)?.nome ?? inc[0]?.comp ?? '',
+      fonte, giornate: [...new Set(inc.filter((m) => m.giocata).map((m) => m.gio))].length,
+      righe,
+    });
+  }
+
+  // --- rose ----------------------------------------------------------------
+  const statsGiocatori = parseQuery(pick(files, 'fmsQueryQ1.js'));
+  const statsByName = new Map(statsGiocatori.map((s) => [normName(s.nome), s]));
+  const roseRaw = extractCalls(pick(files, 'fmsFantasquadreDati.js'), 'R', labels);
+  const rosePerSquadra = new Map(squadre.map((s) => [s.id, []]));
+  for (const f of roseRaw) {
+    const sqId = Number(f[0]);
+    const nome = String(f[2] ?? '');
+    const st = statsByName.get(normName(nome)) ?? null;
+    const row = {
+      nome, ruolo: RUOLI[Number(f[1])] ?? '?', serieA: String(f[3] ?? ''),
+      // Campo 7 = crediti pagati: verificato contro arrBilanci (371 movimenti su 373).
+      costo: Number(f[7]) || 0,
+      quota: st?.quota ?? null, pres: st?.pres ?? null, mv: st?.mv ?? null, fm: st?.fm ?? null,
+      gf: st?.gf ?? null, gs: st?.gs ?? null, ass: st?.ass ?? null,
+      amm: st?.amm ?? null, esp: st?.esp ?? null, rp: st?.rp ?? null, autogol: st?.autogol ?? null,
+    };
+    if (!rosePerSquadra.has(sqId)) rosePerSquadra.set(sqId, []);
+    rosePerSquadra.get(sqId).push(row);
+  }
+  // fallback: se arrRose è vuoto ricostruiamo dai "Tesserato In" della query
+  if (![...rosePerSquadra.values()].some((v) => v.length) && statsGiocatori.length) {
+    warnings.push('arrRose vuoto: rose ricostruite dal campo "Tesserato In" della query');
+    for (const st of statsGiocatori) {
+      const sq = squadre.find((s) => s.nome === st.tesseratoIn);
+      if (!sq) continue;
+      rosePerSquadra.get(sq.id).push({
+        nome: st.nome, ruolo: st.ruolo, serieA: st.squadraA, costo: null,
+        quota: st.quota, pres: st.pres, mv: st.mv, fm: st.fm, gf: st.gf, gs: st.gs,
+        ass: st.ass, amm: st.amm, esp: st.esp, rp: st.rp, autogol: st.autogol,
+      });
+    }
+  }
+  const ordine = { P: 0, D: 1, C: 2, A: 3, '?': 4 };
+  const rose = squadre.map((s) => ({
+    squadraId: s.id,
+    giocatori: (rosePerSquadra.get(s.id) ?? []).sort(
+      (a, b) => ordine[a.ruolo] - ordine[b.ruolo] || a.nome.localeCompare(b.nome),
+    ),
+  }));
+
+  // --- identità stagione ---------------------------------------------------
+  const anno = String(lega.anno ?? '').trim();
+  const id = anno ? anno.replace(/\//g, '-') : `stagione-${lega.stagione ?? path.basename(dir)}`;
+  const campionato = pickCampionato(classifiche);
+
+  return {
+    id,
+    cartella: path.basename(dir),
+    lega: String(lega.nomelega ?? 'Lega'),
+    stagione: Number(lega.stagione) || null,
+    anno: anno || null,
+    aggiornamento: /^-?\d/.test(String(lega.aggiornamento ?? '')) && !String(lega.aggiornamento).includes('-0001')
+      ? String(lega.aggiornamento) : null,
+    fantapuntiUfficiali: pairKind === 'mod' ? 'con modificatore' : 'base',
+    squadre, competizioni, gironi, classifiche, rose,
+    calendario: matches.map((m) => ({
+      compId: m.compId, comp: m.comp, gironeId: m.gironeId, girone: m.girone,
+      gio: m.gio, label: m.label,
+      casaId: m.casaId, ospiteId: m.ospiteId, casa: m.casa, ospite: m.ospite,
+      golCasa: m.golCasa, golOspite: m.golOspite,
+      fpCasa: m.fp, fpOspite: m.fpAvv,
+      fpBaseCasa: m.fpBase, fpBaseOspite: m.fpBaseAvv,
+      riposo: m.riposo, giocata: m.giocata,
+    })),
+    andamento: campionato ? computeAndamento(matches.filter((m) => m.gironeId === campionato.gironeId)) : {},
+    campionatoGironeId: campionato?.gironeId ?? null,
+    statistiche: buildStats(matches, campionato),
+    albo: buildAlbo(classifiche, matches),
+    warnings,
+  };
+}
+
+const normName = (s) => String(s).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+
+/** Parsa fmsQueryQ1.js: prima riga = intestazione, righe successive = valori separati da %. */
+function parseQuery(text) {
+  const rows = extractCalls(text, 'RisQuery').map((f) => String(f[0]).split('%'));
+  if (rows.length < 2) return [];
+  const head = rows[0].map((h) => h.trim());
+  const col = (name) => head.indexOf(name);
+  const idx = {
+    nome: col('Giocatore'), squadraA: col('Squadra'), ruolo: col('Ruolo'), cod: col('Cod'),
+    quota: col('FMld'), tess: col('Ts'), pres: col('Pres'), mv: col('MVT'), fm: col('FMT'),
+    gf: col('GF'), gs: col('GS'), ass: col('Ass'), amm: col('Amm'), esp: col('Esp'),
+    rp: col('RP'), autogol: col('AGol'), tesseratoIn: col('Tesserato In'),
+  };
+  const n = (r, i, dec = 0) => {
+    if (i < 0 || r[i] == null || r[i] === '') return null;
+    const v = Number(r[i]);
+    return Number.isFinite(v) ? (dec ? +v.toFixed(dec) : v) : null;
+  };
+  const display = (s) => String(s ?? '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  return rows.slice(1).map((r) => ({
+    nome: display(r[idx.nome]),
+    squadraA: idx.squadraA >= 0 ? r[idx.squadraA] : '',
+    ruolo: idx.ruolo >= 0 ? r[idx.ruolo] : '?',
+    quota: n(r, idx.quota), pres: n(r, idx.pres),
+    mv: n(r, idx.mv, 2), fm: n(r, idx.fm, 2),
+    gf: n(r, idx.gf), gs: n(r, idx.gs), ass: n(r, idx.ass),
+    amm: n(r, idx.amm), esp: n(r, idx.esp), rp: n(r, idx.rp), autogol: n(r, idx.autogol),
+    tesseratoIn: idx.tesseratoIn >= 0 ? (r[idx.tesseratoIn] ?? '') : '',
+  }));
+}
+
+/** Il campionato è il girone con più squadre e più giornate. */
+function pickCampionato(classifiche) {
+  const camp = classifiche.filter((c) => /campionato/i.test(c.comp));
+  const pool = camp.length ? camp : classifiche;
+  return pool.slice().sort((a, b) => b.righe.length - a.righe.length || b.giornate - a.giornate)[0] ?? null;
+}
+
+function buildStats(matches, campionato) {
+  const inc = campionato ? matches.filter((m) => m.gironeId === campionato.gironeId && m.giocata && !m.riposo) : [];
+  const perf = inc.flatMap((m) => [
+    { squadra: m.casa, avv: m.ospite, gio: m.gio, fp: m.fp, gol: m.golCasa, casa: true },
+    { squadra: m.ospite, avv: m.casa, gio: m.gio, fp: m.fpAvv, gol: m.golOspite, casa: false },
+  ]).filter((p) => p.fp != null);
+  const golTot = inc.reduce((s, m) => s + m.golCasa + m.golOspite, 0);
+  return {
+    partite: inc.length,
+    golTotali: golTot,
+    mediaGol: inc.length ? +(golTot / inc.length).toFixed(2) : 0,
+    vittorieCasa: inc.filter((m) => m.golCasa > m.golOspite).length,
+    pareggi: inc.filter((m) => m.golCasa === m.golOspite).length,
+    vittorieFuori: inc.filter((m) => m.golCasa < m.golOspite).length,
+    topPunteggi: perf.slice().sort((a, b) => b.fp - a.fp).slice(0, 10),
+    flopPunteggi: perf.slice().sort((a, b) => a.fp - b.fp).slice(0, 10),
+    risultatiLarghi: inc.slice()
+      .sort((a, b) => Math.abs(b.golCasa - b.golOspite) - Math.abs(a.golCasa - a.golOspite) || (b.golCasa + b.golOspite) - (a.golCasa + a.golOspite))
+      .slice(0, 10)
+      .map((m) => ({ gio: m.gio, casa: m.casa, ospite: m.ospite, golCasa: m.golCasa, golOspite: m.golOspite, fpCasa: m.fp, fpOspite: m.fpAvv })),
+  };
+}
+
+/** Un girone è la finale vera solo se non è una semifinale o un turno precedente. */
+const isFinale = (nome) => /final/i.test(nome) && !/semi|quarti|ottavi|sedicesimi/i.test(nome);
+
+/** Vincitori: campionato = 1º del girone principale; coppe = 1º del girone "Finale". */
+function buildAlbo(classifiche, matches) {
+  const out = [];
+  const camp = pickCampionato(classifiche);
+  if (camp?.righe.length) {
+    out.push({ competizione: camp.comp || 'Campionato', vincitore: camp.righe[0].nome, allenatore: camp.righe[0].allenatore, dettaglio: `${camp.righe[0].pt} pt`, tipo: 'campionato' });
+  }
+  const finali = classifiche
+    .filter((c) => isFinale(c.girone) && c.gironeId !== camp?.gironeId)
+    .sort((a, b) => a.compId - b.compId);
+  for (const f of finali) {
+    if (!f.righe.length) continue;
+    const finale = matches.find((m) => m.gironeId === f.gironeId && m.giocata && !m.riposo);
+    out.push({
+      competizione: f.comp || f.girone,
+      vincitore: f.righe[0].nome,
+      allenatore: f.righe[0].allenatore,
+      dettaglio: finale ? `${finale.casa} ${finale.golCasa}-${finale.golOspite} ${finale.ospite}` : `${f.righe[0].pt} pt`,
+      tipo: 'coppa',
+    });
+  }
+  return out;
+}

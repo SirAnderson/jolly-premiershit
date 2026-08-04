@@ -1,0 +1,720 @@
+/* =========================================================================
+   Jolly Premiershit · archivio storico
+   SPA senza dipendenze: legge i JSON generati da tools/build.mjs.
+   Routing su hash: #/<stagione>/<vista>?<parametri>   ·   #/albo
+   ========================================================================= */
+
+const DATA = 'data/';
+const app = document.getElementById('app');
+const tabsEl = document.getElementById('tabs');
+const seasonSel = document.getElementById('season');
+
+const state = {
+  index: null,
+  seasons: new Map(), // id -> json
+  seasonId: null,
+  view: 'classifica',
+  params: new URLSearchParams(),
+  sort: null, // { key, dir }
+};
+
+/* ------------------------------------------------------------- utilities */
+
+const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const nf = (dec) => new Intl.NumberFormat('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
+
+/** Numero formattato in italiano; `—` quando il dato manca. */
+const n = (v, dec = 0) => (v == null || v === '' || Number.isNaN(v) ? '<span class="dim">—</span>' : (dec === 0 ? f0 : dec === 1 ? f1 : dec === 2 ? f2 : f3).format(v));
+
+const RUOLI = { P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti', '?': 'Altri' };
+
+const formaHtml = (forma, last = 6) =>
+  !forma || !forma.length ? '' :
+    `<span class="forma" title="Ultime ${Math.min(last, forma.length)} (più recente a destra)">` +
+    forma.slice(-last).map((r) => `<i class="${r}">${r}</i>`).join('') + '</span>';
+
+/** Squadra + allenatore, con ellissi su schermi stretti. */
+const teamCell = (nome, allenatore) =>
+  `<span class="teamcell"><b>${h(nome)}</b>${allenatore ? ` <small class="hide-sm">${h(allenatore)}</small>` : ''}</span>`;
+
+function setHash(view, params) {
+  const q = params && [...params.keys()].length ? '?' + params.toString() : '';
+  location.hash = view === 'albo' ? `#/albo${q}` : `#/${state.seasonId}/${view}${q}`;
+}
+
+/* ------------------------------------------------------------------ dati */
+
+async function loadIndex() {
+  const r = await fetch(`${DATA}index.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`index.json non raggiungibile (HTTP ${r.status})`);
+  return r.json();
+}
+
+async function loadSeason(id) {
+  if (state.seasons.has(id)) return state.seasons.get(id);
+  const r = await fetch(`${DATA}${encodeURIComponent(id)}.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`dati stagione ${id} non raggiungibili (HTTP ${r.status})`);
+  const j = await r.json();
+  state.seasons.set(id, j);
+  return j;
+}
+
+/* ---------------------------------------------------------------- tabelle */
+
+/**
+ * Tabella ordinabile. `cols` = [{ key, label, title, cls, dec, l, sticky, hide, get, html, sortable:false }].
+ * `opts.id` identifica la tabella: l'ordinamento è per tabella, così due tabelle
+ * nella stessa vista (es. migliori e peggiori punteggi) non si ordinano insieme.
+ */
+function table(cols, rows, opts = {}) {
+  const tid = opts.id ?? 'main';
+  const s = state.sort && state.sort.tid === tid ? state.sort : null;
+  let data = rows.slice();
+  if (s) {
+    const col = cols.find((c) => c.key === s.key);
+    if (col) {
+      const val = (r) => (col.get ? col.get(r) : r[col.key]);
+      data.sort((a, b) => {
+        const x = val(a), y = val(b);
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        const cmp = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'it');
+        return s.dir === 'asc' ? cmp : -cmp;
+      });
+    }
+  }
+  const th = cols.map((c) => {
+    const sortable = c.sortable !== false;
+    const active = s && s.key === c.key;
+    const aria = !sortable ? '' : ` aria-sort="${active ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none'}"`;
+    return `<th class="${[c.l ? 'l' : '', c.sticky ? 'sticky' : '', c.hide ? 'hide-sm' : '', c.cls ?? '', sortable ? 'sortable' : ''].filter(Boolean).join(' ')}"${aria}` +
+      `${sortable ? ` data-sort="${h(c.key)}" data-table="${h(tid)}" tabindex="0" role="button"` : ''}${c.title ? ` title="${h(c.title)}"` : ''}>` +
+      `${h(c.label)}${active ? `<span class="arrow"> ${s.dir === 'asc' ? '▲' : '▼'}</span>` : ''}</th>`;
+  }).join('');
+
+  const tr = data.map((r, i) => {
+    const cls = opts.rowClass ? opts.rowClass(r, i) : '';
+    const tds = cols.map((c) => {
+      const cell = c.html ? c.html(r, i) : c.dec != null ? n(c.get ? c.get(r) : r[c.key], c.dec) : h(c.get ? c.get(r) : r[c.key] ?? '');
+      return `<td class="${[c.l ? 'l' : '', c.sticky ? 'sticky' : '', c.hide ? 'hide-sm' : '', c.cls ?? ''].filter(Boolean).join(' ')}">${cell}</td>`;
+    }).join('');
+    return `<tr${cls ? ` class="${cls}"` : ''}>${tds}</tr>`;
+  }).join('');
+
+  return `<div class="tablewrap"><table><thead><tr>${th}</tr></thead><tbody>${tr || `<tr><td colspan="${cols.length}" class="l"><div class="empty">Nessun dato.</div></td></tr>`}</tbody></table></div>`;
+}
+
+/* -------------------------------------------------------------- classifica */
+
+function viewClassifica(s) {
+  const gruppi = classificheOrdinate(s);
+  if (!gruppi.length) return emptyState('Nessuna classifica', 'Il backup di questa stagione non contiene classifiche.');
+
+  const gid = Number(state.params.get('g')) || s.campionatoGironeId || gruppi[0].gironeId;
+  const cur = gruppi.find((c) => c.gironeId === gid) ?? gruppi[0];
+  const ultimo = cur.righe.length;
+
+  const cols = [
+    { key: 'pos', label: '#', l: true, sticky: true, cls: 'pos', html: (r) => `${r.pos}${r.pos === 1 ? ' <span class="chip chip--gold" title="Vincitore">★</span>' : ''}` },
+    { key: 'nome', label: 'Squadra', l: true, sticky: true, html: (r) => teamCell(r.nome, r.allenatore) },
+    { key: 'pt', label: 'Pt', title: 'Punti', cls: 'strong', dec: 0 },
+    { key: 'g', label: 'G', title: 'Partite giocate', dec: 0, hide: true },
+    { key: 'v', label: 'V', dec: 0 },
+    { key: 'n', label: 'N', dec: 0 },
+    { key: 'p', label: 'P', dec: 0 },
+    { key: 'gf', label: 'GF', title: 'Gol fatti', dec: 0, cls: 'sep' },
+    { key: 'gs', label: 'GS', title: 'Gol subiti', dec: 0 },
+    { key: 'dr', label: 'DR', title: 'Differenza reti', html: (r) => `${r.dr > 0 ? '+' : ''}${f0.format(r.dr)}` },
+    { key: 'forma', label: 'Forma', title: 'Ultime 6 giornate', sortable: false, cls: 'sep', html: (r) => formaHtml(r.forma) },
+    { key: 'mediaFp', label: 'Media', title: 'Media fantapunti', dec: 2, cls: 'sep strong' },
+    { key: 'totFp', label: 'Totale', title: 'Fantapunti totali', dec: 1, hide: true },
+    { key: 'maxFp', label: 'Max', dec: 1, hide: true },
+    { key: 'minFp', label: 'Min', dec: 1, hide: true },
+    { key: 'mediaSub', label: 'Subita', title: 'Media fantapunti dell’avversario', dec: 2, hide: true },
+    { key: 'casa', label: 'Casa', title: 'Vittorie-pareggi-sconfitte in casa', l: true, hide: true, cls: 'sep', sortable: false, html: (r) => `<span class="dim">${r.vc}-${r.nc}-${r.pc}</span> ${r.gfc}:${r.gsc}` },
+    { key: 'fuori', label: 'Fuori', title: 'Vittorie-pareggi-sconfitte fuori casa', l: true, hide: true, sortable: false, html: (r) => `<span class="dim">${r.vf}-${r.nf}-${r.pf}</span> ${r.gff}:${r.gsf}` },
+  ];
+  if (cur.righe.some((r) => r.pen)) {
+    cols.splice(3, 0, { key: 'pen', label: 'Pen', title: 'Penalizzazione', dec: 0 });
+  }
+
+  // Selezione a due livelli: prima la competizione, poi il girone (solo se ce n'è più d'uno).
+  const comps = [...new Map(gruppi.map((c) => [c.compId, { id: c.compId, nome: c.comp }])).values()];
+  const fratelli = gruppi.filter((c) => c.compId === cur.compId);
+
+  return `
+  ${comps.length > 1 || fratelli.length > 1 ? `<div class="toolbar">
+    ${comps.length > 1 ? segmented(comps.map((c) => ({
+      id: fratelli.length && c.id === cur.compId ? cur.gironeId : gruppi.find((g) => g.compId === c.id).gironeId,
+      label: c.nome,
+      active: c.id === cur.compId,
+    })), 'g') : ''}
+    ${fratelli.length > 1 ? segmented(fratelli.map((c) => ({
+      id: c.gironeId, label: etichettaGirone(c), active: c.gironeId === cur.gironeId,
+    })), 'g') : ''}
+  </div>` : ''}
+  <div class="viewhead">
+    <div>
+      <h2>${h(cur.comp || 'Classifica')}${cur.girone && !/unico/i.test(cur.girone) ? ` · ${h(cur.girone)}` : ''}</h2>
+      <p>${cur.righe.length} squadre · ${cur.giornate} giornate disputate · fantapunti ${h(s.fantapuntiUfficiali)}${cur.fonte === 'ricalcolo' ? ' · <b>classifica ricalcolata dagli incontri</b>' : ''}</p>
+    </div>
+  </div>
+  ${table(cols, cur.righe, {
+    id: `classifica-${cur.gironeId}`,
+    rowClass: (r) => (r.pos === 1 ? 'z-champ' : r.pos === ultimo && ultimo > 3 ? 'z-last' : ''),
+  })}
+  ${recordPanels(cur)}`;
+}
+
+function recordPanels(cur) {
+  const conMigliore = cur.righe.filter((r) => r.migliore);
+  if (!conMigliore.length) return '';
+  const best = conMigliore.slice().sort((a, b) => b.migliore.fp - a.migliore.fp)[0];
+  const worst = conMigliore.filter((r) => r.peggiore).slice().sort((a, b) => a.peggiore.fp - b.peggiore.fp)[0];
+  const attacco = cur.righe.slice().sort((a, b) => b.gf - a.gf)[0];
+  const difesa = cur.righe.slice().sort((a, b) => a.gs - b.gs)[0];
+  const media = cur.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp)[0];
+  const clean = cur.righe.filter((r) => r.cleanSheet != null).sort((a, b) => b.cleanSheet - a.cleanSheet)[0];
+  const filotto = cur.righe.filter((r) => r.filottoV != null).sort((a, b) => b.filottoV - a.filottoV)[0];
+  const item = (k, v, d) => `<dt>${k}</dt><dd>${v}${d ? ` <span class="dim">${d}</span>` : ''}</dd>`;
+  return `
+  <div class="grid" style="margin-top:0.75rem">
+    <div class="panel"><h3>Primati della competizione</h3><dl class="deflist">
+      ${item('Miglior attacco', h(attacco.nome), `${attacco.gf} gol`)}
+      ${item('Miglior difesa', h(difesa.nome), `${difesa.gs} gol`)}
+      ${item('Media fantapunti', h(media.nome), f2.format(media.mediaFp))}
+      ${clean && clean.cleanSheet ? item('Più partite senza subire', h(clean.nome), `${clean.cleanSheet}`) : ''}
+      ${filotto && filotto.filottoV ? item('Filotto di vittorie', h(filotto.nome), `${filotto.filottoV}`) : ''}
+    </dl></div>
+    <div class="panel"><h3>Punteggi estremi</h3><dl class="deflist">
+      ${item('Miglior punteggio', h(best.nome), `${f1.format(best.migliore.fp)} · ${best.migliore.gio}ª vs ${h(best.migliore.avv)}`)}
+      ${worst ? item('Peggior punteggio', h(worst.nome), `${f1.format(worst.peggiore.fp)} · ${worst.peggiore.gio}ª vs ${h(worst.peggiore.avv)}`) : ''}
+    </dl></div>
+  </div>`;
+}
+
+const etichettaGirone = (c) => (/unico/i.test(c.girone) ? c.comp : c.girone);
+
+/** Campionato primo, poi le altre competizioni nell'ordine dei gironi. */
+function classificheOrdinate(s) {
+  return s.classifiche.slice().sort((a, b) => {
+    if (a.gironeId === s.campionatoGironeId) return -1;
+    if (b.gironeId === s.campionatoGironeId) return 1;
+    return a.compId - b.compId || a.gironeId - b.gironeId;
+  });
+}
+
+function segmented(items, param) {
+  return `<div class="segmented" role="group" data-param="${h(param)}">` +
+    items.map((i) => `<button type="button" data-val="${h(i.id)}" aria-pressed="${i.active ? 'true' : 'false'}">${h(i.label)}</button>`).join('') +
+    '</div>';
+}
+
+/* --------------------------------------------------------------- calendario */
+
+/** "36a" → "36ª"; le etichette non numeriche (Finale, Semifinale A) restano invariate. */
+const gLabel = (l) => String(l ?? '').replace(/^(\d+)a$/, '$1ª');
+
+function viewCalendario(s) {
+  const comps = [...new Map(s.calendario.map((m) => [m.compId, { id: m.compId, nome: m.comp }])).values()]
+    .sort((a, b) => a.id - b.id);
+  const compId = Number(state.params.get('c')) || comps[0]?.id;
+  const inComp = s.calendario.filter((m) => m.compId === compId);
+  const giornate = [...new Set(inComp.map((m) => m.gio))].sort((a, b) => a - b);
+  const sq = state.params.get('sq') || '';
+
+  const ultimaGiocata = [...inComp].filter((m) => m.giocata).map((m) => m.gio).sort((a, b) => b - a)[0] ?? giornate[0];
+  const gio = sq ? null : Number(state.params.get('gio')) || ultimaGiocata;
+
+  const mostrati = sq
+    ? inComp.filter((m) => m.casaId === Number(sq) || m.ospiteId === Number(sq))
+    : inComp.filter((m) => m.gio === gio);
+
+  const idx = giornate.indexOf(gio);
+  const label = mostrati.find((m) => m.gio === gio)?.label;
+
+  const squadre = s.squadre.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+
+  return `
+  <div class="toolbar">
+    ${comps.length > 1 ? segmented(comps.map((c) => ({ id: c.id, label: c.nome, active: c.id === compId })), 'c') : ''}
+    ${!sq ? `<div class="pager">
+      <button type="button" data-gio="${giornate[idx - 1] ?? ''}" ${idx <= 0 ? 'disabled' : ''} aria-label="Giornata precedente">‹</button>
+      <select id="gio-select" aria-label="Giornata">
+        ${giornate.map((g) => {
+          const l = inComp.find((m) => m.gio === g)?.label;
+          return `<option value="${g}"${g === gio ? ' selected' : ''}>${h(gLabel(l) || `${g}ª`)} — Serie A ${g}ª</option>`;
+        }).join('')}
+      </select>
+      <button type="button" data-gio="${giornate[idx + 1] ?? ''}" ${idx < 0 || idx >= giornate.length - 1 ? 'disabled' : ''} aria-label="Giornata successiva">›</button>
+    </div>` : ''}
+    <div class="field">
+      <label for="sq-select">Squadra</label>
+      <select id="sq-select">
+        <option value="">tutte (per giornata)</option>
+        ${squadre.map((t) => `<option value="${t.id}"${String(t.id) === sq ? ' selected' : ''}>${h(t.nome)}</option>`).join('')}
+      </select>
+    </div>
+  </div>
+
+  <div class="viewhead">
+    <div>
+      <h2>${sq ? h(s.squadre.find((t) => t.id === Number(sq))?.nome ?? '') : label ? `${h(gLabel(label))} giornata` : `Giornata ${gio}`}</h2>
+      <p>${sq
+        ? `tutte le partite di ${h(comps.find((c) => c.id === compId)?.nome ?? '')} · ${mostrati.filter((m) => !m.riposo).length} incontri`
+        : `${h(comps.find((c) => c.id === compId)?.nome ?? '')} · corrisponde alla ${gio}ª giornata di Serie A`}</p>
+    </div>
+  </div>
+
+  ${sq ? matchTableSquadra(mostrati, Number(sq)) : matchList(mostrati, true)}
+  ${mostrati.some((m) => /final/i.test(m.girone)) ? `<p class="note" style="margin-top:0.75rem">Nelle fasi a eliminazione diretta il punteggio può comprendere i calci di rigore: in caso di parità vince chi segna più penalty, quindi il risultato non sempre rispecchia i fantapunti.</p>` : ''}`;
+}
+
+function matchList(matches, showGirone) {
+  if (!matches.length) return emptyState('Nessun incontro', 'Non ci sono partite per questa selezione.');
+  const perGirone = new Map();
+  for (const m of matches) {
+    const k = showGirone ? m.girone : '';
+    if (!perGirone.has(k)) perGirone.set(k, []);
+    perGirone.get(k).push(m);
+  }
+  return [...perGirone.entries()].map(([girone, list]) => `
+    <div class="panel panel--flush" style="margin-bottom:0.75rem">
+      ${girone && !/unico/i.test(girone) ? `<div class="rowhead">${h(girone)}<span>${list.filter((m) => !m.riposo).length} incontri</span></div>` : ''}
+      <div class="matchlist">${list.map(matchRow).join('')}</div>
+    </div>`).join('');
+}
+
+function matchRow(m) {
+  if (m.riposo) {
+    const chi = m.casa && m.casa !== '0' ? m.casa : m.ospite;
+    return `<div class="match match--rest"><div class="match__t"><b>${h(chi)}</b> <span class="match__score">riposa</span></div></div>`;
+  }
+  if (!m.giocata) {
+    return `<div class="match">
+      <div class="match__t match__t--a"><b>${h(m.casa)}</b></div>
+      <div class="match__score dim">–</div>
+      <div class="match__t"><b>${h(m.ospite)}</b></div>
+    </div>`;
+  }
+  const vc = m.golCasa > m.golOspite, vo = m.golOspite > m.golCasa;
+  return `<div class="match">
+    <div class="match__t match__t--a">
+      <span class="match__fp">${f1.format(m.fpCasa)}</span>
+      <b style="${vc ? 'font-weight:700' : ''}">${h(m.casa)}</b>
+    </div>
+    <div class="match__score">${m.golCasa}<span class="dim">–</span>${m.golOspite}</div>
+    <div class="match__t">
+      <b style="${vo ? 'font-weight:700' : ''}">${h(m.ospite)}</b>
+      <span class="match__fp">${f1.format(m.fpOspite)}</span>
+    </div>
+  </div>`;
+}
+
+function matchTableSquadra(matches, sqId) {
+  const rows = matches.filter((m) => !m.riposo).map((m) => {
+    const casa = m.casaId === sqId;
+    const gf = casa ? m.golCasa : m.golOspite, gs = casa ? m.golOspite : m.golCasa;
+    return {
+      gio: m.gio, label: m.label, dove: casa ? 'Casa' : 'Fuori',
+      avv: casa ? m.ospite : m.casa,
+      gf, gs, ris: gf > gs ? 'V' : gf === gs ? 'N' : 'P',
+      fp: casa ? m.fpCasa : m.fpOspite,
+      fpAvv: casa ? m.fpOspite : m.fpCasa,
+      giocata: m.giocata,
+    };
+  }).sort((a, b) => a.gio - b.gio);
+
+  const riposi = matches.filter((m) => m.riposo).length;
+  const cols = [
+    { key: 'gio', label: 'G.', l: true, sticky: true, html: (r) => `${h(gLabel(r.label) || r.gio + 'ª')}` },
+    { key: 'dove', label: '', l: true, html: (r) => `<span class="chip">${r.dove === 'Casa' ? 'C' : 'F'}</span>` },
+    { key: 'avv', label: 'Avversario', l: true, html: (r) => `<b>${h(r.avv)}</b>` },
+    { key: 'ris', label: '', html: (r) => (r.giocata ? `<span class="res ${r.ris}">${r.ris}</span>` : '<span class="dim">–</span>') },
+    { key: 'gol', label: 'Risultato', get: (r) => r.gf - r.gs, html: (r) => (r.giocata ? `<b>${r.gf}–${r.gs}</b>` : '<span class="dim">–</span>') },
+    { key: 'fp', label: 'Fantapunti', dec: 1, cls: 'sep strong' },
+    { key: 'fpAvv', label: 'Avversario', dec: 1 },
+    { key: 'diff', label: 'Δ', get: (r) => (r.fp ?? 0) - (r.fpAvv ?? 0), html: (r) => { const d = (r.fp ?? 0) - (r.fpAvv ?? 0); return `<span class="${d > 0 ? 'res V' : d < 0 ? 'res P' : 'dim'}">${d > 0 ? '+' : ''}${f1.format(d)}</span>`; } },
+    { key: 'gioSA', label: 'Serie A', get: (r) => r.gio, dec: 0, hide: true, title: 'Giornata di Serie A corrispondente' },
+  ];
+  return table(cols, rows, { id: 'squadra' }) + (riposi ? `<p class="note" style="margin-top:0.5rem">${riposi} turno${riposi > 1 ? 'i' : ''} di riposo in questa competizione.</p>` : '');
+}
+
+/* --------------------------------------------------------------------- rose */
+
+function viewRose(s) {
+  if (!s.rose.some((r) => r.giocatori.length)) return emptyState('Nessuna rosa', 'Il backup di questa stagione non contiene le rose.');
+  const sqId = Number(state.params.get('sq')) || s.squadre[0].id;
+  const team = s.squadre.find((t) => t.id === sqId) ?? s.squadre[0];
+  const rosa = s.rose.find((r) => r.squadraId === team.id)?.giocatori ?? [];
+  const q = (state.params.get('q') ?? '').toLowerCase();
+  const filtered = q ? rosa.filter((p) => p.nome.toLowerCase().includes(q) || (p.serieA ?? '').toLowerCase().includes(q)) : rosa;
+
+  const camp = s.classifiche.find((c) => c.gironeId === s.campionatoGironeId);
+  const riga = camp?.righe.find((r) => r.squadraId === team.id);
+
+  const gruppi = ['P', 'D', 'C', 'A', '?'].map((ruolo) => ({ ruolo, players: filtered.filter((p) => p.ruolo === ruolo) })).filter((g) => g.players.length);
+
+  // MV e FM valgono solo per chi ha giocato: senza presenze mostriamo un trattino
+  // invece di uno 0,00 che sembrerebbe un rendimento reale.
+  const perGiocate = (key) => (p) => (p.pres ? n(p[key], 2) : '<span class="dim">—</span>');
+
+  const cols = (ruolo) => [
+    { key: 'costo', label: 'Costo', title: 'Crediti pagati all’asta o al mercato', dec: 0 },
+    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (p) => `<b>${h(p.nome)}</b>` },
+    { key: 'serieA', label: 'Squadra', l: true, html: (p) => (/^\{/.test(p.serieA) ? `<span class="dim">${h(p.serieA.replace(/[{}]/g, '').toLowerCase())}</span>` : h(p.serieA)) },
+    { key: 'quota', label: 'Quot.', title: 'Quotazione di listino a fine stagione', dec: 0, hide: true },
+    { key: 'pres', label: 'Pres', title: 'Presenze in Serie A', dec: 0, cls: 'sep' },
+    { key: 'mv', label: 'MV', title: 'Media voto', html: perGiocate('mv') },
+    { key: 'fm', label: 'FM', title: 'Fantamedia', cls: 'strong', html: perGiocate('fm') },
+    ...(ruolo === 'P'
+      ? [{ key: 'gs', label: 'GS', title: 'Gol subiti', dec: 0, cls: 'sep' }, { key: 'rp', label: 'RP', title: 'Rigori parati', dec: 0 }]
+      : [{ key: 'gf', label: 'Gol', dec: 0, cls: 'sep' }, { key: 'ass', label: 'Ass', title: 'Assist', dec: 0 }]),
+    { key: 'amm', label: 'Amm', title: 'Ammonizioni', dec: 0, hide: true },
+    { key: 'esp', label: 'Esp', title: 'Espulsioni', dec: 0, hide: true },
+  ];
+
+  return `
+  <div class="toolbar">
+    <div class="field">
+      <label for="rosa-select">Squadra</label>
+      <select id="rosa-select">
+        ${s.squadre.map((t) => `<option value="${t.id}"${t.id === team.id ? ' selected' : ''}>${h(t.nome)}</option>`).join('')}
+      </select>
+    </div>
+    <input type="search" id="rosa-q" placeholder="Cerca giocatore o squadra…" value="${h(state.params.get('q') ?? '')}" aria-label="Cerca nella rosa">
+  </div>
+
+  <div class="viewhead">
+    <div>
+      <h2>${h(team.nome)}</h2>
+      <p>${h(team.allenatore)} · ${rosa.length} tesserati${riga ? ` · ${riga.pos}º in ${h(camp.comp)} con ${riga.pt} punti` : ''}${
+        rosa.some((p) => p.costo) ? ` · ${f0.format(rosa.reduce((a, p) => a + (p.costo ?? 0), 0))} crediti spesi` : ''
+      }${team.crediti != null ? `, ${f0.format(team.crediti)} residui` : ''}</p>
+    </div>
+    ${riga ? `<div>${formaHtml(riga.forma)}</div>` : ''}
+  </div>
+
+  ${filtered.length ? gruppi.map((g) => `
+    <div class="panel panel--flush" style="margin-bottom:0.75rem">
+      <div class="rowhead">${RUOLI[g.ruolo]}<span>${g.players.length}${g.players.some((p) => p.costo) ? ` · ${f0.format(g.players.reduce((a, p) => a + (p.costo ?? 0), 0))} crediti` : ''}</span></div>
+      ${table(cols(g.ruolo), g.players, { id: `rosa-${g.ruolo}` })}
+    </div>`).join('') : emptyState('Nessun risultato', `Nessun giocatore corrisponde a “${state.params.get('q')}”.`)}
+
+  <p class="note">Statistiche di rendimento da <code>fmsQueryQ1.js</code> (stagione intera di Serie A, non solo le giornate in cui il giocatore è stato schierato). Le voci fra graffe — serie minore, serie estera, eliminata — sono giocatori usciti dalla Serie A durante l'anno.</p>`;
+}
+
+/* -------------------------------------------------------------- statistiche */
+
+function viewStatistiche(s) {
+  const st = s.statistiche;
+  const camp = s.classifiche.find((c) => c.gironeId === s.campionatoGironeId);
+  if (!camp) return emptyState('Nessuna statistica', 'Serve un campionato con incontri disputati.');
+
+  // posizione minima/massima e giornate al comando, dai dati di andamento
+  const cammino = camp.righe.map((r) => {
+    const a = s.andamento[r.squadraId] ?? [];
+    const pos = a.map((x) => x.pos);
+    return {
+      nome: r.nome, allenatore: r.allenatore, pos: r.pos,
+      migliore: pos.length ? Math.min(...pos) : null,
+      peggiore: pos.length ? Math.max(...pos) : null,
+      alComando: pos.filter((p) => p === 1).length,
+      inZonaUltima: pos.filter((p) => p === camp.righe.length).length,
+    };
+  });
+
+  const perf = (list, id, dec = 1) => table([
+    { key: 'gio', label: 'G.', l: true, dec: 0 },
+    { key: 'squadra', label: 'Squadra', l: true, sticky: true, html: (r) => `<b>${h(r.squadra)}</b>` },
+    { key: 'casa', label: '', l: true, html: (r) => `<span class="chip">${r.casa ? 'C' : 'F'}</span>` },
+    { key: 'avv', label: 'Avversario', l: true },
+    { key: 'gol', label: 'Gol', dec: 0 },
+    { key: 'fp', label: 'Fantapunti', dec, cls: 'strong' },
+  ], list, { id });
+
+  return `
+  <div class="grid">
+    <div class="panel"><h3>${h(camp.comp)} in numeri</h3><dl class="deflist">
+      <dt>Partite disputate</dt><dd>${n(st.partite)}</dd>
+      <dt>Gol totali</dt><dd>${n(st.golTotali)}</dd>
+      <dt>Media gol per partita</dt><dd>${n(st.mediaGol, 2)}</dd>
+      <dt>Vittorie in casa</dt><dd>${n(st.vittorieCasa)}</dd>
+      <dt>Pareggi</dt><dd>${n(st.pareggi)}</dd>
+      <dt>Vittorie fuori</dt><dd>${n(st.vittorieFuori)}</dd>
+      <dt>Fantapunti ufficiali</dt><dd>${h(s.fantapuntiUfficiali)}</dd>
+    </dl></div>
+    <div class="panel"><h3>Classifica per media fantapunti</h3>
+      <dl class="deflist">
+        ${camp.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp).map((r, i) =>
+          `<dt>${i + 1}. ${h(r.nome)}${r.pos !== i + 1 ? ` <span class="dim">(${r.pos}º in classifica)</span>` : ''}</dt><dd>${f2.format(r.mediaFp)}</dd>`).join('')}
+      </dl>
+    </div>
+  </div>
+
+  <h3 style="margin:1.25rem 0 0.5rem">Cammino in classifica</h3>
+  ${table([
+    { key: 'pos', label: '#', l: true, cls: 'pos', dec: 0 },
+    { key: 'nome', label: 'Squadra', l: true, sticky: true, html: (r) => teamCell(r.nome, r.allenatore) },
+    { key: 'migliore', label: 'Posizione migliore', dec: 0 },
+    { key: 'peggiore', label: 'Posizione peggiore', dec: 0 },
+    { key: 'alComando', label: 'Giornate al 1º posto', dec: 0 },
+    { key: 'inZonaUltima', label: 'Giornate all’ultimo posto', dec: 0 },
+  ], cammino, { id: 'cammino' })}
+
+  <div class="grid" style="margin-top:1.25rem">
+    <div class="panel panel--flush"><h3>I 10 migliori punteggi</h3>${perf(st.topPunteggi, 'top')}</div>
+    <div class="panel panel--flush"><h3>I 10 peggiori punteggi</h3>${perf(st.flopPunteggi, 'flop')}</div>
+  </div>
+
+  <h3 style="margin:1.25rem 0 0.5rem">Risultati più larghi</h3>
+  ${table([
+    { key: 'gio', label: 'G.', l: true, dec: 0 },
+    { key: 'casa', label: 'Casa', l: true, sticky: true, html: (r) => `<b>${h(r.casa)}</b> <span class="dim">${f1.format(r.fpCasa)}</span>` },
+    { key: 'ris', label: 'Risultato', sortable: false, html: (r) => `<b>${r.golCasa}–${r.golOspite}</b>` },
+    { key: 'ospite', label: 'Ospite', l: true, html: (r) => `<b>${h(r.ospite)}</b> <span class="dim">${f1.format(r.fpOspite)}</span>` },
+    { key: 'scarto', label: 'Scarto', get: (r) => Math.abs(r.golCasa - r.golOspite), dec: 0 },
+  ], s.statistiche.risultatiLarghi, { id: 'larghi' })}`;
+}
+
+/* ------------------------------------------------------------------- albo */
+
+function viewAlbo() {
+  const idx = state.index;
+  const comps = [...new Set(idx.stagioni.flatMap((s) => (s.albo ?? []).map((a) => a.competizione)))];
+
+  const righeAlbo = idx.stagioni.map((s) => ({
+    anno: s.anno, stagione: s.stagione, id: s.id,
+    per: Object.fromEntries((s.albo ?? []).map((a) => [a.competizione, a])),
+  }));
+
+  const alboCols = [
+    { key: 'anno', label: 'Stagione', l: true, sticky: true, html: (r) => `<a href="#/${encodeURIComponent(r.id)}/classifica"><b>${h(r.anno ?? r.id)}</b></a>` },
+    ...comps.map((c) => ({
+      key: c, label: c, l: true, sortable: false,
+      get: (r) => r.per[c]?.vincitore ?? '',
+      html: (r) => {
+        const a = r.per[c];
+        if (!a) return '<span class="dim">—</span>';
+        return `<span class="teamcell"><b>${h(a.vincitore)}</b> <small class="hide-sm">${h(a.dettaglio)}</small></span>`;
+      },
+    })),
+  ];
+
+  const at = idx.allTime ?? [];
+  const atCols = [
+    { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
+    { key: 'nome', label: 'Franchigia', l: true, sticky: true, html: (r) => `<span class="teamcell"><b>${h(r.nome)}</b>${r.exNomi?.length ? ` <small class="hide-sm">già ${h(r.exNomi.join(', '))}</small>` : ''}</span>` },
+    { key: 'stagioni', label: 'St.', title: 'Stagioni disputate', dec: 0 },
+    { key: 'titoli', label: '★', title: 'Campionati vinti', html: (r) => (r.titoli ? `<span class="chip chip--gold">${r.titoli}</span>` : '<span class="dim">0</span>') },
+    { key: 'coppe', label: 'Coppe', title: 'Coppe e supercoppe vinte', dec: 0 },
+    { key: 'podi', label: 'Podi', dec: 0, hide: true },
+    { key: 'mediaPt', label: 'Punti/partita', dec: 2, cls: 'sep strong' },
+    { key: 'posMedia', label: 'Posizione media', dec: 2 },
+    { key: 'pt', label: 'Punti', dec: 0, hide: true },
+    { key: 'g', label: 'G', dec: 0, hide: true },
+    { key: 'v', label: 'V', dec: 0, hide: true },
+    { key: 'n', label: 'N', dec: 0, hide: true },
+    { key: 'p', label: 'P', dec: 0, hide: true },
+    { key: 'gf', label: 'GF', dec: 0, cls: 'sep' },
+    { key: 'gs', label: 'GS', dec: 0 },
+    { key: 'dr', label: 'DR', html: (r) => `${r.dr > 0 ? '+' : ''}${f0.format(r.dr)}` },
+    { key: 'mediaFp', label: 'Media FP', dec: 3, cls: 'sep' },
+  ];
+
+  return `
+  <div class="viewhead">
+    <div>
+      <h2>Albo d'oro</h2>
+      <p>${idx.stagioni.length} stagioni in archivio${idx.stagioni.length ? ` · dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}` : ''}</p>
+    </div>
+  </div>
+  ${table(alboCols, righeAlbo, { id: 'albo' })}
+
+  <h3 style="margin:1.5rem 0 0.5rem">Classifica all-time</h3>
+  <p class="note" style="margin-bottom:0.5rem">Somma di tutte le stagioni di campionato. Ordinata per punti a partita, perché non tutte le squadre hanno disputato lo stesso numero di stagioni.${(idx.franchigie ?? []).length ? ` Le squadre che hanno cambiato nome sono unite in un'unica franchigia: ${h(idx.franchigie.map((f) => f.nomi.join(' = ')).join(' · '))}. La mappa è in <code>franchigie.json</code>.` : ''}</p>
+  ${table(atCols, at, { id: 'alltime' })}`;
+}
+
+/* ------------------------------------------------------------------ shell */
+
+const emptyState = (titolo, testo) => `<div class="panel"><div class="empty"><b>${h(titolo)}</b>${h(testo)}</div></div>`;
+
+const VIEWS = {
+  classifica: { label: 'Classifica', render: viewClassifica },
+  calendario: { label: 'Calendario', render: viewCalendario },
+  rose: { label: 'Rose', render: viewRose },
+  statistiche: { label: 'Statistiche', render: viewStatistiche },
+};
+
+function renderTabs() {
+  tabsEl.innerHTML =
+    Object.entries(VIEWS).map(([k, v]) =>
+      `<a class="tab" href="#/${encodeURIComponent(state.seasonId ?? '')}/${k}"${state.view === k ? ' aria-current="page"' : ''}>${v.label}</a>`).join('') +
+    `<a class="tab" href="#/albo"${state.view === 'albo' ? ' aria-current="page"' : ''}>Albo d'oro</a>`;
+}
+
+function renderSeasonSelect() {
+  seasonSel.innerHTML = state.index.stagioni
+    .map((s) => `<option value="${h(s.id)}"${s.id === state.seasonId ? ' selected' : ''}>${h(s.anno ?? s.id)}${s.campione ? ` — ${h(s.campione)}` : ''}</option>`).join('');
+  seasonSel.disabled = state.view === 'albo';
+}
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const parts = pathPart.split('/').filter(Boolean).map(decodeURIComponent);
+  const params = new URLSearchParams(queryPart ?? '');
+  if (parts[0] === 'albo') return { seasonId: state.seasonId ?? state.index.stagioni[0]?.id, view: 'albo', params };
+  const seasonId = state.index.stagioni.some((s) => s.id === parts[0]) ? parts[0] : state.index.stagioni[0]?.id;
+  const view = VIEWS[parts[1]] ? parts[1] : 'classifica';
+  return { seasonId, view, params };
+}
+
+async function route() {
+  const { seasonId, view, params } = parseHash();
+  const changedContext = seasonId !== state.seasonId || view !== state.view;
+  Object.assign(state, { seasonId, view, params });
+  if (changedContext) state.sort = null;
+
+  renderTabs();
+  renderSeasonSelect();
+
+  try {
+    if (view === 'albo') {
+      document.title = `${state.index.lega} · Albo d'oro`;
+      app.innerHTML = `<div class="view">${viewAlbo()}</div>`;
+    } else {
+      const s = await loadSeason(seasonId);
+      document.title = `${s.lega} ${s.anno ?? ''} · ${VIEWS[view].label}`;
+      app.innerHTML = `<div class="view">${VIEWS[view].render(s)}</div>`;
+    }
+  } catch (err) {
+    app.innerHTML = `<div class="panel"><div class="empty"><b>Dati non disponibili</b>${h(err.message)}<br><br>
+      Genera i JSON con <code>node tools/build.mjs</code> e servi la cartella <code>docs/</code> via HTTP (non con <code>file://</code>).</div></div>`;
+  }
+
+  if (state.restoreFocus) {
+    const { id, caret } = state.restoreFocus;
+    state.restoreFocus = null;
+    const el = document.getElementById(id);
+    if (el) {
+      el.focus({ preventScroll: true });
+      const pos = Math.min(caret ?? el.value.length, el.value.length);
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* input non testuale */ }
+    }
+  } else if (changedContext) {
+    window.scrollTo({ top: 0 });
+  }
+}
+
+/* ---------------------------------------------------------------- eventi */
+
+// ordinamento tabelle + controlli segmentati + pager: un solo listener delegato
+app.addEventListener('click', (e) => {
+  const th = e.target.closest('th[data-sort]');
+  if (th) {
+    const key = th.dataset.sort, tid = th.dataset.table;
+    const numeric = !th.classList.contains('l');
+    const same = state.sort && state.sort.key === key && state.sort.tid === tid;
+    state.sort = same
+      ? (state.sort.dir === 'desc' ? { tid, key, dir: 'asc' } : null)
+      : { tid, key, dir: numeric ? 'desc' : 'asc' };
+    route();
+    return;
+  }
+  const seg = e.target.closest('.segmented button');
+  if (seg) {
+    const param = seg.closest('.segmented').dataset.param;
+    const p = new URLSearchParams(state.params);
+    p.set(param, seg.dataset.val);
+    if (param === 'c') p.delete('gio');
+    setHash(state.view, p);
+    return;
+  }
+  const pg = e.target.closest('.pager button');
+  if (pg && pg.dataset.gio) {
+    const p = new URLSearchParams(state.params);
+    p.set('gio', pg.dataset.gio);
+    setHash(state.view, p);
+  }
+});
+
+app.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('th[data-sort]')) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+app.addEventListener('change', (e) => {
+  const p = new URLSearchParams(state.params);
+  if (e.target.id === 'gio-select') { p.set('gio', e.target.value); setHash(state.view, p); }
+  if (e.target.id === 'sq-select') {
+    e.target.value ? p.set('sq', e.target.value) : p.delete('sq');
+    p.delete('gio');
+    setHash(state.view, p);
+  }
+  if (e.target.id === 'rosa-select') { p.set('sq', e.target.value); p.delete('q'); setHash(state.view, p); }
+});
+
+// Ricerca nelle rose: la query finisce nell'hash (link condivisibile) con debounce.
+// Il re-render distrugge l'input, quindi focus e posizione del cursore vengono
+// ripristinati da route() *dopo* il render: nessuna corsa col timing di rAF.
+let qTimer;
+app.addEventListener('input', (e) => {
+  if (e.target.id !== 'rosa-q') return;
+  clearTimeout(qTimer);
+  const val = e.target.value;
+  const caret = e.target.selectionStart;
+  qTimer = setTimeout(() => {
+    state.restoreFocus = { id: 'rosa-q', caret };
+    const p = new URLSearchParams(state.params);
+    val ? p.set('q', val) : p.delete('q');
+    setHash(state.view, p);
+  }, 220);
+});
+
+seasonSel.addEventListener('change', () => {
+  state.sort = null;
+  location.hash = `#/${encodeURIComponent(seasonSel.value)}/${state.view === 'albo' ? 'classifica' : state.view}`;
+});
+
+document.getElementById('theme').addEventListener('click', (e) => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  try { localStorage.setItem('jp-theme', dark ? 'dark' : 'light'); } catch (err) { /* modalità privata */ }
+  syncThemeIcon();
+  e.currentTarget.blur();
+});
+
+function syncThemeIcon() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.querySelectorAll('.ico-sun').forEach((el) => { el.style.display = dark ? 'none' : ''; });
+  document.querySelectorAll('.ico-moon').forEach((el) => { el.style.display = dark ? '' : 'none'; });
+  document.getElementById('theme').setAttribute('title', dark ? 'Passa al tema chiaro' : 'Passa al tema scuro');
+}
+
+window.addEventListener('hashchange', route);
+
+/* ------------------------------------------------------------------- avvio */
+
+(async function start() {
+  syncThemeIcon();
+  try {
+    state.index = await loadIndex();
+  } catch (err) {
+    app.innerHTML = `<div class="panel"><div class="empty"><b>Archivio vuoto</b>${h(err.message)}<br><br>
+      Genera i dati con <code>node tools/build.mjs</code>, poi ricarica.</div></div>`;
+    return;
+  }
+  if (!state.index.stagioni.length) {
+    app.innerHTML = emptyState('Nessuna stagione', 'Copia le cartelle di backup in seasons/ e lancia node tools/build.mjs.');
+    return;
+  }
+  document.querySelector('.brandmark').innerHTML = `${h(state.index.lega)} <span>archivio storico</span>`;
+  await route();
+})();

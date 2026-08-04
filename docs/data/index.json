@@ -1,0 +1,1109 @@
+{
+ "generato": "2026-08-04T13:59:10.094Z",
+ "lega": "Jolly Premiershit",
+ "stagioni": [
+  {
+   "id": "2024-25",
+   "lega": "Jolly Premiershit",
+   "stagione": 16,
+   "anno": "2024/25",
+   "cartella": "js_2024-25_16_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Piazza Affari",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Piazza Affari",
+     "allenatore": "Bob e Pedar",
+     "dettaglio": "67 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Top Team",
+     "allenatore": "R e Andre",
+     "dettaglio": "ChinaGhebber 0-4 Top Team",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "Arro-Gandhi 7-5 Piazza Affari",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2023-24",
+   "lega": "Jolly Premiershit",
+   "stagione": 15,
+   "anno": "2023/24",
+   "cartella": "js_2023-24_15_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Arro-Gandhi",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "66 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Piazza Affari",
+     "allenatore": "Bob e Pedar",
+     "dettaglio": "Hamana State Warriors 1-2 Piazza Affari",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "Baroque Works 0-3 Arro-Gandhi",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2022-23",
+   "lega": "Jolly Premiershit",
+   "stagione": 14,
+   "anno": "2022/23",
+   "cartella": "js_2022-23_14_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Baroque Works",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Baroque Works",
+     "allenatore": "Teppenny",
+     "dettaglio": "78 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "Arro-Gandhi 9-8 Hamana State Warriors",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Baroque Works",
+     "allenatore": "Teppenny",
+     "dettaglio": "Baroque Works 4-0 Bancomat",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2021-22",
+   "lega": "Jolly Premiershit",
+   "stagione": 12,
+   "anno": "2021/22",
+   "cartella": "js_2021-22_12_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Bancomat",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Bancomat",
+     "allenatore": "Gaul Fede e Peter",
+     "dettaglio": "68 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Baroque Works",
+     "allenatore": "Teppenny",
+     "dettaglio": "Baroque Works 2-1 Arro-Gandhi",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Baroque Works",
+     "allenatore": "Teppenny",
+     "dettaglio": "Top Team 0-1 Baroque Works",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2020-21",
+   "lega": "Jolly Premiershit",
+   "stagione": 12,
+   "anno": "2020/21",
+   "cartella": "js_2020-21_12_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Top Team",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Top Team",
+     "allenatore": "R e Andre",
+     "dettaglio": "72 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Baroque Works",
+     "allenatore": "Teppenny",
+     "dettaglio": "Baroque Works 2-0 Bancomat",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "ChinaGhebber 0-1 Arro-Gandhi",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2019-20",
+   "lega": "Jolly Premiershit",
+   "stagione": 11,
+   "anno": "2019/20",
+   "cartella": "js_2019-20_11_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Arro-Gandhi",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "65 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "ChinaGhebber",
+     "allenatore": "Gabri e Cina",
+     "dettaglio": "Acqua Brillante 6-7 ChinaGhebber",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Los Pollos Chiarenzanos",
+     "allenatore": "Jurgen e Iaco",
+     "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2018-19",
+   "lega": "Jolly Premiershit",
+   "stagione": 10,
+   "anno": "2018/19",
+   "cartella": "js_2018-19_10_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Piazza Affari",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Piazza Affari",
+     "allenatore": "Bob e Pedar",
+     "dettaglio": "76 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Los Pollos Chiarenzanos",
+     "allenatore": "Jurgen e Iaco",
+     "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2017-18",
+   "lega": "Jolly Premiershit",
+   "stagione": 9,
+   "anno": "2017/18",
+   "cartella": "js_2017-_9_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "ChinaGabber",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "ChinaGabber",
+     "allenatore": "Gabri e Livro",
+     "dettaglio": "63 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Bancomat",
+     "allenatore": "Gaul Fede e Pietro",
+     "dettaglio": "Acqua Brillante 1-5 Bancomat",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "ChinaGabber",
+     "allenatore": "Gabri e Livro",
+     "dettaglio": "ChinaGabber 3-1 Hamana State Warriors",
+     "tipo": "coppa"
+    }
+   ]
+  }
+ ],
+ "allTime": [
+  {
+   "nome": "Baroque Works",
+   "allenatore": "Teppenny",
+   "exNomi": [],
+   "stagioni": 5,
+   "pt": 296,
+   "g": 180,
+   "v": 87,
+   "n": 35,
+   "p": 58,
+   "gf": 324,
+   "gs": 285,
+   "totFp": 13076,
+   "titoli": 1,
+   "coppe": 4,
+   "podi": 3,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 3,
+     "nome": "Baroque Works"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 6,
+     "nome": "Baroque Works"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 1,
+     "nome": "Baroque Works"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 3,
+     "nome": "Baroque Works"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 5,
+     "nome": "Baroque Works"
+    }
+   ],
+   "dr": 39,
+   "mediaPt": 1.64,
+   "mediaFp": 72.644,
+   "posMedia": 3.6
+  },
+  {
+   "nome": "Piazza Affari",
+   "allenatore": "Bob e Pedar",
+   "exNomi": [],
+   "stagioni": 8,
+   "pt": 457,
+   "g": 288,
+   "v": 135,
+   "n": 52,
+   "p": 101,
+   "gf": 544,
+   "gs": 465,
+   "totFp": 21014.5,
+   "titoli": 2,
+   "coppe": 1,
+   "podi": 5,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 1,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 2,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 4,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 9,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 3,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 3,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 1,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 4,
+     "nome": "Piazza Affari"
+    }
+   ],
+   "dr": 79,
+   "mediaPt": 1.59,
+   "mediaFp": 72.967,
+   "posMedia": 3.38
+  },
+  {
+   "nome": "Bancomat",
+   "allenatore": "Gaul Fede e Pietro",
+   "exNomi": [],
+   "stagioni": 8,
+   "pt": 419,
+   "g": 288,
+   "v": 119,
+   "n": 62,
+   "p": 107,
+   "gf": 517,
+   "gs": 485,
+   "totFp": 20857,
+   "titoli": 1,
+   "coppe": 1,
+   "podi": 3,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 6,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 9,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 7,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 1,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 2,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 7,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 5,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 2,
+     "nome": "Bancomat"
+    }
+   ],
+   "dr": 32,
+   "mediaPt": 1.45,
+   "mediaFp": 72.42,
+   "posMedia": 4.88
+  },
+  {
+   "nome": "Top Team",
+   "allenatore": "Ricky",
+   "exNomi": [],
+   "stagioni": 8,
+   "pt": 412,
+   "g": 288,
+   "v": 117,
+   "n": 61,
+   "p": 110,
+   "gf": 462,
+   "gs": 454,
+   "totFp": 20610,
+   "titoli": 1,
+   "coppe": 1,
+   "podi": 1,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 5,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 4,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 9,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 7,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 1,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 4,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 8,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 8,
+     "nome": "Top Team"
+    }
+   ],
+   "dr": 8,
+   "mediaPt": 1.43,
+   "mediaFp": 71.563,
+   "posMedia": 5.75
+  },
+  {
+   "nome": "Albanian Sniper",
+   "allenatore": "Oddi e Jurgen",
+   "exNomi": [
+    "Los Pollos Chiarenzanos"
+   ],
+   "stagioni": 8,
+   "pt": 412,
+   "g": 288,
+   "v": 117,
+   "n": 61,
+   "p": 110,
+   "gf": 489,
+   "gs": 475,
+   "totFp": 20711.5,
+   "titoli": 0,
+   "coppe": 2,
+   "podi": 3,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 8,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 5,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 2,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 2,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 4,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 9,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 2,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 9,
+     "nome": "Los Pollos Chiarenzanos"
+    }
+   ],
+   "dr": 14,
+   "mediaPt": 1.43,
+   "mediaFp": 71.915,
+   "posMedia": 5.13
+  },
+  {
+   "nome": "Hellfire F.C.",
+   "allenatore": "Sir e Simo",
+   "exNomi": [],
+   "stagioni": 3,
+   "pt": 154,
+   "g": 108,
+   "v": 44,
+   "n": 22,
+   "p": 42,
+   "gf": 187,
+   "gs": 168,
+   "totFp": 7780,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 4,
+     "nome": "Hellfire F.C."
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 8,
+     "nome": "Hellfire F.C."
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 3,
+     "nome": "Hellfire F.C."
+    }
+   ],
+   "dr": 19,
+   "mediaPt": 1.43,
+   "mediaFp": 72.037,
+   "posMedia": 5
+  },
+  {
+   "nome": "Acqua Brillante",
+   "allenatore": "Martins Maggio e Ciba",
+   "exNomi": [],
+   "stagioni": 8,
+   "pt": 408,
+   "g": 288,
+   "v": 118,
+   "n": 54,
+   "p": 116,
+   "gf": 497,
+   "gs": 474,
+   "totFp": 20727.5,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 2,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 4,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    }
+   ],
+   "dr": 23,
+   "mediaPt": 1.42,
+   "mediaFp": 71.97,
+   "posMedia": 5.13
+  },
+  {
+   "nome": "Arro-Gandhi",
+   "allenatore": "Dag e Mascia",
+   "exNomi": [
+    "The Animals"
+   ],
+   "stagioni": 8,
+   "pt": 403,
+   "g": 288,
+   "v": 113,
+   "n": 64,
+   "p": 111,
+   "gf": 431,
+   "gs": 437,
+   "totFp": 20388,
+   "titoli": 2,
+   "coppe": 4,
+   "podi": 4,
+   "ultimi": 2,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 2,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 1,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 6,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 6,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 10,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 1,
+     "nome": "Arro-Gandhi"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 3,
+     "nome": "The Animals"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 10,
+     "nome": "The Animals"
+    }
+   ],
+   "dr": -6,
+   "mediaPt": 1.4,
+   "mediaFp": 70.792,
+   "posMedia": 4.88
+  },
+  {
+   "nome": "Real Colizzati",
+   "allenatore": "Ajo e Delle",
+   "exNomi": [],
+   "stagioni": 5,
+   "pt": 248,
+   "g": 180,
+   "v": 69,
+   "n": 41,
+   "p": 70,
+   "gf": 300,
+   "gs": 302,
+   "totFp": 12876,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 5,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 8,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 2,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 9,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 7,
+     "nome": "Real Colizzati"
+    }
+   ],
+   "dr": -2,
+   "mediaPt": 1.38,
+   "mediaFp": 71.533,
+   "posMedia": 6.2
+  },
+  {
+   "nome": "ChinaGhebber",
+   "allenatore": "Gabri e Livro",
+   "exNomi": [
+    "ChinaGabber"
+   ],
+   "stagioni": 8,
+   "pt": 373,
+   "g": 288,
+   "v": 106,
+   "n": 55,
+   "p": 127,
+   "gf": 438,
+   "gs": 477,
+   "totFp": 20444,
+   "titoli": 1,
+   "coppe": 2,
+   "podi": 1,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 9,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 7,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 8,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 8,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 9,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 6,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 4,
+     "nome": "ChinaGhebber"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 1,
+     "nome": "ChinaGabber"
+    }
+   ],
+   "dr": -39,
+   "mediaPt": 1.3,
+   "mediaFp": 70.986,
+   "posMedia": 6.5
+  },
+  {
+   "nome": "Dick Dastardly",
+   "allenatore": "Gare Ciba e Gnappo",
+   "exNomi": [],
+   "stagioni": 1,
+   "pt": 46,
+   "g": 36,
+   "v": 12,
+   "n": 10,
+   "p": 14,
+   "gf": 47,
+   "gs": 54,
+   "totFp": 2522.5,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 8,
+     "nome": "Dick Dastardly"
+    }
+   ],
+   "dr": -7,
+   "mediaPt": 1.28,
+   "mediaFp": 70.069,
+   "posMedia": 8
+  },
+  {
+   "nome": "Mappet",
+   "allenatore": "Pierini Alle e Gare",
+   "exNomi": [
+    "New Day"
+   ],
+   "stagioni": 2,
+   "pt": 91,
+   "g": 72,
+   "v": 26,
+   "n": 13,
+   "p": 33,
+   "gf": 95,
+   "gs": 123,
+   "totFp": 5043,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 0,
+   "ultimi": 1,
+   "posizioni": [
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 10,
+     "nome": "Mappet"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 5,
+     "nome": "New Day"
+    }
+   ],
+   "dr": -28,
+   "mediaPt": 1.26,
+   "mediaFp": 70.042,
+   "posMedia": 7.5
+  },
+  {
+   "nome": "Justice League Unlimited",
+   "allenatore": "Mana e Manuel",
+   "exNomi": [
+    "Hamana State Warriors"
+   ],
+   "stagioni": 8,
+   "pt": 305,
+   "g": 288,
+   "v": 81,
+   "n": 62,
+   "p": 145,
+   "gf": 382,
+   "gs": 514,
+   "totFp": 20223,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 0,
+   "ultimi": 5,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 10,
+     "nome": "Justice League Unlimited"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 10,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 10,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 10,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 6,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 10,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 6,
+     "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 6,
+     "nome": "Hamana State Warriors"
+    }
+   ],
+   "dr": -132,
+   "mediaPt": 1.06,
+   "mediaFp": 70.219,
+   "posMedia": 8.5
+  }
+ ],
+ "franchigie": [
+  {
+   "franchigia": "ChinaGhebber",
+   "nomi": [
+    "ChinaGabber",
+    "ChinaGhebber"
+   ],
+   "motivo": "stesso allenatore (Gabri) e nome quasi identico"
+  },
+  {
+   "franchigia": "Arro-Gandhi",
+   "nomi": [
+    "The Animals",
+    "Arro-Gandhi"
+   ],
+   "motivo": "stessi allenatori (Dag e Mascia)"
+  },
+  {
+   "franchigia": "Albanian Sniper",
+   "nomi": [
+    "Los Pollos Chiarenzanos",
+    "Albanian Sniper"
+   ],
+   "motivo": "allenatore Jurgen in continuita'"
+  },
+  {
+   "franchigia": "Justice League Unlimited",
+   "nomi": [
+    "Hamana State Warriors",
+    "Justice League Unlimited"
+   ],
+   "motivo": "allenatore Mana in continuita'"
+  },
+  {
+   "franchigia": "Mappet",
+   "nomi": [
+    "New Day",
+    "Mappet"
+   ],
+   "motivo": "stessi allenatori (Alle, Pierini, Gare)"
+  }
+ ]
+}

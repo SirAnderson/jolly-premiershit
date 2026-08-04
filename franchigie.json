@@ -1,0 +1,40 @@
+{
+ "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per l'albo d'oro e la classifica all-time: le pagine di stagione mostrano sempre il nome originale. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Modifica liberamente e rilancia 'node tools/build.mjs'.",
+ "unioni": [
+  {
+   "franchigia": "ChinaGhebber",
+   "nomi": ["ChinaGabber", "ChinaGhebber"],
+   "motivo": "stesso allenatore (Gabri) e nome quasi identico"
+  },
+  {
+   "franchigia": "Arro-Gandhi",
+   "nomi": ["The Animals", "Arro-Gandhi"],
+   "motivo": "stessi allenatori (Dag e Mascia)"
+  },
+  {
+   "franchigia": "Albanian Sniper",
+   "nomi": ["Los Pollos Chiarenzanos", "Albanian Sniper"],
+   "motivo": "allenatore Jurgen in continuita'"
+  },
+  {
+   "franchigia": "Justice League Unlimited",
+   "nomi": ["Hamana State Warriors", "Justice League Unlimited"],
+   "motivo": "allenatore Mana in continuita'"
+  },
+  {
+   "franchigia": "Mappet",
+   "nomi": ["New Day", "Mappet"],
+   "motivo": "stessi allenatori (Alle, Pierini, Gare)"
+  }
+ ],
+ "candidatiIncerti": [
+  {
+   "nomi": ["Dick Dastardly", "Baroque Works"],
+   "motivo": "si succedono nello stesso slot ma gli allenatori non coincidono (Gare/Ciba/Gnappo vs Teppenny): NON uniti"
+  },
+  {
+   "nomi": ["Real Colizzati", "Hellfire F.C."],
+   "motivo": "si succedono nello stesso slot ma allenatori diversi (Ajo/Delle vs Sir/Simo): NON uniti"
+  }
+ ]
+}
