@@ -129,7 +129,9 @@ export function ricostruisci(stagioni) {
 
     for (const sq of st.squadre) {
       const a = assegnate.get(sq);
-      const tappa = { annata: st.anno, etichetta: st.etichetta, nome: sq.nome, allenatore: sq.allenatore, presidenti: sq.presidenti };
+      // `fonte` conta: per l'era pre-archivio il nome viene dall'albo, che ne
+      // conserva uno solo per squadra. Quei nomi non sono per stagione.
+      const tappa = { annata: st.anno, etichetta: st.etichetta, nome: sq.nome, allenatore: sq.allenatore, presidenti: sq.presidenti, fonte: st.fonte };
       if (a) {
         const ultima = ultimaDi(a.catena);
         if (a.passaggio) {
@@ -141,11 +143,15 @@ export function ricostruisci(stagioni) {
           });
           tappa.passaggio = true;
         } else if (ultima.nome !== sq.nome) {
+          // Se il nome precedente viene dall'albo, sappiamo che il cambio è
+          // avvenuto *entro* questa stagione, non che sia avvenuto qui: l'albo
+          // registra un solo nome per tutta l'era pre-archivio.
           passaggi.push({
             annata: st.etichetta, tipo: 'rinomina',
             da: ultima.nome, daPresidenti: ultima.allenatore,
             a: sq.nome, aPresidenti: sq.allenatore,
             motivo: a.motivo,
+            dataIncerta: ultima.fonte === 'albo',
           });
         }
         a.catena.tappe.push(tappa);

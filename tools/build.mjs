@@ -311,7 +311,7 @@ fs.writeFileSync(
       catene: catene.map((c) => ({
         nome: c.nome, exNomi: c.exNomi, dal: c.dal, al: c.al, stagioni: c.stagioni, attiva: c.attiva,
         presidenti: c.presidentiStorici,
-        tappe: c.tappe.map((t) => ({ etichetta: t.etichetta, nome: t.nome, allenatore: t.allenatore, passaggio: !!t.passaggio })),
+        tappe: c.tappe.map((t) => ({ etichetta: t.etichetta, nome: t.nome, allenatore: t.allenatore, passaggio: !!t.passaggio, fonte: t.fonte })),
       })),
       passaggi,
       presidenti,

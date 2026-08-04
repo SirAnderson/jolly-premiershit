@@ -164,6 +164,20 @@ Risultato: 10 franchigie, tutte presenti dal 2009 al 2024/25, 17 cambi di nome e
 di mano (Inchinatevi allo Shogun → Acqua Brillante nel 2015/16, Dick Dastardly → Baroque
 Works nel 2020/21, Real Colizzati → Hellfire F.C. nel 2022/23).
 
+**Quello che l'albo non sa.** `AdOF` conserva **un solo nome per squadra** — dieci righe,
+una per squadra — e i piazzamenti puntano solo all'id. Quindi per il 2009-2014 i presidenti
+sono per stagione ma i **nomi no**: il nome mostrato è quello registrato nell'albo, ripetuto,
+e i cambi di nome di quegli anni non esistono nei dati. Di conseguenza gli 8 cambi di nome
+che cadono al confine col primo backup sono datati **"2015/16 o prima"**, non 2015/16: si sa
+che entro quella stagione il nome era cambiato, non quando. I 9 cambi successivi, che stanno
+fra due backup, sono datati con certezza. Sul sito i nomi dall'albo sono in grigio con la
+spiegazione nel titolo.
+
+Altri limiti dell'albo, da tenere presenti leggendo il palmarès: **manca il 2006**, del
+**2011** c'è solo la Coppa Jolly (non la classifica), e per il **2007 e il 2008** ci sono
+**due campionati per anno** (`stagione` 1 e 2), mentre dal 2009 quel campo diventa il
+contatore progressivo delle stagioni.
+
 La ricostruzione è mostrata nella pagina Franchigie e **decide l'identità delle squadre in
 tutto il sito**: palmarès, albo d'oro e classifica all-time seguono lo slot, quindi chi
 prende una squadra ne eredita storia e trofei. Le decisioni prese dalla lega sui casi

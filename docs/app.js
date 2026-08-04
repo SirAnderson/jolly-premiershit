@@ -716,21 +716,38 @@ function viewFranchigie() {
     { key: 'nome', label: 'Franchigia', l: true, sticky: true, html: (r) => `<b>${h(r.nome)}</b>` },
     { key: 'stagioni', label: 'Stagioni', dec: 0, cls: 'strong' },
     { key: 'dal', label: 'Dal', l: true },
-    { key: 'nomi', label: 'Nomi precedenti', l: true, sortable: false, get: (r) => r.exNomi.length, html: (r) => (r.exNomi.length ? h(r.exNomi.join(' → ') + ' → ') + `<b>${h(r.nome)}</b>` : '<span class="dim">sempre lo stesso nome</span>') },
+    { key: 'nomi', label: 'Nomi noti', title: 'Per il 2009-2014 l’albo conserva un solo nome per squadra: i nomi di quegli anni possono essere incompleti', l: true, sortable: false, get: (r) => r.exNomi.length, html: (r) => (r.exNomi.length ? h(r.exNomi.join(' → ') + ' → ') + `<b>${h(r.nome)}</b>` : '<span class="dim">un solo nome</span>') },
     { key: 'passaggi', label: 'Passaggi', title: 'Volte in cui la squadra è passata a nuovi presidenti', get: (r) => r.tappe.filter((t) => t.passaggio).length, dec: 0 },
     { key: 'presidenti', label: 'Presidenti', l: true, sortable: false, get: (r) => r.presidenti.length, html: (r) => `<span class="dim">${h(r.presidenti.join(', '))}</span>` },
   ];
 
+  const DA_ALBO = 'Nome registrato nell’albo d’oro, che per il 2009-2014 conserva un solo nome per squadra: eventuali cambi di nome di quegli anni non sono nei dati';
+
   const tappeTabella = (cat) => table([
     { key: 'etichetta', label: 'Stagione', l: true, sticky: true },
-    // Nel passaggio di mano il nome cambia quasi sempre: una sola etichetta, quella che conta.
-    { key: 'nome', label: 'Nome', l: true, html: (t, i) => `${!t.passaggio && i > 0 && cat.tappe[i - 1].nome !== t.nome ? '<span class="chip chip--brand">nuovo nome</span> ' : ''}<b>${h(t.nome)}</b>` },
+    {
+      key: 'nome', label: 'Nome', l: true,
+      html: (t, i) => {
+        const prec = cat.tappe[i - 1];
+        // Nel passaggio di mano il nome cambia quasi sempre: una sola etichetta,
+        // quella che conta. E un cambio rispetto a un nome dell'albo è datato
+        // "entro" la stagione, non "in" questa stagione.
+        const cambio = !t.passaggio && prec && prec.nome !== t.nome
+          ? (prec.fonte === 'albo'
+            ? '<span class="chip" title="Il nome precedente viene dall’albo: il cambio è avvenuto entro questa stagione, non necessariamente qui">nome cambiato entro qui</span> '
+            : '<span class="chip chip--brand">nuovo nome</span> ')
+          : '';
+        return `${cambio}${t.fonte === 'albo'
+          ? `<b class="dim" title="${h(DA_ALBO)}">${h(t.nome)}</b>`
+          : `<b>${h(t.nome)}</b>`}`;
+      },
+    },
     { key: 'allenatore', label: 'Presidenti', l: true },
-    { key: 'evento', label: '', l: true, sortable: false, html: (t) => (t.passaggio ? '<span class="chip chip--gold">passata di mano</span>' : '') },
+    { key: 'evento', label: '', l: true, sortable: false, html: (t) => (t.passaggio ? '<span class="chip chip--gold">passata di mano</span>' : (t.fonte === 'albo' ? `<span class="dim" title="${h(DA_ALBO)}">dall’albo</span>` : '')) },
   ], cat.tappe, { id: `tappe-${cat.nome}` });
 
   const passCols = [
-    { key: 'annata', label: 'Stagione', l: true, sticky: true },
+    { key: 'annata', label: 'Stagione', l: true, sticky: true, html: (p) => `${h(p.annata)}${p.dataIncerta ? ' <span class="dim" title="Il nome precedente viene dall’albo, che ne conserva uno solo per il 2009-2014: il cambio è avvenuto entro questa stagione">o prima</span>' : ''}` },
     { key: 'tipo', label: '', l: true, html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>` },
     { key: 'da', label: 'Prima', l: true, html: (p) => `<b>${h(p.da)}</b> <span class="dim">${h(p.daPresidenti ?? '')}</span>` },
     { key: 'a', label: 'Dopo', l: true, html: (p) => `<b>${h(p.a)}</b> <span class="dim">${h(p.aPresidenti ?? '')}</span>` },
@@ -748,7 +765,8 @@ function viewFranchigie() {
   <div class="viewhead">
     <div>
       <h2>Franchigie e presidenti</h2>
-      <p>${c.catene.length} squadre ricostruite su ${c.stagioni.length} stagioni, dal ${h(prima.etichetta)} al ${h(ultima.etichetta)} · ${c.passaggi.filter((p) => p.tipo === 'rinomina').length} cambi di nome, ${c.passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano${c.buchi.length ? ` · manca il ${h(c.buchi.map((b) => `${b.da}→${b.a}`).join(', '))}` : ''}</p>
+      <p>${c.catene.length} squadre ricostruite su ${c.stagioni.length} stagioni, dal ${h(prima.etichetta)} al ${h(ultima.etichetta)} · ${c.passaggi.filter((p) => p.tipo === 'rinomina').length} cambi di nome, ${c.passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano${c.buchi.length ? ` · manca il ${h(c.buchi.map((b) => `${b.da}→${b.a}`).join(', '))}` : ''}
+      <br><span class="dim">Fino al ${h(c.stagioni.filter((s) => s.fonte === 'albo').slice(-1)[0]?.etichetta ?? '')} i nomi vengono dall'albo d'oro, che ne conserva uno solo per squadra: i presidenti sono per stagione, i nomi no.</span></p>
     </div>
   </div>
   ${table(catCols, c.catene, { id: 'catene' })}

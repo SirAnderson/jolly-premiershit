@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T16:31:06.445Z",
+ "generato": "2026-08-04T16:37:11.826Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -1699,91 +1699,106 @@
       "etichetta": "2009",
       "nome": "Inchinatevi allo Shogun Mitsokunimito",
       "allenatore": "Christian e Boss",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Inchinatevi allo Shogun Mitsokunimito",
       "allenatore": "Christian e Boss",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Inchinatevi allo Shogun Mitsokunimito",
       "allenatore": "Christian e Boss",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Inchinatevi allo Shogun Mitsokunimito",
       "allenatore": "Christian e Boss",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Inchinatevi allo Shogun Mitsokunimito",
       "allenatore": "Christian e Boss",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio e Martins",
-      "passaggio": true
+      "passaggio": true,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio, Martins e Ciba",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Acqua Brillante",
       "allenatore": "Martins Maggio e Ciba",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Ciba",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio Martins e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Acqua Brillante",
       "allenatore": "Maggio e Martins",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -1810,91 +1825,106 @@
       "etichetta": "2009",
       "nome": "Shanga Ghebber",
       "allenatore": "Gabri, Jurgen e Alle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Shanga Ghebber",
       "allenatore": "Gabri, Jurgen e Alle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Shanga Ghebber",
       "allenatore": "Jurgen e Alle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Shanga Ghebber",
       "allenatore": "Jurgen e Alle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Shanga Ghebber",
       "allenatore": "Jurgen, Alle E Oddi",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Jurgen, Alle E Oddi",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Jurgen e Oddi",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Oddi e Jurgen",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Jurgen e Iaco",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Jurgen e Iaco",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Los Pollos Chiarenzanos",
       "allenatore": "Jurgen e Iaco",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Albanian Sniper",
       "allenatore": "Jurgen",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Albanian Sniper",
       "allenatore": "Jurgen",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Albanian Sniper",
       "allenatore": "Jurgen",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Albanian Sniper",
       "allenatore": "Jurgen e Giorgio",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -1917,91 +1947,106 @@
       "etichetta": "2009",
       "nome": "Animal Friends",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Animal Friends",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Animal Friends",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Animal Friends",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Animal Friends",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "The Animals",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "The Animals",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "The Animals",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "The Animals",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Arro-Gandhi",
       "allenatore": "Dag e Mascia",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2027,91 +2072,106 @@
       "etichetta": "2009",
       "nome": "Duilio",
       "allenatore": "Duilio",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Duilio",
       "allenatore": "Paio",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Duilio",
       "allenatore": "Gaul e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Duilio",
       "allenatore": "Gaul e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Duilio",
       "allenatore": "Gaul e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Bancomat",
       "allenatore": "Gaul, Peter e Fede",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Bancomat",
       "allenatore": "Gaul, Peter e Fede",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Pietro",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Bancomat",
       "allenatore": "Gaul Fede e Peter",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2148,91 +2208,106 @@
       "etichetta": "2009",
       "nome": "Grande Fratello",
       "allenatore": "Piero",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Grande Fratello",
       "allenatore": "Piero",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Grande Fratello",
       "allenatore": "Giorgio e Fra",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Grande Fratello",
       "allenatore": "Rasta",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Grande Fratello",
       "allenatore": "Manuel, Gugo e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "New Team",
       "allenatore": "Manuel, Gugo e Pierini",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "New Day",
       "allenatore": "Pierini, Alle e Gare",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "New Day",
       "allenatore": "Pierini Alle e Gare",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Mappet",
       "allenatore": "Alle Pierini e Gare",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Dick Dastardly",
       "allenatore": "Gare Ciba e Gnappo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Baroque Works",
       "allenatore": "Teppenny",
-      "passaggio": true
+      "passaggio": true,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Baroque Works",
       "allenatore": "Teppenny",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Baroque Works",
       "allenatore": "Teppenny",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Baroque Works",
       "allenatore": "Teppenny",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Baroque Works",
       "allenatore": "Teppenny e Oddi",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2259,91 +2334,106 @@
       "etichetta": "2009",
       "nome": "I Cugini",
       "allenatore": "Batu e Stefano",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "I Cugini",
       "allenatore": "Livro e Giorgio",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "I Cugini",
       "allenatore": "Livro e Gabri",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "I Cugini",
       "allenatore": "Livro e Gabri",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "I Cugini",
       "allenatore": "Livro e Gabri",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "ChinaGabber",
       "allenatore": "Livro e Gabri",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "ChinaGabber",
       "allenatore": "Livro e Gabri",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "ChinaGabber",
       "allenatore": "Gabri e Livro",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "ChinaGhebber",
       "allenatore": "Gabri e Cina",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2368,91 +2458,106 @@
       "etichetta": "2009",
       "nome": "L'Invincibile Armada",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "L'Invincibile Armada",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "L'Invincibile Armada",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "L'Invincibile Armada",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "L'Invincibile Armada",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Real Colizzati",
       "allenatore": "Ajo e Delle",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Hellfire F.C.",
       "allenatore": "Sir e Simo",
-      "passaggio": true
+      "passaggio": true,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Hellfire F.C.",
       "allenatore": "Sir e Simo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Hellfire F.C.",
       "allenatore": "Sir e Simo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2479,91 +2584,106 @@
       "etichetta": "2009",
       "nome": "Boomerang",
       "allenatore": "Meme",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Boomerang",
       "allenatore": "Meme",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Boomerang",
       "allenatore": "Meme",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Boomerang",
       "allenatore": "Mana",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Boomerang",
       "allenatore": "Mana",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Hamana Club",
       "allenatore": "Mana",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Hamana Club",
       "allenatore": "Mana",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Manuel",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Hamana State Warriors",
       "allenatore": "Mana e Puch",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Justice League Unlimited",
       "allenatore": "Mana e Mello",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2583,91 +2703,106 @@
       "etichetta": "2009",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Piazza Affari",
       "allenatore": "Bob e Pedar",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    },
@@ -2693,91 +2828,106 @@
       "etichetta": "2009",
       "nome": "Seven Heaven",
       "allenatore": "Ricky e Pollo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2010",
       "nome": "Seven Heaven",
       "allenatore": "Ricky e Pollo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2012",
       "nome": "Seven Heaven",
       "allenatore": "Ricky e Pollo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2013",
       "nome": "Seven Heaven",
       "allenatore": "Ricky e Pollo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2014",
       "nome": "Seven Heaven",
       "allenatore": "Ricky e Ciba",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "albo"
      },
      {
       "etichetta": "2015/16",
       "nome": "RC Auto",
       "allenatore": "Ricky e Ciba",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2016/17",
       "nome": "Top Team",
       "allenatore": "Ricky",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2017/18",
       "nome": "Top Team",
       "allenatore": "Ricky",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2018/19",
       "nome": "Top Team",
       "allenatore": "R e Gnappo",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2019/20",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2020/21",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2021/22",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2022/23",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2023/24",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      },
      {
       "etichetta": "2024/25",
       "nome": "Top Team",
       "allenatore": "R e Andre",
-      "passaggio": false
+      "passaggio": false,
+      "fonte": "backup"
      }
     ]
    }
@@ -2790,7 +2940,8 @@
     "daPresidenti": "Ajo e Delle",
     "a": "Real Colizzati",
     "aPresidenti": "Ajo e Delle",
-    "motivo": "presidenti in comune: ajo, delle"
+    "motivo": "presidenti in comune: ajo, delle",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2799,7 +2950,8 @@
     "daPresidenti": "Gaul e Peter",
     "a": "Bancomat",
     "aPresidenti": "Gaul, Peter e Fede",
-    "motivo": "presidenti in comune: gaul, peter"
+    "motivo": "presidenti in comune: gaul, peter",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2808,7 +2960,8 @@
     "daPresidenti": "Manuel, Gugo e Pierini",
     "a": "New Team",
     "aPresidenti": "Manuel, Gugo e Pierini",
-    "motivo": "presidenti in comune: manuel, gugo, pierini"
+    "motivo": "presidenti in comune: manuel, gugo, pierini",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2817,7 +2970,8 @@
     "daPresidenti": "Ricky e Ciba",
     "a": "RC Auto",
     "aPresidenti": "Ricky e Ciba",
-    "motivo": "presidenti in comune: ricky, ciba"
+    "motivo": "presidenti in comune: ricky, ciba",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2826,7 +2980,8 @@
     "daPresidenti": "Mana",
     "a": "Hamana Club",
     "aPresidenti": "Mana",
-    "motivo": "presidenti in comune: mana"
+    "motivo": "presidenti in comune: mana",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2835,7 +2990,8 @@
     "daPresidenti": "Dag e Mascia",
     "a": "The Animals",
     "aPresidenti": "Dag e Mascia",
-    "motivo": "presidenti in comune: dag, mascia"
+    "motivo": "presidenti in comune: dag, mascia",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2844,7 +3000,8 @@
     "daPresidenti": "Jurgen, Alle E Oddi",
     "a": "Los Pollos Chiarenzanos",
     "aPresidenti": "Jurgen, Alle E Oddi",
-    "motivo": "presidenti in comune: jurgen, alle, oddi"
+    "motivo": "presidenti in comune: jurgen, alle, oddi",
+    "dataIncerta": true
    },
    {
     "annata": "2015/16",
@@ -2862,7 +3019,8 @@
     "daPresidenti": "Livro e Gabri",
     "a": "ChinaGabber",
     "aPresidenti": "Livro e Gabri",
-    "motivo": "presidenti in comune: livro, gabri"
+    "motivo": "presidenti in comune: livro, gabri",
+    "dataIncerta": true
    },
    {
     "annata": "2016/17",
@@ -2871,7 +3029,8 @@
     "daPresidenti": "Manuel, Gugo e Pierini",
     "a": "New Day",
     "aPresidenti": "Pierini, Alle e Gare",
-    "motivo": "presidenti in comune: pierini"
+    "motivo": "presidenti in comune: pierini",
+    "dataIncerta": false
    },
    {
     "annata": "2016/17",
@@ -2880,7 +3039,8 @@
     "daPresidenti": "Ricky e Ciba",
     "a": "Top Team",
     "aPresidenti": "Ricky",
-    "motivo": "presidenti in comune: ricky"
+    "motivo": "presidenti in comune: ricky",
+    "dataIncerta": false
    },
    {
     "annata": "2017/18",
@@ -2889,7 +3049,8 @@
     "daPresidenti": "Mana",
     "a": "Hamana State Warriors",
     "aPresidenti": "Mana e Manuel",
-    "motivo": "presidenti in comune: mana"
+    "motivo": "presidenti in comune: mana",
+    "dataIncerta": false
    },
    {
     "annata": "2018/19",
@@ -2898,7 +3059,8 @@
     "daPresidenti": "Gabri e Livro",
     "a": "ChinaGhebber",
     "aPresidenti": "Gabri e Cina",
-    "motivo": "presidenti in comune: gabri"
+    "motivo": "presidenti in comune: gabri",
+    "dataIncerta": false
    },
    {
     "annata": "2018/19",
@@ -2907,7 +3069,8 @@
     "daPresidenti": "Pierini Alle e Gare",
     "a": "Mappet",
     "aPresidenti": "Alle Pierini e Gare",
-    "motivo": "presidenti in comune: alle, pierini, gare"
+    "motivo": "presidenti in comune: alle, pierini, gare",
+    "dataIncerta": false
    },
    {
     "annata": "2019/20",
@@ -2916,7 +3079,8 @@
     "daPresidenti": "Dag e Mascia",
     "a": "Arro-Gandhi",
     "aPresidenti": "Dag e Mascia",
-    "motivo": "presidenti in comune: dag, mascia"
+    "motivo": "presidenti in comune: dag, mascia",
+    "dataIncerta": false
    },
    {
     "annata": "2019/20",
@@ -2925,7 +3089,8 @@
     "daPresidenti": "Alle Pierini e Gare",
     "a": "Dick Dastardly",
     "aPresidenti": "Gare Ciba e Gnappo",
-    "motivo": "presidenti in comune: gare"
+    "motivo": "presidenti in comune: gare",
+    "dataIncerta": false
    },
    {
     "annata": "2020/21",
@@ -2943,7 +3108,8 @@
     "daPresidenti": "Jurgen e Iaco",
     "a": "Albanian Sniper",
     "aPresidenti": "Jurgen",
-    "motivo": "presidenti in comune: jurgen"
+    "motivo": "presidenti in comune: jurgen",
+    "dataIncerta": false
    },
    {
     "annata": "2022/23",
@@ -2961,7 +3127,8 @@
     "daPresidenti": "Mana e Puch",
     "a": "Justice League Unlimited",
     "aPresidenti": "Mana e Mello",
-    "motivo": "presidenti in comune: mana"
+    "motivo": "presidenti in comune: mana",
+    "dataIncerta": false
    }
   ],
   "presidenti": [
