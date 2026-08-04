@@ -117,15 +117,34 @@ const archivioPerContinuita = [...index].reverse().map((s) => {
   const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
   return { id: full.id, anno: full.anno, stagione: full.stagione, righe: camp?.righe ?? [] };
 });
+// Conoscenza che i backup non contengono: soprannomi diversi della stessa
+// persona, nomi di squadra dell'era pre-archivio (dove l'albo ne tiene uno solo)
+// e righe dell'albo da scartare perché contraddette da chi c'era.
+let correzioni = {};
+const cFile = path.join(repo, 'correzioni.json');
+if (fs.existsSync(cFile)) {
+  try { correzioni = JSON.parse(fs.readFileSync(cFile, 'utf8')); }
+  catch (e) { console.error(`⚠ correzioni.json non valido (${e.message}): ignorato`); }
+}
+const scarta = new Set((correzioni.alboScarta ?? []).map((x) => `${x.anno}|${x.stagione}`));
+
 const alboTutto = new Map();
 for (const s of index) {
   for (const r of pieni.get(s.id).alboStorico ?? []) {
+    if (scarta.has(`${r.anno}|${r.stagione}`)) continue;
     alboTutto.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
   }
 }
-const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()]);
+
+const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()], correzioni);
 const { catene, passaggi, buchi } = ricostruisci(stagioniContinuita);
-const presidenti = presidentiStorico(stagioniContinuita);
+const presidenti = presidentiStorico(stagioniContinuita, correzioni);
+
+if ((correzioni.presidenti ?? []).length || (correzioni.nomiSquadra ?? []).length) {
+  console.log('\nCorrezioni manuali applicate (correzioni.json):');
+  for (const p of correzioni.presidenti ?? []) console.log(`  · ${p.canonico} = ${(p.alias ?? []).join(', ')}`);
+  for (const nsq of correzioni.nomiSquadra ?? []) console.log(`  · ${nsq.anno}: "${nsq.albo}" → "${nsq.nome}"`);
+}
 
 // Unioni derivate dalle catene: ogni catena è una franchigia, il nome attuale è
 // quello dell'ultima stagione. franchigie.json resta come override manuale per i
@@ -241,6 +260,7 @@ for (const s of index) {
   const full = pieni.get(s.id);
   for (const r of full.alboStorico ?? []) {
     if (!r.anno || r.anno >= annoMinArchivio) continue; // evita sovrapposizioni con l'archivio
+    if (scarta.has(`${r.anno}|${r.stagione}`)) continue; // righe smentite da chi c'era
     storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
   }
 }
@@ -284,10 +304,12 @@ for (const t of palmares.values()) {
     t.per[comp].sort((a, b) => String(b.anno).localeCompare(String(a.anno), 'it'));
   }
 }
+// Ordine di partenza: campionati vinti, poi trofei totali.
+const campionatoComp = ordineComp.find((c) => /campionato/i.test(c)) ?? ordineComp[0];
 const palmaresRows = [...palmares.values()]
   .map((t) => ({ ...t, stagioni: alltime.get(t.nome)?.stagioni ?? null }))
-  .sort((a, b) => b.totale - a.totale ||
-    (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
+  .sort((a, b) => (b.per[campionatoComp]?.length ?? 0) - (a.per[campionatoComp]?.length ?? 0) ||
+    b.totale - a.totale ||
     a.nome.localeCompare(b.nome, 'it'));
 
 const allTimeRows = [...alltime.values()].map((t) => ({
@@ -311,7 +333,7 @@ fs.writeFileSync(
       catene: catene.map((c) => ({
         nome: c.nome, exNomi: c.exNomi, dal: c.dal, al: c.al, stagioni: c.stagioni, attiva: c.attiva,
         presidenti: c.presidentiStorici,
-        tappe: c.tappe.map((t) => ({ etichetta: t.etichetta, nome: t.nome, allenatore: t.allenatore, passaggio: !!t.passaggio, fonte: t.fonte })),
+        tappe: c.tappe.map((t) => ({ etichetta: t.etichetta, nome: t.nome, allenatore: t.allenatore, passaggio: !!t.passaggio, fonte: t.fonte, nomeAlbo: t.nomeAlbo })),
       })),
       passaggi,
       presidenti,

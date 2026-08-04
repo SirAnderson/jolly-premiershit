@@ -11,13 +11,29 @@
  * è passata di mano. Nessuna euristica sui nomi: contano solo le persone.
  */
 
-/** "Gabri, Jurgen e Alle" → ["gabri", "jurgen", "alle"] */
-export function presidenti(raw) {
+/**
+ * "Gabri, Jurgen e Alle" → ["gabri", "jurgen", "alle"]
+ * `alias` unisce i soprannomi della stessa persona (Delle e Sir, Livro e Cina…):
+ * senza questa normalizzazione un presidente che cambia soprannome sembra una
+ * persona nuova, e la continuità della squadra si spezza.
+ */
+export function presidenti(raw, alias = new Map()) {
   return String(raw ?? '')
-    .replace(/\bE\b/g, ' ') // "Jurgen, Alle E Oddi"
+    .replace(/(^|\s)E(\s|$)/g, ' ') // "Jurgen, Alle E Oddi": congiunzione, non un nome
     .split(/[,;/&]| e | ed |\s+/i)
     .map((x) => x.trim().toLowerCase())
-    .filter((x) => x.length > 1);
+    // I soprannomi di una lettera sono validi: "R" di Top Team è una persona.
+    .filter((x) => x.length > 0)
+    .map((x) => alias.get(x) ?? x);
+}
+
+/** Mappa alias → canonico (tutto minuscolo) dalle correzioni manuali. */
+export function mappaAlias(correzioni) {
+  const m = new Map();
+  for (const p of correzioni?.presidenti ?? []) {
+    for (const a of p.alias ?? []) m.set(String(a).toLowerCase(), String(p.canonico).toLowerCase());
+  }
+  return m;
 }
 
 /**
@@ -25,7 +41,12 @@ export function presidenti(raw) {
  * `stagioniArchivio`: [{ id, anno, righe: [{ nome, allenatore }] }]
  * `alboStorico`: righe AdOP di tutte le stagioni (anche fuori archivio).
  */
-export function stagioniConSquadre(stagioniArchivio, alboStorico) {
+export function stagioniConSquadre(stagioniArchivio, alboStorico, correzioni = {}) {
+  const alias = mappaAlias(correzioni);
+  // Correzioni ai nomi pre-archivio: chiave anno|nome dell'albo.
+  const nomiCorretti = new Map(
+    (correzioni.nomiSquadra ?? []).map((c) => [`${c.anno}|${c.albo}`, c]),
+  );
   const out = [];
 
   // Era pre-archivio: si usa la classifica di campionato dell'albo, quando c'è
@@ -49,7 +70,17 @@ export function stagioniConSquadre(stagioniArchivio, alboStorico) {
       fonte: 'albo',
       squadre: righe
         .sort((a, b) => a.posizione - b.posizione)
-        .map((r) => ({ nome: r.squadra, allenatore: r.allenatore, presidenti: presidenti(r.allenatore) })),
+        .map((r) => {
+          const corr = nomiCorretti.get(`${anno}|${r.squadra}`);
+          return {
+            nome: corr?.nome ?? r.squadra,
+            nomeAlbo: corr ? r.squadra : null,
+            corretto: !!corr,
+            idAlbo: r.idSquadra ?? null,
+            allenatore: r.allenatore,
+            presidenti: presidenti(r.allenatore, alias),
+          };
+        }),
     });
   }
 
@@ -60,7 +91,7 @@ export function stagioniConSquadre(stagioniArchivio, alboStorico) {
       anno: Number(String(s.anno ?? '').slice(0, 4)) || 0,
       stagione: s.stagione ?? null,
       fonte: 'backup',
-      squadre: s.righe.map((r) => ({ nome: r.nome, allenatore: r.allenatore, presidenti: presidenti(r.allenatore) })),
+      squadre: s.righe.map((r) => ({ nome: r.nome, allenatore: r.allenatore, presidenti: presidenti(r.allenatore, alias) })),
     });
   }
 
@@ -93,9 +124,19 @@ export function ricostruisci(stagioni) {
     const assegnate = new Map(); // squadra -> { catena, motivo }
     const ultimaDi = (c) => c.tappe[c.tappe.length - 1];
 
-    // Passata 1: stesso nome. Ha la precedenza assoluta, altrimenti una squadra
-    // che cambia nome può rubare la catena a quella che il nome l'ha tenuto.
+    // Passata 0: stesso id nell'albo. Nell'era pre-archivio l'identità della
+    // squadra è l'id, non il nome: così un cambio totale di gestione non spezza
+    // la catena, e resta comunque registrato come passaggio di mano.
     for (const sq of st.squadre) {
+      if (sq.idAlbo == null) continue;
+      const c = attive.find((x) => !usate.has(x) && ultimaDi(x).idAlbo === sq.idAlbo);
+      if (c) { usate.add(c); assegnate.set(sq, { catena: c, motivo: 'stesso id nell’albo' }); }
+    }
+
+    // Passata 1: stesso nome. Ha la precedenza sui presidenti, altrimenti una
+    // squadra che cambia nome può rubare la catena a quella che il nome l'ha tenuto.
+    for (const sq of st.squadre) {
+      if (assegnate.has(sq)) continue;
       const c = attive.find((x) => !usate.has(x) && ultimaDi(x).nome === sq.nome);
       if (c) { usate.add(c); assegnate.set(sq, { catena: c, motivo: 'stesso nome' }); }
     }
@@ -131,15 +172,27 @@ export function ricostruisci(stagioni) {
       const a = assegnate.get(sq);
       // `fonte` conta: per l'era pre-archivio il nome viene dall'albo, che ne
       // conserva uno solo per squadra. Quei nomi non sono per stagione.
-      const tappa = { annata: st.anno, etichetta: st.etichetta, nome: sq.nome, allenatore: sq.allenatore, presidenti: sq.presidenti, fonte: st.fonte };
+      const tappa = {
+        annata: st.anno, etichetta: st.etichetta, nome: sq.nome, allenatore: sq.allenatore,
+        presidenti: sq.presidenti,
+        fonte: sq.corretto ? 'correzione' : st.fonte,
+        nomeAlbo: sq.nomeAlbo ?? null,
+        idAlbo: sq.idAlbo ?? null,
+      };
       if (a) {
         const ultima = ultimaDi(a.catena);
+        // Continuità certa (stesso id) ma nessun presidente in comune: la squadra
+        // è passata a gente nuova. È un passaggio di mano quanto gli altri.
+        if (!a.passaggio && ultima.presidenti.length && !sq.presidenti.some((p) => ultima.presidenti.includes(p))) {
+          a.passaggio = true;
+          a.motivo = 'stesso posto in classifica ma nessun presidente in comune';
+        }
         if (a.passaggio) {
           passaggi.push({
             annata: st.etichetta, tipo: 'passaggio',
             da: ultima.nome, daPresidenti: ultima.allenatore,
             a: sq.nome, aPresidenti: sq.allenatore,
-            motivo: 'nessun presidente in comune: unica uscita e unico ingresso della stagione',
+            motivo: a.motivo ?? 'nessun presidente in comune: unica uscita e unico ingresso della stagione',
           });
           tappa.passaggio = true;
         } else if (ultima.nome !== sq.nome) {
@@ -151,7 +204,7 @@ export function ricostruisci(stagioni) {
             da: ultima.nome, daPresidenti: ultima.allenatore,
             a: sq.nome, aPresidenti: sq.allenatore,
             motivo: a.motivo,
-            dataIncerta: ultima.fonte === 'albo',
+            dataIncerta: ultima.fonte !== 'backup',
           });
         }
         a.catena.tappe.push(tappa);
@@ -195,7 +248,12 @@ export function ricostruisci(stagioni) {
 }
 
 /** Per ogni presidente: in quali squadre e stagioni è comparso. */
-export function presidentiStorico(stagioni) {
+export function presidentiStorico(stagioni, correzioni = {}) {
+  // soprannomi alternativi, per mostrare "già Delle" accanto al nome canonico
+  const altri = new Map();
+  for (const p of correzioni.presidenti ?? []) {
+    altri.set(String(p.canonico).toLowerCase(), (p.alias ?? []).map(String));
+  }
   const per = new Map();
   for (const st of stagioni) {
     for (const sq of st.squadre) {
@@ -209,6 +267,7 @@ export function presidentiStorico(stagioni) {
   const ultimaAnnata = stagioni[stagioni.length - 1].anno;
   return [...per.values()].map((t) => ({
     ...t,
+    alias: altri.get(t.nome) ?? [],
     stagioni: t.tappe.length,
     dal: t.tappe[0].annata,
     al: t.tappe[t.tappe.length - 1].annata,

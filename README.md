@@ -13,6 +13,8 @@ docs/                 il sito pubblicato da GitHub Pages
 docs/data/            JSON generati (index.json + una stagione per file)
 tools/continuita.mjs  ricostruisce le franchigie dai presidenti, stagione per stagione
 franchigie.json       override manuali dell'identita delle squadre (di norma vuoto)
+correzioni.json       cio' che i backup non sanno: soprannomi della stessa persona,
+                      nomi di squadra pre-archivio, righe dell'albo da scartare
 ```
 
 ## Aggiungere una stagione
@@ -149,10 +151,13 @@ per stagione, senza euristiche sui nomi. Fonti: le classifiche di campionato dei
 (2015/16 →) e l'albo d'oro interno agli export vecchi, che per il 2009-2014 riporta la
 classifica completa con i presidenti — manca solo il 2011.
 
-Tre regole, applicate in quest'ordine:
+Quattro regole, applicate in quest'ordine:
 
-1. **Stesso nome** nella stagione precedente. Ha la precedenza assoluta: senza questa, una
-   squadra che cambia nome può rubare la continuità a quella che il nome l'ha tenuto.
+0. **Stesso id nell'albo.** Nell'era pre-archivio l'identità della squadra è l'id di `AdOF`,
+   non il nome: così un cambio totale di gestione non spezza la catena e resta comunque
+   registrato come passaggio di mano.
+1. **Stesso nome** nella stagione precedente. Ha la precedenza sui presidenti: senza questa,
+   una squadra che cambia nome può rubare la continuità a quella che il nome l'ha tenuto.
 2. **Presidenti in comune**: la squadra ha cambiato nome ma è la stessa gente. Gli
    abbinamenti più forti (più presidenti condivisi) vengono assegnati per primi.
 3. **Passaggio di mano**: se in una stagione esattamente una squadra sparisce e una compare,
@@ -160,9 +165,13 @@ Tre regole, applicate in quest'ordine:
    abbinamento possibile, non una congettura. Con più di un posto cambiato nella stessa
    stagione non si indovina: restano un'uscita e un ingresso separati.
 
-Risultato: 10 franchigie, tutte presenti dal 2009 al 2024/25, 17 cambi di nome e 3 passaggi
-di mano (Inchinatevi allo Shogun → Acqua Brillante nel 2015/16, Dick Dastardly → Baroque
-Works nel 2020/21, Real Colizzati → Hellfire F.C. nel 2022/23).
+Una squadra risulta **passata di mano** quando la continuità è certa (stesso id, o unico
+posto cambiato nella stagione) ma nessun presidente resta: sono 10 casi in quindici anni.
+
+Perché funzioni servono i **soprannomi**: la stessa persona compare come Delle o Sir, Livro
+o Cina, Manuel o Puch, Peter o Pietro. Le equivalenze stanno in `correzioni.json`, e senza
+di esse Real Colizzati → Hellfire F.C. sembrerebbe un passaggio di mano invece di un cambio
+di nome. Anche i soprannomi di una sola lettera contano: la "R" di Top Team è una persona.
 
 **Quello che l'albo non sa.** `AdOF` conserva **un solo nome per squadra** — dieci righe,
 una per squadra — e i piazzamenti puntano solo all'id. Quindi per il 2009-2014 i presidenti

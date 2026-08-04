@@ -192,7 +192,7 @@ function viewClassifica(s) {
   <div class="viewhead">
     <div>
       <h2>${h(cur.comp || 'Classifica')}${cur.girone && !/unico/i.test(cur.girone) ? ` · ${h(cur.girone)}` : ''}</h2>
-      <p>${cur.righe.length} squadre · ${cur.giornate} giornate disputate · i gol nascono dai fantapunti ${h(s.fantapuntiUfficiali)}${cur.fonte === 'ricalcolo' ? ' · <b>classifica ricalcolata dagli incontri</b>' : ''}</p>
+      <p>${cur.righe.length} squadre · ${cur.giornate} giornate disputate${cur.fonte === 'ricalcolo' ? ' · <b>classifica ricalcolata dagli incontri</b>' : ''}</p>
     </div>
   </div>
   ${table(cols, cur.righe, {
@@ -211,12 +211,13 @@ function recordPanels(cur) {
   const clean = cur.righe.filter((r) => r.cleanSheet != null).sort((a, b) => b.cleanSheet - a.cleanSheet)[0];
   const filotto = cur.righe.filter((r) => r.filottoV != null).sort((a, b) => b.filottoV - a.filottoV)[0];
   // Fortuna del sorteggio: chi ha incontrato avversari nel loro giorno peggiore
-  // (FantaCulo) e chi li ha trovati al meglio (FantaSfiga).
-  const conAvv = cur.righe.filter((r) => r.mediaSub);
-  const culo = conAvv.slice().sort((a, b) => a.mediaSub - b.mediaSub)[0];
-  const sfiga = conAvv.slice().sort((a, b) => b.mediaSub - a.mediaSub)[0];
+  // (FantaCulo) e chi li ha trovati al meglio (FantaSfiga). Si misura sulla media
+  // punti dell'avversario, senza modificatore: è il rendimento della rosa che ha
+  // affrontato, non quanto l'ha aiutato il suo modulo.
+  const conAvv = cur.righe.filter((r) => r.mediaSubBase);
+  const culo = conAvv.slice().sort((a, b) => a.mediaSubBase - b.mediaSubBase)[0];
+  const sfiga = conAvv.slice().sort((a, b) => b.mediaSubBase - a.mediaSubBase)[0];
   const item = (k, v, d) => `<dt>${k}</dt><dd>${v}${d ? ` <span class="dim">${d}</span>` : ''}</dd>`;
-  const conBase = culo && culo.mediaSubBase;
   return `
   <div class="grid" style="margin-top:0.75rem">
     <div class="panel"><h3>Primati della competizione</h3><dl class="deflist">
@@ -228,8 +229,8 @@ function recordPanels(cur) {
       ${filotto && filotto.filottoV ? item('Filotto di vittorie', h(filotto.nome), `${filotto.filottoV}`) : ''}
     </dl></div>
     <div class="panel"><h3>Fortuna del calendario</h3><dl class="deflist">
-      ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSub)} di fantamedia${conBase ? ` · ${f2.format(culo.mediaSubBase)} di media punti` : ''}`) : ''}
-      ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSub)} di fantamedia${sfiga.mediaSubBase ? ` · ${f2.format(sfiga.mediaSubBase)} di media punti` : ''}`) : ''}
+      ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSubBase)} di media punti`) : ''}
+      ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSubBase)} di media punti`) : ''}
     </dl>
     </div>
   </div>`;
@@ -668,7 +669,9 @@ function viewPalmares() {
     },
   ];
 
-  const st = idx.storico;
+  // I titoli pre-archivio sono già dentro la tabella qui sopra, sotto il nome
+  // della squadra di oggi: una seconda tabella separata non serve più.
+  const st = null;
   const storicoCols = st?.vittorie?.length ? [
     { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
     { key: 'squadra', label: 'Squadra dell’epoca', l: true, sticky: true, html: (r) => `<b>${h(r.squadra)}</b>` },

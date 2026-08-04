@@ -519,6 +519,9 @@ function parseAlboStorico(text) {
   return extractCalls(text, 'AdOP').map((f) => ({
     competizione: comp.get(Number(f[0])) ?? '',
     squadra: squadre.get(Number(f[1])) ?? '',
+    // L'id della squadra è l'identità vera dell'era pre-archivio: il nome è solo
+    // l'etichetta che l'albo conserva per quell'id, unica per tutte le stagioni.
+    idSquadra: Number(f[1]),
     anno: Number(f[2]) || null,
     stagione: Number(f[3]) || null,
     posizione: Number(f[4]) || null,

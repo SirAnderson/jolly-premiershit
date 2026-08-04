@@ -1,0 +1,36 @@
+{
+ "_nota": "Conoscenza che i backup non contengono, messa a mano dagli allenatori della lega. 'presidenti' unisce i soprannomi della stessa persona: serve alla ricostruzione delle franchigie, che si basa su chi c'era. 'nomiSquadra' corregge il nome di una squadra in una stagione pre-archivio: l'albo d'oro ne conserva uno solo per squadra, quindi i nomi del 2009-2014 sono incompleti per costruzione. Dopo ogni modifica: node tools/build.mjs",
+
+ "presidenti": [
+  {
+   "canonico": "Sir",
+   "alias": ["Delle"],
+   "nota": "Stessa persona: cambia il soprannome fra Real Colizzati e Hellfire F.C., quindi il 2022/23 non e' un passaggio di mano ma un cambio di nome"
+  },
+  { "canonico": "Peter", "alias": ["Pietro"] },
+  { "canonico": "Cina", "alias": ["Livro"] },
+  { "canonico": "Puch", "alias": ["Manuel"] }
+ ],
+
+ "alboScarta": [
+  {
+   "anno": 2007,
+   "stagione": 2,
+   "motivo": "L'albo registra due campionati per il 2007 e per il 2008: non e' mai stato cosi'. Del 2007 resta la riga di Piazza Affari (stagione 1)"
+  },
+  {
+   "anno": 2008,
+   "stagione": 1,
+   "motivo": "Del 2008 resta la riga di Seven Heaven (stagione 2)"
+  }
+ ],
+
+ "nomiSquadra": [
+  {
+   "anno": 2012,
+   "albo": "Grande Fratello",
+   "nome": "Gli Adoni",
+   "fonte": "ricordo di un allenatore della lega: non compare in nessun backup, l'albo d'oro registra solo 'Grande Fratello'"
+  }
+ ]
+}
