@@ -704,6 +704,71 @@ function viewPalmares() {
     ${table(storicoCols, st.vittorie, { id: 'palmares-storico' })}` : ''}`;
 }
 
+/* ------------------------------------------------------------ franchigie */
+
+function viewFranchigie() {
+  const c = state.index.continuita;
+  if (!c?.catene?.length) return emptyState('Ricostruzione non disponibile', 'Rigenera i dati con node tools/build.mjs.');
+
+  const prima = c.stagioni[0], ultima = c.stagioni[c.stagioni.length - 1];
+
+  const catCols = [
+    { key: 'nome', label: 'Franchigia', l: true, sticky: true, html: (r) => `<b>${h(r.nome)}</b>` },
+    { key: 'stagioni', label: 'Stagioni', dec: 0, cls: 'strong' },
+    { key: 'dal', label: 'Dal', l: true },
+    { key: 'nomi', label: 'Nomi precedenti', l: true, sortable: false, get: (r) => r.exNomi.length, html: (r) => (r.exNomi.length ? h(r.exNomi.join(' → ') + ' → ') + `<b>${h(r.nome)}</b>` : '<span class="dim">sempre lo stesso nome</span>') },
+    { key: 'passaggi', label: 'Passaggi', title: 'Volte in cui la squadra è passata a nuovi presidenti', get: (r) => r.tappe.filter((t) => t.passaggio).length, dec: 0 },
+    { key: 'presidenti', label: 'Presidenti', l: true, sortable: false, get: (r) => r.presidenti.length, html: (r) => `<span class="dim">${h(r.presidenti.join(', '))}</span>` },
+  ];
+
+  const tappeTabella = (cat) => table([
+    { key: 'etichetta', label: 'Stagione', l: true, sticky: true },
+    // Nel passaggio di mano il nome cambia quasi sempre: una sola etichetta, quella che conta.
+    { key: 'nome', label: 'Nome', l: true, html: (t, i) => `${!t.passaggio && i > 0 && cat.tappe[i - 1].nome !== t.nome ? '<span class="chip chip--brand">nuovo nome</span> ' : ''}<b>${h(t.nome)}</b>` },
+    { key: 'allenatore', label: 'Presidenti', l: true },
+    { key: 'evento', label: '', l: true, sortable: false, html: (t) => (t.passaggio ? '<span class="chip chip--gold">passata di mano</span>' : '') },
+  ], cat.tappe, { id: `tappe-${cat.nome}` });
+
+  const passCols = [
+    { key: 'annata', label: 'Stagione', l: true, sticky: true },
+    { key: 'tipo', label: '', l: true, html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>` },
+    { key: 'da', label: 'Prima', l: true, html: (p) => `<b>${h(p.da)}</b> <span class="dim">${h(p.daPresidenti ?? '')}</span>` },
+    { key: 'a', label: 'Dopo', l: true, html: (p) => `<b>${h(p.a)}</b> <span class="dim">${h(p.aPresidenti ?? '')}</span>` },
+  ];
+
+  const presCols = [
+    { key: 'nome', label: 'Presidente', l: true, sticky: true, html: (p) => `<b style="text-transform:capitalize">${h(p.nome)}</b>` },
+    { key: 'stagioni', label: 'Stagioni', dec: 0, cls: 'strong' },
+    { key: 'dal', label: 'Dal', l: true },
+    { key: 'al', label: 'Al', l: true, html: (p) => (p.attivo ? '<span class="res V">in corso</span>' : h(p.al)) },
+    { key: 'squadre', label: 'Squadre', l: true, sortable: false, get: (p) => p.squadre.length, html: (p) => h(p.squadre.join(' → ')) },
+  ];
+
+  return `
+  <div class="viewhead">
+    <div>
+      <h2>Franchigie e presidenti</h2>
+      <p>${c.catene.length} squadre ricostruite su ${c.stagioni.length} stagioni, dal ${h(prima.etichetta)} al ${h(ultima.etichetta)} · ${c.passaggi.filter((p) => p.tipo === 'rinomina').length} cambi di nome, ${c.passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano${c.buchi.length ? ` · manca il ${h(c.buchi.map((b) => `${b.da}→${b.a}`).join(', '))}` : ''}</p>
+    </div>
+  </div>
+  ${table(catCols, c.catene, { id: 'catene' })}
+
+  <h3 style="margin:1.5rem 0 0.5rem">Chi è rimasto e chi ha dato via la squadra</h3>
+  ${table(passCols, c.passaggi.filter((p) => p.tipo === 'rinomina' || p.tipo === 'passaggio'), { id: 'passaggi' })}
+
+  <h3 style="margin:1.5rem 0 0.5rem">Storia di ogni squadra</h3>
+  <div class="grid grid--2">
+    ${c.catene.map((cat) => `
+      <details class="panel panel--flush">
+        <summary>${h(cat.nome)} <span class="dim">· ${cat.stagioni} stagioni${cat.exNomi.length ? ` · ${cat.exNomi.length} nomi precedenti` : ''}</span></summary>
+        ${tappeTabella(cat)}
+      </details>`).join('')}
+  </div>
+
+  <h3 style="margin:1.5rem 0 0.5rem">Presidenti</h3>
+  ${table(presCols, c.presidenti, { id: 'presidenti' })}`;
+}
+
 /* ------------------------------------------------------------------- albo */
 
 function viewAlbo() {
@@ -800,6 +865,7 @@ const VIEWS = {
 const GLOBALI = {
   palmares: { label: 'Palmarès', render: viewPalmares },
   albo: { label: "Albo d'oro", render: viewAlbo },
+  franchigie: { label: 'Franchigie', render: viewFranchigie },
 };
 
 function renderTabs() {

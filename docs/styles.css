@@ -446,6 +446,9 @@ details > summary {
 }
 details > summary:hover { color: var(--ink); }
 details[open] > summary { border-bottom: 1px solid var(--line); }
+/* quando il details È il pannello, l'intestazione non ha bordo superiore */
+details.panel > summary { border-top: 0; border-radius: var(--radius) var(--radius) 0 0; }
+details.panel { align-self: start; }
 
 .panel {
   border: 1px solid var(--line);

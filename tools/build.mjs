@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findSeasonDirs, parseSeason } from './fms-parse.mjs';
+import { stagioniConSquadre, ricostruisci, presidentiStorico } from './continuita.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
@@ -242,6 +243,51 @@ const palmaresRows = [...palmares.values()]
     (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
     a.nome.localeCompare(b.nome, 'it'));
 
+// Continuità delle franchigie ricostruita dai presidenti, stagione per stagione.
+// Copre anche l'era pre-archivio, dove l'albo interno riporta le classifiche
+// complete con i presidenti (2009-2014, manca il 2011).
+const archivioPerContinuita = [...index].reverse().map((s) => {
+  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  const camp = full.classifiche.find((c) => c.gironeId === full.campionatoGironeId);
+  return { id: full.id, anno: full.anno, stagione: full.stagione, righe: camp?.righe ?? [] };
+});
+const alboTutto = new Map();
+for (const s of index) {
+  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  for (const r of full.alboStorico ?? []) {
+    alboTutto.set([r.anno, r.stagione, r.competizione, r.posizione, r.squadra].join('|'), r);
+  }
+}
+const stagioniContinuita = stagioniConSquadre(archivioPerContinuita, [...alboTutto.values()]);
+const { catene, passaggi, buchi } = ricostruisci(stagioniContinuita);
+const presidenti = presidentiStorico(stagioniContinuita);
+
+// La ricostruzione è un fatto; franchigie.json resta l'ultima parola. Dove le due
+// non concordano lo si dice, invece di far vincere una in silenzio.
+const divergenze = [];
+for (const u of unioniValide) {
+  const trovate = [...new Set(u.nomi.map((n) => catene.find((c) => c.nome === n || c.exNomi.includes(n))?.nome ?? '?'))];
+  if (trovate.length > 1) divergenze.push({ unione: u.nomi, ricostruzione: trovate });
+}
+for (const c of catene) {
+  const nomiUniti = new Set([c.nome, ...c.exNomi]);
+  const unione = unioniValide.find((u) => u.franchigia === c.nome);
+  const mancanti = [...nomiUniti].filter((n) => n !== c.nome && !(unione?.nomi ?? []).includes(n));
+  if (mancanti.length) divergenze.push({ franchigia: c.nome, nonUniti: mancanti });
+}
+if (divergenze.length) {
+  console.log('\nRicostruzione dai presidenti: differenze rispetto a franchigie.json');
+  for (const d of divergenze) {
+    if (d.unione) console.log(`  ⚠ ${d.unione.join(' = ')} → la ricostruzione le separa in ${d.ricostruzione.join(' | ')}`);
+    else console.log(`  · ${d.franchigia}: la ricostruzione include anche ${d.nonUniti.join(', ')}`);
+  }
+}
+console.log(`\nContinuità: ${catene.length} franchigie su ${stagioniContinuita.length} stagioni ` +
+  `(${stagioniContinuita[0].etichetta} → ${stagioniContinuita[stagioniContinuita.length - 1].etichetta})` +
+  `, ${passaggi.filter((p) => p.tipo === 'rinomina').length} rinomine, ` +
+  `${passaggi.filter((p) => p.tipo === 'passaggio').length} passaggi di mano` +
+  (buchi.length ? `, ${buchi.length} buco/hi (${buchi.map((b) => `${b.da}→${b.a}`).join(', ')})` : ''));
+
 const allTimeRows = [...alltime.values()].map((t) => ({
   ...t,
   dr: t.gf - t.gs,
@@ -258,6 +304,18 @@ fs.writeFileSync(
     stagioni: index,
     allTime: allTimeRows,
     palmares: { competizioni: ordineComp, righe: palmaresRows },
+    continuita: {
+      stagioni: stagioniContinuita.map((s) => ({ etichetta: s.etichetta, anno: s.anno, fonte: s.fonte })),
+      catene: catene.map((c) => ({
+        nome: c.nome, exNomi: c.exNomi, dal: c.dal, al: c.al, stagioni: c.stagioni, attiva: c.attiva,
+        presidenti: c.presidentiStorici,
+        tappe: c.tappe.map((t) => ({ etichetta: t.etichetta, nome: t.nome, allenatore: t.allenatore, passaggio: !!t.passaggio })),
+      })),
+      passaggi,
+      presidenti,
+      buchi,
+      divergenze,
+    },
     storico: {
       finoAl: annoMinArchivio ? annoMinArchivio - 1 : null,
       // Vincitori raggruppati per stagione, per completare l'albo d'oro.

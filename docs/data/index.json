@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T16:10:02.215Z",
+ "generato": "2026-08-04T16:20:06.664Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -1669,6 +1669,3514 @@
     "per": {},
     "totale": 0,
     "stagioni": 4
+   }
+  ]
+ },
+ "continuita": {
+  "stagioni": [
+   {
+    "etichetta": "2009",
+    "anno": 2009,
+    "fonte": "albo"
+   },
+   {
+    "etichetta": "2010",
+    "anno": 2010,
+    "fonte": "albo"
+   },
+   {
+    "etichetta": "2012",
+    "anno": 2012,
+    "fonte": "albo"
+   },
+   {
+    "etichetta": "2013",
+    "anno": 2013,
+    "fonte": "albo"
+   },
+   {
+    "etichetta": "2014",
+    "anno": 2014,
+    "fonte": "albo"
+   },
+   {
+    "etichetta": "2015/16",
+    "anno": 2015,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2016/17",
+    "anno": 2016,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2017/18",
+    "anno": 2017,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2018/19",
+    "anno": 2018,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2019/20",
+    "anno": 2019,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2020/21",
+    "anno": 2020,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2021/22",
+    "anno": 2021,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2022/23",
+    "anno": 2022,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2023/24",
+    "anno": 2023,
+    "fonte": "backup"
+   },
+   {
+    "etichetta": "2024/25",
+    "anno": 2024,
+    "fonte": "backup"
+   }
+  ],
+  "catene": [
+   {
+    "nome": "Acqua Brillante",
+    "exNomi": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "christian",
+     "boss",
+     "maggio",
+     "martins",
+     "ciba",
+     "pierini"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Inchinatevi allo Shogun Mitsokunimito",
+      "allenatore": "Christian e Boss",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Inchinatevi allo Shogun Mitsokunimito",
+      "allenatore": "Christian e Boss",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Inchinatevi allo Shogun Mitsokunimito",
+      "allenatore": "Christian e Boss",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Inchinatevi allo Shogun Mitsokunimito",
+      "allenatore": "Christian e Boss",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Inchinatevi allo Shogun Mitsokunimito",
+      "allenatore": "Christian e Boss",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio e Martins",
+      "passaggio": true
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio, Martins e Ciba",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Acqua Brillante",
+      "allenatore": "Martins Maggio e Ciba",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Ciba",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio Martins e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio e Martins",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Albanian Sniper",
+    "exNomi": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "gabri",
+     "jurgen",
+     "alle",
+     "oddi",
+     "iaco",
+     "giorgio"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Shanga Ghebber",
+      "allenatore": "Gabri, Jurgen e Alle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Shanga Ghebber",
+      "allenatore": "Gabri, Jurgen e Alle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Shanga Ghebber",
+      "allenatore": "Jurgen e Alle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Shanga Ghebber",
+      "allenatore": "Jurgen e Alle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Shanga Ghebber",
+      "allenatore": "Jurgen, Alle E Oddi",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Jurgen, Alle E Oddi",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Jurgen e Oddi",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Oddi e Jurgen",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Jurgen e Iaco",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Jurgen e Iaco",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Los Pollos Chiarenzanos",
+      "allenatore": "Jurgen e Iaco",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Albanian Sniper",
+      "allenatore": "Jurgen",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Albanian Sniper",
+      "allenatore": "Jurgen",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Albanian Sniper",
+      "allenatore": "Jurgen",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Albanian Sniper",
+      "allenatore": "Jurgen e Giorgio",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Arro-Gandhi",
+    "exNomi": [
+     "Animal Friends",
+     "The Animals"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "dag",
+     "mascia"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Animal Friends",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Animal Friends",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Animal Friends",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Animal Friends",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Animal Friends",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "The Animals",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "The Animals",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "The Animals",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "The Animals",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Bancomat",
+    "exNomi": [
+     "Duilio"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "duilio",
+     "paio",
+     "gaul",
+     "peter",
+     "fede",
+     "pietro"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Duilio",
+      "allenatore": "Duilio",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Duilio",
+      "allenatore": "Paio",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Duilio",
+      "allenatore": "Gaul e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Duilio",
+      "allenatore": "Gaul e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Duilio",
+      "allenatore": "Gaul e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Bancomat",
+      "allenatore": "Gaul, Peter e Fede",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Bancomat",
+      "allenatore": "Gaul, Peter e Fede",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Pietro",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Baroque Works",
+    "exNomi": [
+     "Grande Fratello",
+     "New Team",
+     "New Day",
+     "Mappet",
+     "Dick Dastardly"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "piero",
+     "giorgio",
+     "fra",
+     "rasta",
+     "manuel",
+     "gugo",
+     "pierini",
+     "alle",
+     "gare",
+     "ciba",
+     "gnappo",
+     "teppenny",
+     "oddi"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Grande Fratello",
+      "allenatore": "Piero",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Grande Fratello",
+      "allenatore": "Piero",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Grande Fratello",
+      "allenatore": "Giorgio e Fra",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Grande Fratello",
+      "allenatore": "Rasta",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Grande Fratello",
+      "allenatore": "Manuel, Gugo e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "New Team",
+      "allenatore": "Manuel, Gugo e Pierini",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "New Day",
+      "allenatore": "Pierini, Alle e Gare",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "New Day",
+      "allenatore": "Pierini Alle e Gare",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Mappet",
+      "allenatore": "Alle Pierini e Gare",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Dick Dastardly",
+      "allenatore": "Gare Ciba e Gnappo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny",
+      "passaggio": true
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny e Oddi",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "ChinaGhebber",
+    "exNomi": [
+     "I Cugini",
+     "ChinaGabber"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "batu",
+     "stefano",
+     "livro",
+     "giorgio",
+     "gabri",
+     "cina"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "I Cugini",
+      "allenatore": "Batu e Stefano",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "I Cugini",
+      "allenatore": "Livro e Giorgio",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "I Cugini",
+      "allenatore": "Livro e Gabri",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "I Cugini",
+      "allenatore": "Livro e Gabri",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "I Cugini",
+      "allenatore": "Livro e Gabri",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "ChinaGabber",
+      "allenatore": "Livro e Gabri",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "ChinaGabber",
+      "allenatore": "Livro e Gabri",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "ChinaGabber",
+      "allenatore": "Gabri e Livro",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Hellfire F.C.",
+    "exNomi": [
+     "L'Invincibile Armada",
+     "Real Colizzati"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "ajo",
+     "delle",
+     "sir",
+     "simo"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "L'Invincibile Armada",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "L'Invincibile Armada",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "L'Invincibile Armada",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "L'Invincibile Armada",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "L'Invincibile Armada",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Real Colizzati",
+      "allenatore": "Ajo e Delle",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Hellfire F.C.",
+      "allenatore": "Sir e Simo",
+      "passaggio": true
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Hellfire F.C.",
+      "allenatore": "Sir e Simo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Hellfire F.C.",
+      "allenatore": "Sir e Simo",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Justice League Unlimited",
+    "exNomi": [
+     "Boomerang",
+     "Hamana Club",
+     "Hamana State Warriors"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "meme",
+     "mana",
+     "manuel",
+     "puch",
+     "mello"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Boomerang",
+      "allenatore": "Meme",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Boomerang",
+      "allenatore": "Meme",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Boomerang",
+      "allenatore": "Meme",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Boomerang",
+      "allenatore": "Mana",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Boomerang",
+      "allenatore": "Mana",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Hamana Club",
+      "allenatore": "Mana",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Hamana Club",
+      "allenatore": "Mana",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Manuel",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Hamana State Warriors",
+      "allenatore": "Mana e Puch",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Justice League Unlimited",
+      "allenatore": "Mana e Mello",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Piazza Affari",
+    "exNomi": [],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "bob",
+     "pedar"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false
+     }
+    ]
+   },
+   {
+    "nome": "Top Team",
+    "exNomi": [
+     "Seven Heaven",
+     "RC Auto"
+    ],
+    "dal": "2009",
+    "al": "2024/25",
+    "stagioni": 15,
+    "attiva": true,
+    "presidenti": [
+     "ricky",
+     "pollo",
+     "ciba",
+     "gnappo",
+     "andre"
+    ],
+    "tappe": [
+     {
+      "etichetta": "2009",
+      "nome": "Seven Heaven",
+      "allenatore": "Ricky e Pollo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2010",
+      "nome": "Seven Heaven",
+      "allenatore": "Ricky e Pollo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2012",
+      "nome": "Seven Heaven",
+      "allenatore": "Ricky e Pollo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2013",
+      "nome": "Seven Heaven",
+      "allenatore": "Ricky e Pollo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2014",
+      "nome": "Seven Heaven",
+      "allenatore": "Ricky e Ciba",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2015/16",
+      "nome": "RC Auto",
+      "allenatore": "Ricky e Ciba",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2016/17",
+      "nome": "Top Team",
+      "allenatore": "Ricky",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2017/18",
+      "nome": "Top Team",
+      "allenatore": "Ricky",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2018/19",
+      "nome": "Top Team",
+      "allenatore": "R e Gnappo",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2019/20",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2020/21",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2021/22",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2022/23",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2023/24",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     },
+     {
+      "etichetta": "2024/25",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false
+     }
+    ]
+   }
+  ],
+  "passaggi": [
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "L'Invincibile Armada",
+    "daPresidenti": "Ajo e Delle",
+    "a": "Real Colizzati",
+    "aPresidenti": "Ajo e Delle",
+    "motivo": "presidenti in comune: ajo, delle"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Duilio",
+    "daPresidenti": "Gaul e Peter",
+    "a": "Bancomat",
+    "aPresidenti": "Gaul, Peter e Fede",
+    "motivo": "presidenti in comune: gaul, peter"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Grande Fratello",
+    "daPresidenti": "Manuel, Gugo e Pierini",
+    "a": "New Team",
+    "aPresidenti": "Manuel, Gugo e Pierini",
+    "motivo": "presidenti in comune: manuel, gugo, pierini"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Seven Heaven",
+    "daPresidenti": "Ricky e Ciba",
+    "a": "RC Auto",
+    "aPresidenti": "Ricky e Ciba",
+    "motivo": "presidenti in comune: ricky, ciba"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Boomerang",
+    "daPresidenti": "Mana",
+    "a": "Hamana Club",
+    "aPresidenti": "Mana",
+    "motivo": "presidenti in comune: mana"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Animal Friends",
+    "daPresidenti": "Dag e Mascia",
+    "a": "The Animals",
+    "aPresidenti": "Dag e Mascia",
+    "motivo": "presidenti in comune: dag, mascia"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "Shanga Ghebber",
+    "daPresidenti": "Jurgen, Alle E Oddi",
+    "a": "Los Pollos Chiarenzanos",
+    "aPresidenti": "Jurgen, Alle E Oddi",
+    "motivo": "presidenti in comune: jurgen, alle, oddi"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "passaggio",
+    "da": "Inchinatevi allo Shogun Mitsokunimito",
+    "daPresidenti": "Christian e Boss",
+    "a": "Acqua Brillante",
+    "aPresidenti": "Maggio e Martins",
+    "motivo": "nessun presidente in comune: unica uscita e unico ingresso della stagione"
+   },
+   {
+    "annata": "2015/16",
+    "tipo": "rinomina",
+    "da": "I Cugini",
+    "daPresidenti": "Livro e Gabri",
+    "a": "ChinaGabber",
+    "aPresidenti": "Livro e Gabri",
+    "motivo": "presidenti in comune: livro, gabri"
+   },
+   {
+    "annata": "2016/17",
+    "tipo": "rinomina",
+    "da": "New Team",
+    "daPresidenti": "Manuel, Gugo e Pierini",
+    "a": "New Day",
+    "aPresidenti": "Pierini, Alle e Gare",
+    "motivo": "presidenti in comune: pierini"
+   },
+   {
+    "annata": "2016/17",
+    "tipo": "rinomina",
+    "da": "RC Auto",
+    "daPresidenti": "Ricky e Ciba",
+    "a": "Top Team",
+    "aPresidenti": "Ricky",
+    "motivo": "presidenti in comune: ricky"
+   },
+   {
+    "annata": "2017/18",
+    "tipo": "rinomina",
+    "da": "Hamana Club",
+    "daPresidenti": "Mana",
+    "a": "Hamana State Warriors",
+    "aPresidenti": "Mana e Manuel",
+    "motivo": "presidenti in comune: mana"
+   },
+   {
+    "annata": "2018/19",
+    "tipo": "rinomina",
+    "da": "ChinaGabber",
+    "daPresidenti": "Gabri e Livro",
+    "a": "ChinaGhebber",
+    "aPresidenti": "Gabri e Cina",
+    "motivo": "presidenti in comune: gabri"
+   },
+   {
+    "annata": "2018/19",
+    "tipo": "rinomina",
+    "da": "New Day",
+    "daPresidenti": "Pierini Alle e Gare",
+    "a": "Mappet",
+    "aPresidenti": "Alle Pierini e Gare",
+    "motivo": "presidenti in comune: alle, pierini, gare"
+   },
+   {
+    "annata": "2019/20",
+    "tipo": "rinomina",
+    "da": "The Animals",
+    "daPresidenti": "Dag e Mascia",
+    "a": "Arro-Gandhi",
+    "aPresidenti": "Dag e Mascia",
+    "motivo": "presidenti in comune: dag, mascia"
+   },
+   {
+    "annata": "2019/20",
+    "tipo": "rinomina",
+    "da": "Mappet",
+    "daPresidenti": "Alle Pierini e Gare",
+    "a": "Dick Dastardly",
+    "aPresidenti": "Gare Ciba e Gnappo",
+    "motivo": "presidenti in comune: gare"
+   },
+   {
+    "annata": "2020/21",
+    "tipo": "passaggio",
+    "da": "Dick Dastardly",
+    "daPresidenti": "Gare Ciba e Gnappo",
+    "a": "Baroque Works",
+    "aPresidenti": "Teppenny",
+    "motivo": "nessun presidente in comune: unica uscita e unico ingresso della stagione"
+   },
+   {
+    "annata": "2021/22",
+    "tipo": "rinomina",
+    "da": "Los Pollos Chiarenzanos",
+    "daPresidenti": "Jurgen e Iaco",
+    "a": "Albanian Sniper",
+    "aPresidenti": "Jurgen",
+    "motivo": "presidenti in comune: jurgen"
+   },
+   {
+    "annata": "2022/23",
+    "tipo": "passaggio",
+    "da": "Real Colizzati",
+    "daPresidenti": "Ajo e Delle",
+    "a": "Hellfire F.C.",
+    "aPresidenti": "Sir e Simo",
+    "motivo": "nessun presidente in comune: unica uscita e unico ingresso della stagione"
+   },
+   {
+    "annata": "2024/25",
+    "tipo": "rinomina",
+    "da": "Hamana State Warriors",
+    "daPresidenti": "Mana e Puch",
+    "a": "Justice League Unlimited",
+    "aPresidenti": "Mana e Mello",
+    "motivo": "presidenti in comune: mana"
+   }
+  ],
+  "presidenti": [
+   {
+    "nome": "bob",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Piazza Affari"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Piazza Affari"
+    ]
+   },
+   {
+    "nome": "dag",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Arro-Gandhi"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Animal Friends",
+     "The Animals",
+     "Arro-Gandhi"
+    ]
+   },
+   {
+    "nome": "gabri",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "ChinaGabber"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "ChinaGabber"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "ChinaGabber"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "ChinaGhebber"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Shanga Ghebber",
+     "I Cugini",
+     "ChinaGabber",
+     "ChinaGhebber"
+    ]
+   },
+   {
+    "nome": "jurgen",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Albanian Sniper"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Albanian Sniper"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Albanian Sniper"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Albanian Sniper"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos",
+     "Albanian Sniper"
+    ]
+   },
+   {
+    "nome": "mascia",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Animal Friends"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "The Animals"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Arro-Gandhi"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Animal Friends",
+     "The Animals",
+     "Arro-Gandhi"
+    ]
+   },
+   {
+    "nome": "pedar",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Piazza Affari"
+     }
+    ],
+    "stagioni": 15,
+    "dal": "2009",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Piazza Affari"
+    ]
+   },
+   {
+    "nome": "gaul",
+    "tappe": [
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Bancomat"
+     }
+    ],
+    "stagioni": 13,
+    "dal": "2012",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Duilio",
+     "Bancomat"
+    ]
+   },
+   {
+    "nome": "mana",
+    "tappe": [
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Boomerang"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Boomerang"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Hamana Club"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Hamana Club"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Justice League Unlimited"
+     }
+    ],
+    "stagioni": 12,
+    "dal": "2013",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Boomerang",
+     "Hamana Club",
+     "Hamana State Warriors",
+     "Justice League Unlimited"
+    ]
+   },
+   {
+    "nome": "peter",
+    "tappe": [
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Duilio"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Bancomat"
+     }
+    ],
+    "stagioni": 12,
+    "dal": "2012",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Duilio",
+     "Bancomat"
+    ]
+   },
+   {
+    "nome": "fede",
+    "tappe": [
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Bancomat"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Bancomat"
+     }
+    ],
+    "stagioni": 10,
+    "dal": "2015/16",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Bancomat"
+    ]
+   },
+   {
+    "nome": "maggio",
+    "tappe": [
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Acqua Brillante"
+     }
+    ],
+    "stagioni": 10,
+    "dal": "2015/16",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Acqua Brillante"
+    ]
+   },
+   {
+    "nome": "martins",
+    "tappe": [
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Acqua Brillante"
+     }
+    ],
+    "stagioni": 10,
+    "dal": "2015/16",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Acqua Brillante"
+    ]
+   },
+   {
+    "nome": "cina",
+    "tappe": [
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "ChinaGhebber"
+     }
+    ],
+    "stagioni": 7,
+    "dal": "2018/19",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "ChinaGhebber"
+    ]
+   },
+   {
+    "nome": "andre",
+    "tappe": [
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Top Team"
+     }
+    ],
+    "stagioni": 6,
+    "dal": "2019/20",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Top Team"
+    ]
+   },
+   {
+    "nome": "oddi",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Baroque Works"
+     }
+    ],
+    "stagioni": 5,
+    "dal": "2014",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos",
+     "Baroque Works"
+    ]
+   },
+   {
+    "nome": "teppenny",
+    "tappe": [
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Baroque Works"
+     }
+    ],
+    "stagioni": 5,
+    "dal": "2020/21",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Baroque Works"
+    ]
+   },
+   {
+    "nome": "giorgio",
+    "tappe": [
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Grande Fratello"
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Albanian Sniper"
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2010",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "I Cugini",
+     "Grande Fratello",
+     "Albanian Sniper"
+    ]
+   },
+   {
+    "nome": "simo",
+    "tappe": [
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Hellfire F.C."
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2022/23",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Hellfire F.C."
+    ]
+   },
+   {
+    "nome": "sir",
+    "tappe": [
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Hellfire F.C."
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2022/23",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Hellfire F.C."
+    ]
+   },
+   {
+    "nome": "mello",
+    "tappe": [
+     {
+      "annata": "2024/25",
+      "anno": 2024,
+      "squadra": "Justice League Unlimited"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2024/25",
+    "al": "2024/25",
+    "attivo": true,
+    "squadre": [
+     "Justice League Unlimited"
+    ]
+   },
+   {
+    "nome": "ajo",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Real Colizzati"
+     }
+    ],
+    "stagioni": 12,
+    "dal": "2009",
+    "al": "2021/22",
+    "attivo": false,
+    "squadre": [
+     "L'Invincibile Armada",
+     "Real Colizzati"
+    ]
+   },
+   {
+    "nome": "delle",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "L'Invincibile Armada"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Real Colizzati"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Real Colizzati"
+     }
+    ],
+    "stagioni": 12,
+    "dal": "2009",
+    "al": "2021/22",
+    "attivo": false,
+    "squadre": [
+     "L'Invincibile Armada",
+     "Real Colizzati"
+    ]
+   },
+   {
+    "nome": "pierini",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Grande Fratello"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "New Team"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Mappet"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Acqua Brillante"
+     }
+    ],
+    "stagioni": 10,
+    "dal": "2014",
+    "al": "2023/24",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello",
+     "New Team",
+     "New Day",
+     "Mappet",
+     "Acqua Brillante"
+    ]
+   },
+   {
+    "nome": "alle",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Shanga Ghebber"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Mappet"
+     }
+    ],
+    "stagioni": 9,
+    "dal": "2009",
+    "al": "2018/19",
+    "attivo": false,
+    "squadre": [
+     "Shanga Ghebber",
+     "Los Pollos Chiarenzanos",
+     "New Day",
+     "Mappet"
+    ]
+   },
+   {
+    "nome": "ricky",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "RC Auto"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Top Team"
+     }
+    ],
+    "stagioni": 8,
+    "dal": "2009",
+    "al": "2017/18",
+    "attivo": false,
+    "squadre": [
+     "Seven Heaven",
+     "RC Auto",
+     "Top Team"
+    ]
+   },
+   {
+    "nome": "livro",
+    "tappe": [
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "I Cugini"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "ChinaGabber"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "ChinaGabber"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "ChinaGabber"
+     }
+    ],
+    "stagioni": 7,
+    "dal": "2010",
+    "al": "2017/18",
+    "attivo": false,
+    "squadre": [
+     "I Cugini",
+     "ChinaGabber"
+    ]
+   },
+   {
+    "nome": "ciba",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "RC Auto"
+     },
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Dick Dastardly"
+     }
+    ],
+    "stagioni": 6,
+    "dal": "2014",
+    "al": "2019/20",
+    "attivo": false,
+    "squadre": [
+     "Seven Heaven",
+     "RC Auto",
+     "Acqua Brillante",
+     "Dick Dastardly"
+    ]
+   },
+   {
+    "nome": "puch",
+    "tappe": [
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2021/22",
+      "anno": 2021,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2022/23",
+      "anno": 2022,
+      "squadra": "Hamana State Warriors"
+     },
+     {
+      "annata": "2023/24",
+      "anno": 2023,
+      "squadra": "Hamana State Warriors"
+     }
+    ],
+    "stagioni": 6,
+    "dal": "2018/19",
+    "al": "2023/24",
+    "attivo": false,
+    "squadre": [
+     "Hamana State Warriors"
+    ]
+   },
+   {
+    "nome": "boss",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     }
+    ],
+    "stagioni": 5,
+    "dal": "2009",
+    "al": "2014",
+    "attivo": false,
+    "squadre": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ]
+   },
+   {
+    "nome": "christian",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     },
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Inchinatevi allo Shogun Mitsokunimito"
+     }
+    ],
+    "stagioni": 5,
+    "dal": "2009",
+    "al": "2014",
+    "attivo": false,
+    "squadre": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ]
+   },
+   {
+    "nome": "gare",
+    "tappe": [
+     {
+      "annata": "2016/17",
+      "anno": 2016,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "New Day"
+     },
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Mappet"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Dick Dastardly"
+     }
+    ],
+    "stagioni": 4,
+    "dal": "2016/17",
+    "al": "2019/20",
+    "attivo": false,
+    "squadre": [
+     "New Day",
+     "Mappet",
+     "Dick Dastardly"
+    ]
+   },
+   {
+    "nome": "pollo",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Seven Heaven"
+     },
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Seven Heaven"
+     }
+    ],
+    "stagioni": 4,
+    "dal": "2009",
+    "al": "2013",
+    "attivo": false,
+    "squadre": [
+     "Seven Heaven"
+    ]
+   },
+   {
+    "nome": "iaco",
+    "tappe": [
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Los Pollos Chiarenzanos"
+     },
+     {
+      "annata": "2020/21",
+      "anno": 2020,
+      "squadra": "Los Pollos Chiarenzanos"
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2018/19",
+    "al": "2020/21",
+    "attivo": false,
+    "squadre": [
+     "Los Pollos Chiarenzanos"
+    ]
+   },
+   {
+    "nome": "manuel",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Grande Fratello"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "New Team"
+     },
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Hamana State Warriors"
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2014",
+    "al": "2017/18",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello",
+     "New Team",
+     "Hamana State Warriors"
+    ]
+   },
+   {
+    "nome": "meme",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Boomerang"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Boomerang"
+     },
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Boomerang"
+     }
+    ],
+    "stagioni": 3,
+    "dal": "2009",
+    "al": "2012",
+    "attivo": false,
+    "squadre": [
+     "Boomerang"
+    ]
+   },
+   {
+    "nome": "gnappo",
+    "tappe": [
+     {
+      "annata": "2018/19",
+      "anno": 2018,
+      "squadra": "Top Team"
+     },
+     {
+      "annata": "2019/20",
+      "anno": 2019,
+      "squadra": "Dick Dastardly"
+     }
+    ],
+    "stagioni": 2,
+    "dal": "2018/19",
+    "al": "2019/20",
+    "attivo": false,
+    "squadre": [
+     "Top Team",
+     "Dick Dastardly"
+    ]
+   },
+   {
+    "nome": "gugo",
+    "tappe": [
+     {
+      "annata": "2014",
+      "anno": 2014,
+      "squadra": "Grande Fratello"
+     },
+     {
+      "annata": "2015/16",
+      "anno": 2015,
+      "squadra": "New Team"
+     }
+    ],
+    "stagioni": 2,
+    "dal": "2014",
+    "al": "2015/16",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello",
+     "New Team"
+    ]
+   },
+   {
+    "nome": "piero",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Grande Fratello"
+     },
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Grande Fratello"
+     }
+    ],
+    "stagioni": 2,
+    "dal": "2009",
+    "al": "2010",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello"
+    ]
+   },
+   {
+    "nome": "batu",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "I Cugini"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2009",
+    "al": "2009",
+    "attivo": false,
+    "squadre": [
+     "I Cugini"
+    ]
+   },
+   {
+    "nome": "duilio",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "Duilio"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2009",
+    "al": "2009",
+    "attivo": false,
+    "squadre": [
+     "Duilio"
+    ]
+   },
+   {
+    "nome": "fra",
+    "tappe": [
+     {
+      "annata": "2012",
+      "anno": 2012,
+      "squadra": "Grande Fratello"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2012",
+    "al": "2012",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello"
+    ]
+   },
+   {
+    "nome": "paio",
+    "tappe": [
+     {
+      "annata": "2010",
+      "anno": 2010,
+      "squadra": "Duilio"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2010",
+    "al": "2010",
+    "attivo": false,
+    "squadre": [
+     "Duilio"
+    ]
+   },
+   {
+    "nome": "pietro",
+    "tappe": [
+     {
+      "annata": "2017/18",
+      "anno": 2017,
+      "squadra": "Bancomat"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2017/18",
+    "al": "2017/18",
+    "attivo": false,
+    "squadre": [
+     "Bancomat"
+    ]
+   },
+   {
+    "nome": "rasta",
+    "tappe": [
+     {
+      "annata": "2013",
+      "anno": 2013,
+      "squadra": "Grande Fratello"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2013",
+    "al": "2013",
+    "attivo": false,
+    "squadre": [
+     "Grande Fratello"
+    ]
+   },
+   {
+    "nome": "stefano",
+    "tappe": [
+     {
+      "annata": "2009",
+      "anno": 2009,
+      "squadra": "I Cugini"
+     }
+    ],
+    "stagioni": 1,
+    "dal": "2009",
+    "al": "2009",
+    "attivo": false,
+    "squadre": [
+     "I Cugini"
+    ]
+   }
+  ],
+  "buchi": [
+   {
+    "da": "2010",
+    "a": "2012",
+    "anniMancanti": 1
+   }
+  ],
+  "divergenze": [
+   {
+    "unione": [
+     "Shanga Ghebber",
+     "ChinaGabber",
+     "ChinaGhebber"
+    ],
+    "ricostruzione": [
+     "Albanian Sniper",
+     "ChinaGhebber"
+    ]
+   },
+   {
+    "franchigia": "Acqua Brillante",
+    "nonUniti": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ]
+   },
+   {
+    "franchigia": "Albanian Sniper",
+    "nonUniti": [
+     "Shanga Ghebber"
+    ]
+   },
+   {
+    "franchigia": "Bancomat",
+    "nonUniti": [
+     "Duilio"
+    ]
+   },
+   {
+    "franchigia": "Baroque Works",
+    "nonUniti": [
+     "Grande Fratello",
+     "New Team",
+     "New Day",
+     "Mappet",
+     "Dick Dastardly"
+    ]
+   },
+   {
+    "franchigia": "ChinaGhebber",
+    "nonUniti": [
+     "I Cugini"
+    ]
+   },
+   {
+    "franchigia": "Justice League Unlimited",
+    "nonUniti": [
+     "Boomerang"
+    ]
    }
   ]
  },

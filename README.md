@@ -143,3 +143,29 @@ Scelte che vale la pena conoscere:
 `seasons/` è in `.gitignore`: per impostazione predefinita i backup non finiscono nel
 repository, che resta leggero. Se preferisci conservarli assieme al sito, togli quella
 riga dal `.gitignore`.
+
+## Ricostruzione delle franchigie
+
+`tools/continuita.mjs` ricostruisce la storia delle squadre dai **presidenti**, stagione
+per stagione, senza euristiche sui nomi. Fonti: le classifiche di campionato dei backup
+(2015/16 →) e l'albo d'oro interno agli export vecchi, che per il 2009-2014 riporta la
+classifica completa con i presidenti — manca solo il 2011.
+
+Tre regole, applicate in quest'ordine:
+
+1. **Stesso nome** nella stagione precedente. Ha la precedenza assoluta: senza questa, una
+   squadra che cambia nome può rubare la continuità a quella che il nome l'ha tenuto.
+2. **Presidenti in comune**: la squadra ha cambiato nome ma è la stessa gente. Gli
+   abbinamenti più forti (più presidenti condivisi) vengono assegnati per primi.
+3. **Passaggio di mano**: se in una stagione esattamente una squadra sparisce e una compare,
+   in una lega a numero chiuso la nuova ha preso il posto della vecchia. È l'unico
+   abbinamento possibile, non una congettura. Con più di un posto cambiato nella stessa
+   stagione non si indovina: restano un'uscita e un ingresso separati.
+
+Risultato: 10 franchigie, tutte presenti dal 2009 al 2024/25, 17 cambi di nome e 3 passaggi
+di mano (Inchinatevi allo Shogun → Acqua Brillante nel 2015/16, Dick Dastardly → Baroque
+Works nel 2020/21, Real Colizzati → Hellfire F.C. nel 2022/23).
+
+La ricostruzione è mostrata nella pagina Franchigie ed è un **fatto derivato dai dati**;
+`franchigie.json` resta l'ultima parola per palmarès e all-time, perché l'identità di una
+squadra è anche una convenzione della lega. Dove le due non concordano, il build lo scrive.
