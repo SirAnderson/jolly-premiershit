@@ -333,6 +333,24 @@ thead th {
   white-space: nowrap;
 }
 thead th:first-child, thead th.l { text-align: left; }
+
+/* riga di raggruppamento: separa blocchi di metriche omogenee */
+thead tr.grouprow th {
+  position: static;
+  padding: 0.3rem 0.5rem 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  background: var(--surface-3);
+  border-bottom: 0;
+  text-align: left;
+}
+thead tr.grouprow th.g {
+  color: var(--brand);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
 thead th.sortable { cursor: pointer; user-select: none; }
 thead th.sortable:hover { color: var(--ink); }
 thead th[aria-sort]:not([aria-sort="none"]) { color: var(--brand); }

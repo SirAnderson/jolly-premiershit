@@ -1,5 +1,5 @@
 {
- "generato": "2026-08-04T13:59:10.094Z",
+ "generato": "2026-08-04T14:26:37.159Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
   {
@@ -258,6 +258,65 @@
      "tipo": "coppa"
     }
    ]
+  },
+  {
+   "id": "2016-17",
+   "lega": "Premiershit",
+   "stagione": 8,
+   "anno": "2016/17",
+   "cartella": "js_2016-17_8_fcm",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Acqua Brillante",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Acqua Brillante",
+     "allenatore": "Maggio, Martins e Ciba",
+     "dettaglio": "75 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Acqua Brillante",
+     "allenatore": "Maggio, Martins e Ciba",
+     "dettaglio": "Acqua Brillante 2-1 Bancomat",
+     "tipo": "coppa"
+    }
+   ]
+  },
+  {
+   "id": "2015-16",
+   "lega": "Premiershit",
+   "stagione": 7,
+   "anno": "2015/16",
+   "cartella": "js_2015-16_7_fcm",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Real Colizzati",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Real Colizzati",
+     "allenatore": "Ajo e Delle",
+     "dettaglio": "79 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Real Colizzati",
+     "allenatore": "Ajo e Delle",
+     "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Los Pollos Chiarenzanos",
+     "allenatore": "Jurgen, Alle E Oddi",
+     "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos",
+     "tipo": "coppa"
+    }
+   ]
   }
  ],
  "allTime": [
@@ -319,19 +378,19 @@
    "nome": "Piazza Affari",
    "allenatore": "Bob e Pedar",
    "exNomi": [],
-   "stagioni": 8,
-   "pt": 457,
-   "g": 288,
-   "v": 135,
-   "n": 52,
-   "p": 101,
-   "gf": 544,
-   "gs": 465,
-   "totFp": 21014.5,
+   "stagioni": 10,
+   "pt": 543,
+   "g": 360,
+   "v": 159,
+   "n": 66,
+   "p": 135,
+   "gf": 638,
+   "gs": 590,
+   "totFp": 26040,
    "titoli": 2,
    "coppe": 1,
    "podi": 5,
-   "ultimi": 0,
+   "ultimi": 1,
    "posizioni": [
     {
      "stagione": 16,
@@ -380,29 +439,41 @@
      "anno": "2017/18",
      "pos": 4,
      "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 10,
+     "nome": "Piazza Affari"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 5,
+     "nome": "Piazza Affari"
     }
    ],
-   "dr": 79,
-   "mediaPt": 1.59,
-   "mediaFp": 72.967,
-   "posMedia": 3.38
+   "dr": 48,
+   "mediaPt": 1.51,
+   "mediaFp": 72.333,
+   "posMedia": 4.2
   },
   {
    "nome": "Bancomat",
-   "allenatore": "Gaul Fede e Pietro",
+   "allenatore": "Gaul, Peter e Fede",
    "exNomi": [],
-   "stagioni": 8,
-   "pt": 419,
-   "g": 288,
-   "v": 119,
-   "n": 62,
-   "p": 107,
-   "gf": 517,
-   "gs": 485,
-   "totFp": 20857,
+   "stagioni": 10,
+   "pt": 542,
+   "g": 360,
+   "v": 158,
+   "n": 68,
+   "p": 134,
+   "gf": 673,
+   "gs": 597,
+   "totFp": 26182,
    "titoli": 1,
    "coppe": 1,
-   "podi": 3,
+   "podi": 5,
    "ultimi": 0,
    "posizioni": [
     {
@@ -452,26 +523,261 @@
      "anno": "2017/18",
      "pos": 2,
      "nome": "Bancomat"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 2,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 2,
+     "nome": "Bancomat"
     }
    ],
-   "dr": 32,
-   "mediaPt": 1.45,
-   "mediaFp": 72.42,
-   "posMedia": 4.88
+   "dr": 76,
+   "mediaPt": 1.51,
+   "mediaFp": 72.728,
+   "posMedia": 4.3
+  },
+  {
+   "nome": "Hellfire F.C.",
+   "allenatore": "Ajo e Delle",
+   "exNomi": [
+    "Real Colizzati"
+   ],
+   "stagioni": 10,
+   "pt": 537,
+   "g": 360,
+   "v": 157,
+   "n": 66,
+   "p": 137,
+   "gf": 639,
+   "gs": 567,
+   "totFp": 25988,
+   "titoli": 1,
+   "coppe": 1,
+   "podi": 4,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 4,
+     "nome": "Hellfire F.C."
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 8,
+     "nome": "Hellfire F.C."
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 3,
+     "nome": "Hellfire F.C."
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 5,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 8,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 2,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 9,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 7,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 3,
+     "nome": "Real Colizzati"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 1,
+     "nome": "Real Colizzati"
+    }
+   ],
+   "dr": 72,
+   "mediaPt": 1.49,
+   "mediaFp": 72.189,
+   "posMedia": 5
+  },
+  {
+   "nome": "Acqua Brillante",
+   "allenatore": "Maggio e Martins",
+   "exNomi": [],
+   "stagioni": 10,
+   "pt": 528,
+   "g": 360,
+   "v": 154,
+   "n": 66,
+   "p": 140,
+   "gf": 626,
+   "gs": 587,
+   "totFp": 25938.5,
+   "titoli": 1,
+   "coppe": 1,
+   "podi": 3,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 4,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 1,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 9,
+     "nome": "Acqua Brillante"
+    }
+   ],
+   "dr": 39,
+   "mediaPt": 1.47,
+   "mediaFp": 72.051,
+   "posMedia": 5.1
+  },
+  {
+   "nome": "Mappet",
+   "allenatore": "Manuel, Gugo e Pierini",
+   "exNomi": [
+    "New Day",
+    "New Team"
+   ],
+   "stagioni": 4,
+   "pt": 202,
+   "g": 144,
+   "v": 59,
+   "n": 25,
+   "p": 60,
+   "gf": 230,
+   "gs": 247,
+   "totFp": 10291,
+   "titoli": 0,
+   "coppe": 0,
+   "podi": 1,
+   "ultimi": 1,
+   "posizioni": [
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 10,
+     "nome": "Mappet"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 5,
+     "nome": "New Day"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 4,
+     "nome": "New Day"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 3,
+     "nome": "New Team"
+    }
+   ],
+   "dr": -17,
+   "mediaPt": 1.4,
+   "mediaFp": 71.465,
+   "posMedia": 5.5
   },
   {
    "nome": "Top Team",
-   "allenatore": "Ricky",
-   "exNomi": [],
-   "stagioni": 8,
-   "pt": 412,
-   "g": 288,
-   "v": 117,
-   "n": 61,
-   "p": 110,
-   "gf": 462,
-   "gs": 454,
-   "totFp": 20610,
+   "allenatore": "Ricky e Ciba",
+   "exNomi": [
+    "RC Auto"
+   ],
+   "stagioni": 10,
+   "pt": 502,
+   "g": 360,
+   "v": 143,
+   "n": 73,
+   "p": 144,
+   "gf": 580,
+   "gs": 584,
+   "totFp": 25766,
    "titoli": 1,
    "coppe": 1,
    "podi": 1,
@@ -524,30 +830,42 @@
      "anno": "2017/18",
      "pos": 8,
      "nome": "Top Team"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 9,
+     "nome": "Top Team"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 4,
+     "nome": "RC Auto"
     }
    ],
-   "dr": 8,
-   "mediaPt": 1.43,
-   "mediaFp": 71.563,
-   "posMedia": 5.75
+   "dr": -4,
+   "mediaPt": 1.39,
+   "mediaFp": 71.572,
+   "posMedia": 5.9
   },
   {
    "nome": "Albanian Sniper",
-   "allenatore": "Oddi e Jurgen",
+   "allenatore": "Jurgen, Alle E Oddi",
    "exNomi": [
     "Los Pollos Chiarenzanos"
    ],
-   "stagioni": 8,
-   "pt": 412,
-   "g": 288,
-   "v": 117,
-   "n": 61,
-   "p": 110,
-   "gf": 489,
-   "gs": 475,
-   "totFp": 20711.5,
+   "stagioni": 10,
+   "pt": 501,
+   "g": 360,
+   "v": 143,
+   "n": 72,
+   "p": 145,
+   "gf": 600,
+   "gs": 595,
+   "totFp": 25846.5,
    "titoli": 0,
-   "coppe": 2,
+   "coppe": 3,
    "podi": 3,
    "ultimi": 0,
    "posizioni": [
@@ -598,126 +916,24 @@
      "anno": "2017/18",
      "pos": 9,
      "nome": "Los Pollos Chiarenzanos"
-    }
-   ],
-   "dr": 14,
-   "mediaPt": 1.43,
-   "mediaFp": 71.915,
-   "posMedia": 5.13
-  },
-  {
-   "nome": "Hellfire F.C.",
-   "allenatore": "Sir e Simo",
-   "exNomi": [],
-   "stagioni": 3,
-   "pt": 154,
-   "g": 108,
-   "v": 44,
-   "n": 22,
-   "p": 42,
-   "gf": 187,
-   "gs": 168,
-   "totFp": 7780,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 1,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 16,
-     "anno": "2024/25",
-     "pos": 4,
-     "nome": "Hellfire F.C."
     },
     {
-     "stagione": 15,
-     "anno": "2023/24",
+     "stagione": 8,
+     "anno": "2016/17",
      "pos": 8,
-     "nome": "Hellfire F.C."
+     "nome": "Los Pollos Chiarenzanos"
     },
     {
-     "stagione": 14,
-     "anno": "2022/23",
-     "pos": 3,
-     "nome": "Hellfire F.C."
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 8,
+     "nome": "Los Pollos Chiarenzanos"
     }
    ],
-   "dr": 19,
-   "mediaPt": 1.43,
-   "mediaFp": 72.037,
-   "posMedia": 5
-  },
-  {
-   "nome": "Acqua Brillante",
-   "allenatore": "Martins Maggio e Ciba",
-   "exNomi": [],
-   "stagioni": 8,
-   "pt": 408,
-   "g": 288,
-   "v": 118,
-   "n": 54,
-   "p": 116,
-   "gf": 497,
-   "gs": 474,
-   "totFp": 20727.5,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 2,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 16,
-     "anno": "2024/25",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 15,
-     "anno": "2023/24",
-     "pos": 3,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 14,
-     "anno": "2022/23",
-     "pos": 5,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 12,
-     "anno": "2021/22",
-     "pos": 4,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 12,
-     "anno": "2020/21",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 5,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 3,
-     "nome": "Acqua Brillante"
-    }
-   ],
-   "dr": 23,
-   "mediaPt": 1.42,
-   "mediaFp": 71.97,
-   "posMedia": 5.13
+   "dr": 5,
+   "mediaPt": 1.39,
+   "mediaFp": 71.796,
+   "posMedia": 5.7
   },
   {
    "nome": "Arro-Gandhi",
@@ -725,15 +941,15 @@
    "exNomi": [
     "The Animals"
    ],
-   "stagioni": 8,
-   "pt": 403,
-   "g": 288,
-   "v": 113,
-   "n": 64,
-   "p": 111,
-   "gf": 431,
-   "gs": 437,
-   "totFp": 20388,
+   "stagioni": 10,
+   "pt": 497,
+   "g": 360,
+   "v": 141,
+   "n": 74,
+   "p": 145,
+   "gf": 534,
+   "gs": 564,
+   "totFp": 25448.5,
    "titoli": 2,
    "coppe": 4,
    "podi": 4,
@@ -786,86 +1002,74 @@
      "anno": "2017/18",
      "pos": 10,
      "nome": "The Animals"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 6,
+     "nome": "The Animals"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 7,
+     "nome": "The Animals"
     }
    ],
-   "dr": -6,
-   "mediaPt": 1.4,
-   "mediaFp": 70.792,
-   "posMedia": 4.88
+   "dr": -30,
+   "mediaPt": 1.38,
+   "mediaFp": 70.69,
+   "posMedia": 5.2
   },
   {
-   "nome": "Real Colizzati",
-   "allenatore": "Ajo e Delle",
+   "nome": "Dick Dastardly",
+   "allenatore": "Gare Ciba e Gnappo",
    "exNomi": [],
-   "stagioni": 5,
-   "pt": 248,
-   "g": 180,
-   "v": 69,
-   "n": 41,
-   "p": 70,
-   "gf": 300,
-   "gs": 302,
-   "totFp": 12876,
+   "stagioni": 1,
+   "pt": 46,
+   "g": 36,
+   "v": 12,
+   "n": 10,
+   "p": 14,
+   "gf": 47,
+   "gs": 54,
+   "totFp": 2522.5,
    "titoli": 0,
    "coppe": 0,
-   "podi": 1,
+   "podi": 0,
    "ultimi": 0,
    "posizioni": [
     {
-     "stagione": 12,
-     "anno": "2021/22",
-     "pos": 5,
-     "nome": "Real Colizzati"
-    },
-    {
-     "stagione": 12,
-     "anno": "2020/21",
-     "pos": 8,
-     "nome": "Real Colizzati"
-    },
-    {
      "stagione": 11,
      "anno": "2019/20",
-     "pos": 2,
-     "nome": "Real Colizzati"
-    },
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 9,
-     "nome": "Real Colizzati"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 7,
-     "nome": "Real Colizzati"
+     "pos": 8,
+     "nome": "Dick Dastardly"
     }
    ],
-   "dr": -2,
-   "mediaPt": 1.38,
-   "mediaFp": 71.533,
-   "posMedia": 6.2
+   "dr": -7,
+   "mediaPt": 1.28,
+   "mediaFp": 70.069,
+   "posMedia": 8
   },
   {
    "nome": "ChinaGhebber",
-   "allenatore": "Gabri e Livro",
+   "allenatore": "Livro e Gabri",
    "exNomi": [
     "ChinaGabber"
    ],
-   "stagioni": 8,
-   "pt": 373,
-   "g": 288,
-   "v": 106,
-   "n": 55,
-   "p": 127,
-   "gf": 438,
-   "gs": 477,
-   "totFp": 20444,
+   "stagioni": 10,
+   "pt": 455,
+   "g": 360,
+   "v": 129,
+   "n": 68,
+   "p": 163,
+   "gf": 548,
+   "gs": 634,
+   "totFp": 25506.5,
    "titoli": 1,
    "coppe": 2,
    "podi": 1,
-   "ultimi": 0,
+   "ultimi": 1,
    "posizioni": [
     {
      "stagione": 16,
@@ -914,96 +1118,41 @@
      "anno": "2017/18",
      "pos": 1,
      "nome": "ChinaGabber"
-    }
-   ],
-   "dr": -39,
-   "mediaPt": 1.3,
-   "mediaFp": 70.986,
-   "posMedia": 6.5
-  },
-  {
-   "nome": "Dick Dastardly",
-   "allenatore": "Gare Ciba e Gnappo",
-   "exNomi": [],
-   "stagioni": 1,
-   "pt": 46,
-   "g": 36,
-   "v": 12,
-   "n": 10,
-   "p": 14,
-   "gf": 47,
-   "gs": 54,
-   "totFp": 2522.5,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 0,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 8,
-     "nome": "Dick Dastardly"
-    }
-   ],
-   "dr": -7,
-   "mediaPt": 1.28,
-   "mediaFp": 70.069,
-   "posMedia": 8
-  },
-  {
-   "nome": "Mappet",
-   "allenatore": "Pierini Alle e Gare",
-   "exNomi": [
-    "New Day"
-   ],
-   "stagioni": 2,
-   "pt": 91,
-   "g": 72,
-   "v": 26,
-   "n": 13,
-   "p": 33,
-   "gf": 95,
-   "gs": 123,
-   "totFp": 5043,
-   "titoli": 0,
-   "coppe": 0,
-   "podi": 0,
-   "ultimi": 1,
-   "posizioni": [
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 10,
-     "nome": "Mappet"
     },
     {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 5,
-     "nome": "New Day"
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 7,
+     "nome": "ChinaGabber"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 10,
+     "nome": "ChinaGabber"
     }
    ],
-   "dr": -28,
+   "dr": -86,
    "mediaPt": 1.26,
-   "mediaFp": 70.042,
-   "posMedia": 7.5
+   "mediaFp": 70.851,
+   "posMedia": 6.9
   },
   {
    "nome": "Justice League Unlimited",
-   "allenatore": "Mana e Manuel",
+   "allenatore": "Mana",
    "exNomi": [
-    "Hamana State Warriors"
+    "Hamana State Warriors",
+    "Hamana Club"
    ],
-   "stagioni": 8,
-   "pt": 305,
-   "g": 288,
-   "v": 81,
-   "n": 62,
-   "p": 145,
-   "gf": 382,
-   "gs": 514,
-   "totFp": 20223,
+   "stagioni": 10,
+   "pt": 402,
+   "g": 360,
+   "v": 109,
+   "n": 75,
+   "p": 176,
+   "gf": 493,
+   "gs": 628,
+   "totFp": 25305,
    "titoli": 0,
    "coppe": 0,
    "podi": 0,
@@ -1056,14 +1205,1158 @@
      "anno": "2017/18",
      "pos": 6,
      "nome": "Hamana State Warriors"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 5,
+     "nome": "Hamana Club"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 6,
+     "nome": "Hamana Club"
     }
    ],
-   "dr": -132,
-   "mediaPt": 1.06,
-   "mediaFp": 70.219,
-   "posMedia": 8.5
+   "dr": -135,
+   "mediaPt": 1.12,
+   "mediaFp": 70.292,
+   "posMedia": 7.9
   }
  ],
+ "palmares": {
+  "competizioni": [
+   "Campionato",
+   "Coppa Jolly",
+   "Supercoppa Jolly"
+  ],
+  "righe": [
+   {
+    "nome": "Arro-Gandhi",
+    "exNomi": [],
+    "per": {
+     "Supercoppa Jolly": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Arro-Gandhi",
+       "dettaglio": "Arro-Gandhi 7-5 Piazza Affari"
+      },
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Arro-Gandhi",
+       "dettaglio": "Baroque Works 0-3 Arro-Gandhi"
+      },
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Arro-Gandhi",
+       "dettaglio": "ChinaGhebber 0-1 Arro-Gandhi"
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Arro-Gandhi",
+       "dettaglio": "66 pt"
+      },
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "Arro-Gandhi",
+       "dettaglio": "65 pt"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Arro-Gandhi",
+       "dettaglio": "Arro-Gandhi 9-8 Hamana State Warriors"
+      }
+     ]
+    },
+    "totale": 6,
+    "stagioni": 10
+   },
+   {
+    "nome": "Baroque Works",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Baroque Works",
+       "dettaglio": "78 pt"
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 4-0 Bancomat"
+      },
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Baroque Works",
+       "dettaglio": "Top Team 0-1 Baroque Works"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 2-1 Arro-Gandhi"
+      },
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 2-0 Bancomat"
+      }
+     ]
+    },
+    "totale": 5,
+    "stagioni": 5
+   },
+   {
+    "nome": "Piazza Affari",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Piazza Affari",
+       "dettaglio": "67 pt"
+      },
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "Piazza Affari",
+       "dettaglio": "76 pt"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Piazza Affari",
+       "dettaglio": "Hamana State Warriors 1-2 Piazza Affari"
+      }
+     ]
+    },
+    "totale": 3,
+    "stagioni": 10
+   },
+   {
+    "nome": "ChinaGhebber",
+    "exNomi": [
+     "ChinaGabber"
+    ],
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "ChinaGhebber",
+       "dettaglio": "Acqua Brillante 6-7 ChinaGhebber"
+      },
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "ChinaGabber 3-1 Hamana State Warriors"
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "ChinaGabber",
+       "dettaglio": "63 pt"
+      }
+     ]
+    },
+    "totale": 3,
+    "stagioni": 10
+   },
+   {
+    "nome": "Albanian Sniper",
+    "exNomi": [
+     "Los Pollos Chiarenzanos"
+    ],
+    "per": {
+     "Supercoppa Jolly": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 5-6 Los Pollos Chiarenzanos"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Piazza Affari 1-2 Los Pollos Chiarenzanos"
+      },
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "Hamana Club 0-1 Los Pollos Chiarenzanos"
+      }
+     ]
+    },
+    "totale": 3,
+    "stagioni": 10
+   },
+   {
+    "nome": "Acqua Brillante",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Acqua Brillante",
+       "dettaglio": "75 pt"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Acqua Brillante",
+       "dettaglio": "Acqua Brillante 2-1 Bancomat"
+      }
+     ]
+    },
+    "totale": 2,
+    "stagioni": 10
+   },
+   {
+    "nome": "Bancomat",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Bancomat",
+       "dettaglio": "68 pt"
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "Bancomat",
+       "dettaglio": "Acqua Brillante 1-5 Bancomat"
+      }
+     ]
+    },
+    "totale": 2,
+    "stagioni": 10
+   },
+   {
+    "nome": "Hellfire F.C.",
+    "exNomi": [
+     "Real Colizzati"
+    ],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "79 pt"
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Real Colizzati",
+       "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
+      }
+     ]
+    },
+    "totale": 2,
+    "stagioni": 10
+   },
+   {
+    "nome": "Top Team",
+    "exNomi": [],
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Top Team",
+       "dettaglio": "ChinaGhebber 0-4 Top Team"
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Top Team",
+       "dettaglio": "72 pt"
+      }
+     ]
+    },
+    "totale": 2,
+    "stagioni": 10
+   },
+   {
+    "nome": "Dick Dastardly",
+    "exNomi": [],
+    "per": {},
+    "totale": 0,
+    "stagioni": 1
+   },
+   {
+    "nome": "Justice League Unlimited",
+    "exNomi": [
+     "Hamana State Warriors",
+     "Hamana Club"
+    ],
+    "per": {},
+    "totale": 0,
+    "stagioni": 10
+   },
+   {
+    "nome": "Mappet",
+    "exNomi": [
+     "New Day",
+     "New Team"
+    ],
+    "per": {},
+    "totale": 0,
+    "stagioni": 4
+   }
+  ]
+ },
+ "storico": {
+  "finoAl": 2014,
+  "vittorie": [
+   {
+    "squadra": "Seven Heaven",
+    "per": {
+     "Champions League": [
+      {
+       "anno": 2013,
+       "stagione": 5
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": 2012,
+       "stagione": 4
+      },
+      {
+       "anno": 2011,
+       "stagione": 3
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": 2008,
+       "stagione": 2
+      }
+     ]
+    },
+    "totale": 4
+   },
+   {
+    "squadra": "Piazza Affari",
+    "per": {
+     "Campionato": [
+      {
+       "anno": 2008,
+       "stagione": 1
+      },
+      {
+       "anno": 2007,
+       "stagione": 1
+      },
+      {
+       "anno": 2007,
+       "stagione": 2
+      }
+     ]
+    },
+    "totale": 3
+   },
+   {
+    "squadra": "Shanga Ghebber",
+    "per": {
+     "Campionato": [
+      {
+       "anno": 2014,
+       "stagione": 6
+      },
+      {
+       "anno": 2012,
+       "stagione": 4
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": 2009,
+       "stagione": 1
+      }
+     ]
+    },
+    "totale": 3
+   },
+   {
+    "squadra": "Animal Friends",
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": 2010,
+       "stagione": 2
+      }
+     ],
+     "Campionato": [
+      {
+       "anno": 2009,
+       "stagione": 1
+      }
+     ]
+    },
+    "totale": 2
+   },
+   {
+    "squadra": "L'Invincibile Armada",
+    "per": {
+     "Campionato": [
+      {
+       "anno": 2013,
+       "stagione": 5
+      },
+      {
+       "anno": 2005,
+       "stagione": 1
+      }
+     ]
+    },
+    "totale": 2
+   },
+   {
+    "squadra": "Boomerang",
+    "per": {
+     "Campionato": [
+      {
+       "anno": 2010,
+       "stagione": 2
+      }
+     ]
+    },
+    "totale": 1
+   },
+   {
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "per": {
+     "Coppa Jolly": [
+      {
+       "anno": 2013,
+       "stagione": 5
+      }
+     ]
+    },
+    "totale": 1
+   }
+  ],
+  "competizioni": [
+   "Campionato",
+   "Champions League",
+   "Coppa Jolly"
+  ],
+  "piazzamenti": [
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 1,
+    "allenatore": "Jurgen, Alle E Oddi",
+    "punti": 67,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Boomerang",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 2,
+    "allenatore": "Mana",
+    "punti": 66,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 3,
+    "allenatore": "Bob e Pedar",
+    "punti": 59,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 4,
+    "allenatore": "Ricky e Ciba",
+    "punti": 58,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "I Cugini",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 5,
+    "allenatore": "Livro e Gabri",
+    "punti": 51,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Grande Fratello",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 6,
+    "allenatore": "Manuel, Gugo e Pierini",
+    "punti": 50,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Duilio",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 7,
+    "allenatore": "Gaul e Peter",
+    "punti": 49,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 8,
+    "allenatore": "Ajo e Delle",
+    "punti": 46,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Animal Friends",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 9,
+    "allenatore": "Dag e Mascia",
+    "punti": 45,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2014,
+    "stagione": 6,
+    "posizione": 10,
+    "allenatore": "Christian e Boss",
+    "punti": 18,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 1,
+    "allenatore": "Ajo e Delle",
+    "punti": 71,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 2,
+    "allenatore": "Ricky e Pollo",
+    "punti": 59,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Boomerang",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 3,
+    "allenatore": "Mana",
+    "punti": 58,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Grande Fratello",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 4,
+    "allenatore": "Rasta",
+    "punti": 56,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "I Cugini",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 5,
+    "allenatore": "Livro e Gabri",
+    "punti": 54,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 6,
+    "allenatore": "Bob e Pedar",
+    "punti": 53,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 7,
+    "allenatore": "Jurgen e Alle",
+    "punti": 51,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Duilio",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 8,
+    "allenatore": "Gaul e Peter",
+    "punti": 39,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 9,
+    "allenatore": "Christian e Boss",
+    "punti": 34,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Animal Friends",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 10,
+    "allenatore": "Dag e Mascia",
+    "punti": 27,
+    "note": ""
+   },
+   {
+    "competizione": "Champions League",
+    "squadra": "Seven Heaven",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 1,
+    "allenatore": "Ricky e Pollo",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 1,
+    "allenatore": "Christian e Boss",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 2,
+    "allenatore": "Ajo e Delle",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Europa League",
+    "squadra": "I Cugini",
+    "anno": 2013,
+    "stagione": 5,
+    "posizione": 2,
+    "allenatore": "Livro e Gabri",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 1,
+    "allenatore": "Jurgen e Alle",
+    "punti": 60,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Animal Friends",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 2,
+    "allenatore": "Dag e Mascia",
+    "punti": 60,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 3,
+    "allenatore": "Ricky e Pollo",
+    "punti": 59,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "I Cugini",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 4,
+    "allenatore": "Livro e Gabri",
+    "punti": 57,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Duilio",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 5,
+    "allenatore": "Gaul e Peter",
+    "punti": 57,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 6,
+    "allenatore": "Bob e Pedar",
+    "punti": 47,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 7,
+    "allenatore": "Christian e Boss",
+    "punti": 45,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Grande Fratello",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 8,
+    "allenatore": "Giorgio e Fra",
+    "punti": 42,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 9,
+    "allenatore": "Ajo e Delle",
+    "punti": 40,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Boomerang",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 10,
+    "allenatore": "Meme",
+    "punti": 38,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Seven Heaven",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 1,
+    "allenatore": "Ricky e Pollo",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2012,
+    "stagione": 4,
+    "posizione": 2,
+    "allenatore": "Ajo e Delle",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Seven Heaven",
+    "anno": 2011,
+    "stagione": 3,
+    "posizione": 1,
+    "allenatore": "Ricky e Pollo",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Grande Fratello",
+    "anno": 2011,
+    "stagione": 3,
+    "posizione": 2,
+    "allenatore": "Giorgio e Fra",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Boomerang",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 1,
+    "allenatore": "Meme",
+    "punti": 71,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "I Cugini",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 2,
+    "allenatore": "Livro e Giorgio",
+    "punti": 69,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Animal Friends",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 3,
+    "allenatore": "Dag e Mascia",
+    "punti": 56,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 4,
+    "allenatore": "Bob e Pedar",
+    "punti": 56,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 5,
+    "allenatore": "Ricky e Pollo",
+    "punti": 56,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Duilio",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 6,
+    "allenatore": "Paio",
+    "punti": 48,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 7,
+    "allenatore": "Gabri, Jurgen e Alle",
+    "punti": 44,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 8,
+    "allenatore": "Christian e Boss",
+    "punti": 41,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Grande Fratello",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 9,
+    "allenatore": "Piero",
+    "punti": 31,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 10,
+    "allenatore": "Ajo e Delle",
+    "punti": 30,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Animal Friends",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 1,
+    "allenatore": "Dag e Mascia",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Shanga Ghebber",
+    "anno": 2010,
+    "stagione": 2,
+    "posizione": 2,
+    "allenatore": "Gabri, Jurgen e Alle",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Animal Friends",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 1,
+    "allenatore": "Dag e Mascia",
+    "punti": 69,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 2,
+    "allenatore": "Bob e Pedar",
+    "punti": 69,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Shanga Ghebber",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 3,
+    "allenatore": "Gabri, Jurgen e Alle",
+    "punti": 59,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Duilio",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 4,
+    "allenatore": "Duilio",
+    "punti": 56,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 5,
+    "allenatore": "Ajo e Delle",
+    "punti": 53,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Grande Fratello",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 6,
+    "allenatore": "Piero",
+    "punti": 52,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Inchinatevi allo Shogun Mitsokunimito",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 7,
+    "allenatore": "Christian e Boss",
+    "punti": 47,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Boomerang",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 8,
+    "allenatore": "Meme",
+    "punti": 42,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "I Cugini",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 9,
+    "allenatore": "Batu e Stefano",
+    "punti": 29,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 10,
+    "allenatore": "Ricky e Pollo",
+    "punti": 28,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Shanga Ghebber",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 1,
+    "allenatore": "Gabri, Jurgen e Alle",
+    "punti": 3,
+    "note": ""
+   },
+   {
+    "competizione": "Coppa Jolly",
+    "squadra": "Boomerang",
+    "anno": 2009,
+    "stagione": 1,
+    "posizione": 2,
+    "allenatore": "Meme",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2008,
+    "stagione": 1,
+    "posizione": 1,
+    "allenatore": "Pedar",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Seven Heaven",
+    "anno": 2008,
+    "stagione": 2,
+    "posizione": 1,
+    "allenatore": "Ricky",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2007,
+    "stagione": 1,
+    "posizione": 1,
+    "allenatore": "Bob",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "Piazza Affari",
+    "anno": 2007,
+    "stagione": 2,
+    "posizione": 1,
+    "allenatore": "Bob",
+    "punti": 0,
+    "note": ""
+   },
+   {
+    "competizione": "Campionato",
+    "squadra": "L'Invincibile Armada",
+    "anno": 2005,
+    "stagione": 1,
+    "posizione": 1,
+    "allenatore": "Ajo",
+    "punti": 0,
+    "note": ""
+   }
+  ]
+ },
  "franchigie": [
   {
    "franchigia": "ChinaGhebber",
@@ -1071,7 +2364,7 @@
     "ChinaGabber",
     "ChinaGhebber"
    ],
-   "motivo": "stesso allenatore (Gabri) e nome quasi identico"
+   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico"
   },
   {
    "franchigia": "Arro-Gandhi",
@@ -1079,7 +2372,7 @@
     "The Animals",
     "Arro-Gandhi"
    ],
-   "motivo": "stessi allenatori (Dag e Mascia)"
+   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia"
   },
   {
    "franchigia": "Albanian Sniper",
@@ -1087,23 +2380,41 @@
     "Los Pollos Chiarenzanos",
     "Albanian Sniper"
    ],
-   "motivo": "allenatore Jurgen in continuita'"
+   "motivo": "consecutive (fino al 2020/21 e dal 2021/22), allenatore Jurgen in continuita'"
   },
   {
    "franchigia": "Justice League Unlimited",
    "nomi": [
+    "Hamana Club",
     "Hamana State Warriors",
     "Justice League Unlimited"
    ],
-   "motivo": "allenatore Mana in continuita'"
+   "motivo": "tre nomi consecutivi (2015-17, 2017-24, 2024-), allenatore Mana in tutti"
+  },
+  {
+   "franchigia": "Top Team",
+   "nomi": [
+    "RC Auto",
+    "Top Team"
+   ],
+   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky in entrambe"
+  },
+  {
+   "franchigia": "Hellfire F.C.",
+   "nomi": [
+    "Real Colizzati",
+    "Hellfire F.C."
+   ],
+   "motivo": "indicato dagli allenatori della lega; consecutive (fino al 2021/22 e dal 2022/23), mai nella stessa stagione"
   },
   {
    "franchigia": "Mappet",
    "nomi": [
+    "New Team",
     "New Day",
     "Mappet"
    ],
-   "motivo": "stessi allenatori (Alle, Pierini, Gare)"
+   "motivo": "tre nomi consecutivi (2015/16, 2016-18, 2018/19), allenatore Pierini in tutti"
   }
  ]
 }

@@ -42,10 +42,15 @@ for (const dir of dirs) {
     console.error(`✗ ${path.basename(dir)}: ${err.message}`);
     continue;
   }
-  const idBase = s.id;
-  let id = idBase, n = 2;
-  while (index.some((x) => x.id === id)) id = `${idBase}-${n++}`;
-  s.id = id;
+  // Due cartelle diverse per la stessa annata (es. lo stesso backup estratto in
+  // due posti): ne teniamo una sola invece di generare un doppione silenzioso.
+  const gia = index.find((x) => x.id === s.id);
+  if (gia) {
+    problemi++;
+    console.log(`↷ ${path.basename(dir)}: annata ${s.anno} già caricata da ${gia.cartella}, cartella ignorata`);
+    continue;
+  }
+  const id = s.id;
 
   fs.writeFileSync(path.join(outDir, `${id}.json`), JSON.stringify(s));
 
@@ -88,8 +93,29 @@ if (fs.existsSync(fFile)) {
   try { franchigie = JSON.parse(fs.readFileSync(fFile, 'utf8')); }
   catch (e) { console.error(`⚠ franchigie.json non valido (${e.message}): ignorato`); }
 }
+// Validazione: due nomi possono essere la stessa franchigia solo se non hanno mai
+// giocato nella stessa stagione. Un'unione che non passa il controllo viene
+// scartata e segnalata, invece di falsare in silenzio palmares e all-time.
+const squadrePerStagione = index.map((s) => {
+  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  return { anno: s.anno, nomi: new Set(full.squadre.map((t) => t.nome)) };
+});
+const unioniValide = [];
+for (const u of franchigie.unioni ?? []) {
+  const nomi = u.nomi ?? [];
+  const scontri = squadrePerStagione
+    .filter((st) => nomi.filter((n) => st.nomi.has(n)).length > 1)
+    .map((st) => st.anno);
+  if (scontri.length) {
+    problemi++;
+    console.error(`⚠ unione scartata: ${nomi.join(' = ')} — compaiono insieme in ${scontri.join(', ')}`);
+    continue;
+  }
+  unioniValide.push(u);
+}
+
 const aliasMap = new Map();
-for (const u of franchigie.unioni ?? []) for (const n of u.nomi ?? []) aliasMap.set(n, u.franchigia);
+for (const u of unioniValide) for (const n of u.nomi ?? []) aliasMap.set(n, u.franchigia);
 const franchigiaDi = (nome) => aliasMap.get(nome) ?? nome;
 
 // Albo d'oro e classifica all-time aggregati su tutte le stagioni
@@ -121,8 +147,54 @@ for (const s of index) {
 }
 if (aliasMap.size) {
   console.log(`\nFranchigie unite (da franchigie.json): ` +
-    (franchigie.unioni ?? []).map((u) => u.nomi.join(' = ')).join(' · '));
+    unioniValide.map((u) => u.nomi.join(' = ')).join(' · '));
 }
+// Palmares: vittorie per franchigia e competizione, con gli anni di ogni titolo.
+const ordineComp = [];
+const palmares = new Map();
+for (const s of index) {
+  for (const a of s.albo ?? []) {
+    if (!ordineComp.includes(a.competizione)) ordineComp.push(a.competizione);
+    const k = franchigiaDi(a.vincitore);
+    const t = palmares.get(k) ?? { nome: k, exNomi: [], per: {}, totale: 0 };
+    if (a.vincitore !== k && !t.exNomi.includes(a.vincitore)) t.exNomi.push(a.vincitore);
+    (t.per[a.competizione] ??= []).push({ anno: s.anno, id: s.id, come: a.vincitore, dettaglio: a.dettaglio });
+    t.totale++;
+    palmares.set(k, t);
+  }
+}
+// Squadre senza titoli: compaiono comunque, a zero.
+for (const t of alltime.values()) {
+  if (!palmares.has(t.nome)) palmares.set(t.nome, { nome: t.nome, exNomi: t.exNomi, per: {}, totale: 0 });
+}
+const palmaresRows = [...palmares.values()]
+  .map((t) => ({ ...t, stagioni: alltime.get(t.nome)?.stagioni ?? null }))
+  .sort((a, b) => b.totale - a.totale ||
+    (b.per[ordineComp[0]]?.length ?? 0) - (a.per[ordineComp[0]]?.length ?? 0) ||
+    a.nome.localeCompare(b.nome, 'it'));
+
+// Albo storico: piazzamenti registrati nei backup per stagioni che non sono in
+// archivio (la lega esisteva prima). Nomi di squadra e competizioni sono quelli
+// dell'epoca, quindi restano separati dal palmares moderno: nessuna fusione.
+const annoMinArchivio = Math.min(...index.map((s) => annoInizio(s)).filter(Boolean));
+const storicoMap = new Map();
+for (const s of index) {
+  const full = JSON.parse(fs.readFileSync(path.join(outDir, `${s.id}.json`), 'utf8'));
+  for (const r of full.alboStorico ?? []) {
+    if (!r.anno || r.anno >= annoMinArchivio) continue; // evita sovrapposizioni con l'archivio
+    storicoMap.set(`${r.anno}|${r.stagione}|${r.competizione}|${r.posizione}|${r.squadra}`, r);
+  }
+}
+const storico = [...storicoMap.values()].sort((a, b) => b.anno - a.anno || a.competizione.localeCompare(b.competizione) || a.posizione - b.posizione);
+const storicoVittorie = new Map();
+for (const r of storico.filter((x) => x.posizione === 1)) {
+  const t = storicoVittorie.get(r.squadra) ?? { squadra: r.squadra, per: {}, totale: 0 };
+  // Nei primi anni si giocavano due stagioni per anno solare: va indicata.
+  (t.per[r.competizione] ??= []).push({ anno: r.anno, stagione: r.stagione });
+  t.totale++;
+  storicoVittorie.set(r.squadra, t);
+}
+
 const allTimeRows = [...alltime.values()].map((t) => ({
   ...t,
   dr: t.gf - t.gs,
@@ -138,7 +210,14 @@ fs.writeFileSync(
     lega: index[0]?.lega ?? 'Lega',
     stagioni: index,
     allTime: allTimeRows,
-    franchigie: (franchigie.unioni ?? []).map((u) => ({ franchigia: u.franchigia, nomi: u.nomi, motivo: u.motivo ?? '' })),
+    palmares: { competizioni: ordineComp, righe: palmaresRows },
+    storico: {
+      finoAl: annoMinArchivio ? annoMinArchivio - 1 : null,
+      vittorie: [...storicoVittorie.values()].sort((a, b) => b.totale - a.totale || a.squadra.localeCompare(b.squadra, 'it')),
+      competizioni: [...new Set(storico.filter((r) => r.posizione === 1).map((r) => r.competizione))].sort(),
+      piazzamenti: storico,
+    },
+    franchigie: unioniValide.map((u) => ({ franchigia: u.franchigia, nomi: u.nomi, motivo: u.motivo ?? '' })),
   }, null, 1),
 );
 

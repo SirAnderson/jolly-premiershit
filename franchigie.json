@@ -1,40 +1,50 @@
 {
- "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per l'albo d'oro e la classifica all-time: le pagine di stagione mostrano sempre il nome originale. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Modifica liberamente e rilancia 'node tools/build.mjs'.",
+ "_nota": "Unione dei nomi che nelle varie stagioni indicano la stessa franchigia. Usata SOLO per albo d'oro, palmares e classifica all-time: le pagine di stagione mostrano sempre il nome dell'epoca. 'franchigia' e' il nome visualizzato (di norma il piu' recente). Il builder rifiuta un'unione se i nomi coinvolti compaiono nella stessa stagione. Modifica e rilancia 'node tools/build.mjs'.",
  "unioni": [
   {
    "franchigia": "ChinaGhebber",
    "nomi": ["ChinaGabber", "ChinaGhebber"],
-   "motivo": "stesso allenatore (Gabri) e nome quasi identico"
+   "motivo": "consecutive (fino al 2017/18 e dal 2018/19), allenatore Gabri, nome quasi identico"
   },
   {
    "franchigia": "Arro-Gandhi",
    "nomi": ["The Animals", "Arro-Gandhi"],
-   "motivo": "stessi allenatori (Dag e Mascia)"
+   "motivo": "consecutive (fino al 2018/19 e dal 2019/20), stessi allenatori Dag e Mascia"
   },
   {
    "franchigia": "Albanian Sniper",
    "nomi": ["Los Pollos Chiarenzanos", "Albanian Sniper"],
-   "motivo": "allenatore Jurgen in continuita'"
+   "motivo": "consecutive (fino al 2020/21 e dal 2021/22), allenatore Jurgen in continuita'"
   },
   {
    "franchigia": "Justice League Unlimited",
-   "nomi": ["Hamana State Warriors", "Justice League Unlimited"],
-   "motivo": "allenatore Mana in continuita'"
+   "nomi": ["Hamana Club", "Hamana State Warriors", "Justice League Unlimited"],
+   "motivo": "tre nomi consecutivi (2015-17, 2017-24, 2024-), allenatore Mana in tutti"
+  },
+  {
+   "franchigia": "Top Team",
+   "nomi": ["RC Auto", "Top Team"],
+   "motivo": "consecutive (2015/16 e dal 2016/17), allenatore Ricky in entrambe"
+  },
+  {
+   "franchigia": "Hellfire F.C.",
+   "nomi": ["Real Colizzati", "Hellfire F.C."],
+   "motivo": "indicato dagli allenatori della lega; consecutive (fino al 2021/22 e dal 2022/23), mai nella stessa stagione"
   },
   {
    "franchigia": "Mappet",
-   "nomi": ["New Day", "Mappet"],
-   "motivo": "stessi allenatori (Alle, Pierini, Gare)"
+   "nomi": ["New Team", "New Day", "Mappet"],
+   "motivo": "tre nomi consecutivi (2015/16, 2016-18, 2018/19), allenatore Pierini in tutti"
   }
  ],
  "candidatiIncerti": [
   {
-   "nomi": ["Dick Dastardly", "Baroque Works"],
-   "motivo": "si succedono nello stesso slot ma gli allenatori non coincidono (Gare/Ciba/Gnappo vs Teppenny): NON uniti"
+   "nomi": ["New Day", "Acqua Brillante"],
+   "motivo": "NON unibili: coesistono nel 2016/17 e 2017/18 (e Mappet con Acqua Brillante nel 2018/19, New Team nel 2015/16). Pierini passa ad Acqua Brillante come co-allenatore dal 2019/20, ma si tratta di un allenatore che cambia squadra, non della stessa franchigia."
   },
   {
-   "nomi": ["Real Colizzati", "Hellfire F.C."],
-   "motivo": "si succedono nello stesso slot ma allenatori diversi (Ajo/Delle vs Sir/Simo): NON uniti"
+   "nomi": ["Dick Dastardly", "Baroque Works"],
+   "motivo": "consecutive (2019/20 e dal 2020/21) e mai insieme, ma allenatori diversi (Gare, Ciba e Gnappo contro Teppenny): NON unite in assenza di conferma."
   }
  ]
 }

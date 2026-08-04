@@ -40,6 +40,10 @@ su tutte le celle numeriche, così le colonne restano allineate.
 - **Ordinamento**: per tabella, non per vista (`data-table` + `data-sort`), così due
   tabelle nella stessa pagina non si ordinano insieme. Accessibile da tastiera con
   `aria-sort`.
+- **Intestazioni raggruppate**: le colonne possono dichiarare un `group`, che genera una
+  riga di intestazione con `colspan`. Serve a separare metriche omonime ma diverse —
+  "Fantapunti · col modificatore" contro "Punti · senza modificatore" — senza allungare i
+  titoli di colonna. La riga di gruppo non è sticky, quella dei titoli sì.
 - **Stato nell'URL**: competizione, girone, giornata, squadra e ricerca vivono nell'hash,
   quindi ogni vista è un link condivisibile. Dopo il re-render `route()` ripristina focus
   e cursore del campo di ricerca.

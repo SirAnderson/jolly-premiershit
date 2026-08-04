@@ -56,7 +56,36 @@ I file di backup sono sorgenti JavaScript con costruttori a posizione fissa
 (`xg153`, `xa21`, `xc60`). Il parser non esegue quel codice: estrae le chiamate con un
 tokenizer che rispetta stringhe e parentesi, poi risolve le etichette.
 
+Esistono due generazioni di export: **`fms`** (recenti) e **`fcm`** (fino al 2016/17).
+Cambiano i nomi dei file, non i costruttori. Gli export `fcm` includono anche i file
+`*Funzioni.js`, che **dichiarano le firme** dei costruttori: la mappatura dei campi non è
+dedotta, è quella scritta là dentro. Per esempio:
+
+```
+C(ID, IDGirone, IDCompetizione, Pos, Nome, Presidente, Punti, PCV, PCN, PCP, PFV, PFN, PFP,
+  RCF, RCS, RFF, RFS, MI, PMed, PMin, PMax, PDevSt, PAvv, PTot,
+  TMed, TMin, TMax, TDevSt, TAvv, TTot, bm)
+```
+
 Scelte che vale la pena conoscere:
+
+- **Punti o fantapunti.** Ogni blocco di medie e totali esiste in due versioni: `P…`
+  (parziale, punteggio **normale**, senza modificatore) e `T…` (totale, **fanta**, col
+  modificatore). Il sito le tiene sempre distinte e sono i fantapunti a generare i gol.
+- **MI è la media inglese** (`punti − 2 × partite`), non una penalizzazione: verificato su
+  tutte le squadre del 2016/17. La penalizzazione o bonus in punti è `bm`, l'ultimo campo,
+  che la classifica FMS intesta "B/M".
+- **Virgola decimale.** Negli export `fcm` le statistiche dei giocatori usano la virgola
+  (`5,848`) dentro stringhe separate da `%`: va normalizzata, altrimenti tutte le medie
+  diventano vuote.
+- **Quale query leggere.** Le statistiche per giocatore stanno nella query "Tutti i dati",
+  che è `QueryQ1` negli export recenti e `QueryQ43` in quelli vecchi (dove `Q1` è la
+  classifica cannonieri). Il parser la individua dal nome dichiarato in `QueryDati.js`, con
+  ripiego sulla query con l'intestazione più ricca.
+- **Competizioni inter-lega escluse.** Champions League, Europa League, Supercoppa Europea
+  e Coppa Intercontinentale del 2015/16 si giocavano contro un'altra lega, i cui dati
+  stanno in backup separati: vengono escluse. Il riconoscimento è automatico (compaiono
+  squadre marcate con la lega d'origine, es. `Splinter Team {ZIBELLIGA}`).
 
 - **Classifiche.** Fa fede `fmsClassificaDati.js`, perché include penalizzazioni e
   l'ordine ufficiale dei criteri di parità. In parallelo la classifica viene **ricalcolata
@@ -75,8 +104,17 @@ Scelte che vale la pena conoscere:
   calci di rigore, quindi può non rispecchiare i fantapunti (es. una finale 9-8 con 74
   contro 72,5). È indicato in una nota nel calendario.
 - **Squadre che cambiano nome.** Le pagine di stagione mostrano sempre il nome dell'epoca.
-  Per l'albo d'oro e l'all-time i nomi vengono uniti secondo `franchigie.json`, che è
-  esplicito e modificabile: contiene anche i casi **non** uniti e il perché.
+  Per palmarès, albo d'oro e all-time i nomi vengono uniti secondo `franchigie.json`, che è
+  esplicito e modificabile: contiene anche i casi **non** uniti e il perché. Il builder
+  **valida** ogni unione: se due nomi uniti compaiono nella stessa stagione, l'unione viene
+  scartata con un avviso, perché due squadre in campo insieme non possono essere la stessa.
+  È così che si è scoperto che New Day non è Acqua Brillante: coesistono nel 2016/17 e
+  2017/18 (l'allenatore Pierini passa ad Acqua Brillante nel 2019/20, ma è un allenatore
+  che cambia squadra, non una franchigia che continua).
+- **Palmarès storico.** Gli export `fcm` contengono un albo d'oro interno con i
+  piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Viene
+  mostrato in fondo alla pagina Palmarès, con i nomi di squadre e competizioni dell'epoca e
+  **senza** fusioni con quelli di oggi: le due tabelle non si sommano.
 - **Numero di stagione.** Nei backup 2020/21 e 2021/22 il campo `stagione` vale 12 in
   entrambi (errore nell'export originale). Ordinamenti e identificatori usano l'annata,
   che è univoca.

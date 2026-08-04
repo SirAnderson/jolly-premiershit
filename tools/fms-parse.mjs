@@ -97,13 +97,21 @@ export function extractVars(text) {
 const RUOLI = { 1: 'P', 2: 'D', 3: 'C', 4: 'A' };
 export const RUOLO_NOME = { P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti' };
 
-/** Trova ricorsivamente le cartelle-stagione (quelle che contengono fmsLegaDati.js). */
+/**
+ * Prefissi dei file di backup: `fms` (FantaMaster Suite, stagioni recenti) e
+ * `fcm` (export piu' vecchi). Cambia solo il nome dei file: i costruttori sono
+ * gli stessi, verificati sulle firme dichiarate nei file *Funzioni.js.
+ */
+const PREFISSI = ['fms', 'fcm'];
+const RE_LEGA = new RegExp(`^(${PREFISSI.join('|')})legadati\\.js$`);
+
+/** Trova ricorsivamente le cartelle-stagione (quelle col file ...LegaDati.js). */
 export function findSeasonDirs(roots, maxDepth = 3) {
   const found = new Set();
   const walk = (dir, depth) => {
     let entries;
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
-    if (entries.some((e) => e.isFile() && e.name.toLowerCase() === 'fmslegadati.js')) {
+    if (entries.some((e) => e.isFile() && RE_LEGA.test(e.name.toLowerCase()))) {
       found.add(path.resolve(dir));
       return; // una cartella-stagione non contiene altre stagioni
     }
@@ -130,8 +138,15 @@ function loadSeasonFiles(dir) {
   return { files, labels };
 }
 
-const pick = (files, base) =>
-  files[Object.keys(files).find((k) => k.toLowerCase() === base.toLowerCase()) ?? ''] ?? '';
+/** Prende un file logico ("ClassificaDati.js") provando i prefissi noti. */
+const pick = (files, base) => {
+  const nomi = Object.keys(files);
+  for (const p of [...PREFISSI.map((p) => p + base), base]) {
+    const k = nomi.find((n) => n.toLowerCase() === p.toLowerCase());
+    if (k) return files[k];
+  }
+  return '';
+};
 
 const pickAll = (files, re) =>
   Object.keys(files).filter((k) => re.test(k)).sort((a, b) => {
@@ -172,9 +187,12 @@ function computeStandings(matches, teamsById) {
     totFp: 0, totFpBase: 0, totSub: 0, maxFp: null, minFp: null,
     cleanSheet: 0, forma: [], migliore: null, peggiore: null,
   });
+  // Chiave sul nome, non sull'id: gli id squadra sono locali alla lega e in un
+  // girone possono comparire due squadre diverse con lo stesso id.
   const get = (id, nome) => {
-    if (!T.has(id)) T.set(id, blank(id, nome || teamsById.get(id)?.nome || String(id)));
-    return T.get(id);
+    const k = nome || teamsById.get(id)?.nome || String(id);
+    if (!T.has(k)) T.set(k, blank(id, k));
+    return T.get(k);
   };
   for (const m of matches) {
     if (!m.giocata || m.riposo) continue;
@@ -248,18 +266,18 @@ function computeAndamento(matches) {
 export function parseSeason(dir) {
   const warnings = [];
   const { files, labels } = loadSeasonFiles(dir);
-  const lega = extractVars(pick(files, 'fmsLegaDati.js'));
+  const lega = extractVars(pick(files, 'LegaDati.js'));
   if (!lega.stagione && !lega.anno) warnings.push('fmsLegaDati.js: stagione/anno non trovati');
 
   // --- squadre -------------------------------------------------------------
-  const squadre = extractCalls(pick(files, 'fmsFantasquadreDati.js'), 'F', labels).map((f) => ({
+  const squadre = extractCalls(pick(files, 'FantasquadreDati.js'), 'F', labels).map((f) => ({
     id: Number(f[0]), nome: String(f[1]), allenatore: String(f[2] ?? ''),
     crediti: typeof f[8] === 'number' ? f[8] : null,
   }));
   const teamsById = new Map(squadre.map((s) => [s.id, s]));
 
   // --- competizioni e gironi ----------------------------------------------
-  const compSrc = pick(files, 'fmsCompetizioniDati.js');
+  const compSrc = pick(files, 'CompetizioniDati.js');
   const competizioni = extractCalls(compSrc, 'Competizione', labels).map((f) => ({ id: Number(f[0]), nome: String(f[1]) }));
   const gironi = extractCalls(compSrc, 'Girone', labels).map((f) => ({
     id: Number(f[0]), compId: Number(f[1]), nome: String(f[3] ?? ''),
@@ -268,7 +286,7 @@ export function parseSeason(dir) {
   const compById = new Map(competizioni.map((c) => [c.id, c]));
 
   // --- calendario / incontri ----------------------------------------------
-  const rawInc = extractCalls(pick(files, 'fmsCalendarioDati.js'), 'I', labels);
+  const rawInc = extractCalls(pick(files, 'CalendarioDati.js'), 'I', labels);
   let matches = rawInc.map((f) => {
     const arity = f.length;
     const casaId = Number(f[11]) || 0, ospiteId = Number(f[12]) || 0;
@@ -279,6 +297,10 @@ export function parseSeason(dir) {
     const fpModCasa = arity > 22 ? Number(f[21]) : null;
     const fpModOspite = arity > 22 ? Number(f[22]) : null;
     const riposo = ospiteId === 0 || casaId === 0 || ospite === '0' || casa === '0' || ospite === '' || casa === '';
+    // Il campo 3 è `Giocato` secondo la firma di I(): usato quando è un flag 0/1,
+    // altrimenti si ricade sull'euristica (nessun gol e nessun fantapunto).
+    const flag = Number(f[3]);
+    const giocatoFlag = flag === 0 || flag === 1 ? flag === 1 : null;
     return {
       id: Number(f[0]), compId: Number(f[6]), comp: String(f[7] ?? ''),
       gironeId: Number(f[8]), girone: String(f[9] ?? ''),
@@ -286,7 +308,7 @@ export function parseSeason(dir) {
       casaId, ospiteId, casa, ospite, golCasa, golOspite,
       fpCasa: fpBaseCasa, fpOspite: fpBaseOspite, fpModCasa, fpModOspite,
       riposo,
-      giocata: !riposo && !(golCasa === 0 && golOspite === 0 && !fpBaseCasa && !fpModCasa),
+      giocata: !riposo && (giocatoFlag ?? !(golCasa === 0 && golOspite === 0 && !fpBaseCasa && !fpModCasa)),
     };
   });
   const pairKind = detectOfficialPair(matches);
@@ -302,10 +324,16 @@ export function parseSeason(dir) {
   }
 
   // --- classifiche ufficiali (file) + ricalcolo di verifica ----------------
-  const rawCla = extractCalls(pick(files, 'fmsClassificaDati.js'), 'C', labels);
+  // Firma dichiarata in <prefisso>ClassificaFunzioni.js degli export vecchi:
+  // C(ID, IDGirone, IDCompetizione, Pos, Nome, Presidente, Punti, PCV, PCN, PCP,
+  //   PFV, PFN, PFP, RCF, RCS, RFF, RFS, MI, PMed, PMin, PMax, PDevSt, PAvv, PTot,
+  //   TMed, TMin, TMax, TDevSt, TAvv, TTot, bm)
+  // MI = media inglese (punti − 2 × partite), non una penalizzazione: la
+  // penalizzazione/bonus è `bm`, l'ultimo campo (intestazione "B/M").
+  const rawCla = extractCalls(pick(files, 'ClassificaDati.js'), 'C', labels);
   const twoBlocks = rawCla.length > 0 && rawCla[0].length >= 31;
   const mapOfficial = (f) => {
-    const base = twoBlocks ? 18 : 18;
+    const base = 18;
     const off = twoBlocks ? 24 : 18; // blocco col modificatore quando presente
     const num = (i) => (typeof f[i] === 'number' ? f[i] : null);
     const vc = num(7) ?? 0, nc = num(8) ?? 0, pc = num(9) ?? 0;
@@ -317,24 +345,43 @@ export function parseSeason(dir) {
       vc, nc, pc, vf, nf, pf,
       v: vc + vf, n: nc + nf, p: pc + pf, g: vc + nc + pc + vf + nf + pf,
       gfc, gsc, gff, gsf, gf: gfc + gff, gs: gsc + gsf, dr: gfc + gff - gsc - gsf,
-      pen: num(17) ?? 0,
+      pen: num(f.length - 1) ?? 0,
       mediaFp: num(off) ?? 0, minFp: num(off + 1), maxFp: num(off + 2),
-      mediaSub: num(off + 4) ?? 0, totFp: num(off + 5) ?? 0,
+      devSt: num(off + 3) || null, mediaSub: num(off + 4) ?? 0, totFp: num(off + 5) ?? 0,
       mediaFpBase: num(base) ?? 0, totFpBase: num(base + 5) ?? 0,
     };
   };
   const official = rawCla.map(mapOfficial);
   if (rawCla.length && !twoBlocks) warnings.push(`fmsClassificaDati.js: arità ${rawCla[0].length} (atteso 31) — statistiche mappate sul blocco singolo`);
 
+  // Competizioni inter-lega (Champions/Europa League e simili contro altre leghe):
+  // i dati delle squadre avversarie stanno in un backup separato, quindi le
+  // escludiamo. Riconoscibili perche' vi compaiono squadre marcate con la lega
+  // di provenienza fra graffe, es. "Splinter Team {ZIBELLIGA}".
+  const compEsterne = new Set(
+    matches.filter((m) => /\{[^}]+\}/.test(m.casa) || /\{[^}]+\}/.test(m.ospite)).map((m) => m.compId),
+  );
+  const competizioniEscluse = [...new Set(matches.filter((m) => compEsterne.has(m.compId)).map((m) => m.comp))];
+  // I gironi vanno raccolti prima di filtrare gli incontri: in alcuni export
+  // arrGironi e' vuoto e l'unica fonte e' il calendario.
+  const gironiEsterni = new Set([
+    ...gironi.filter((g) => compEsterne.has(g.compId)).map((g) => g.id),
+    ...matches.filter((m) => compEsterne.has(m.compId)).map((m) => m.gironeId),
+  ]);
+  if (compEsterne.size) {
+    matches = matches.filter((m) => !compEsterne.has(m.compId));
+    warnings.push(`competizioni inter-lega escluse: ${competizioniEscluse.join(', ')}`);
+  }
+
   const classifiche = [];
   const gruppiGirone = [...new Set([...official.map((r) => r.gironeId), ...matches.map((m) => m.gironeId)])]
-    .filter((g) => g > 0).sort((a, b) => a - b);
+    .filter((g) => g > 0 && !gironiEsterni.has(g)).sort((a, b) => a - b);
 
   for (const gid of gruppiGirone) {
     const g = gironeById.get(gid);
     const inc = matches.filter((m) => m.gironeId === gid);
     const computed = computeStandings(inc, teamsById);
-    const byId = new Map(computed.map((c) => [c.squadraId, c]));
+    const byId = new Map(computed.map((c) => [c.nome, c]));
     let righe = official.filter((r) => r.gironeId === gid).sort((a, b) => a.pos - b.pos);
     let fonte = 'file';
     if (!righe.length) {
@@ -342,7 +389,7 @@ export function parseSeason(dir) {
       righe = computed.map((c, i) => ({ ...c, pos: i + 1, gironeId: gid, allenatore: teamsById.get(c.squadraId)?.allenatore ?? '' }));
     } else {
       for (const r of righe) {
-        const c = byId.get(r.squadraId);
+        const c = byId.get(r.nome);
         if (!c) continue;
         if (c.pt !== r.pt || c.gf !== r.gf || c.gs !== r.gs) {
           warnings.push(`girone ${gid} · ${r.nome}: file ${r.pt}pt ${r.gf}:${r.gs} vs ricalcolo ${c.pt}pt ${c.gf}:${c.gs}`);
@@ -363,9 +410,9 @@ export function parseSeason(dir) {
   }
 
   // --- rose ----------------------------------------------------------------
-  const statsGiocatori = parseQuery(pick(files, 'fmsQueryQ1.js'));
+  const statsGiocatori = parseQuery(pickQueryTuttiIDati(files, warnings));
   const statsByName = new Map(statsGiocatori.map((s) => [normName(s.nome), s]));
-  const roseRaw = extractCalls(pick(files, 'fmsFantasquadreDati.js'), 'R', labels);
+  const roseRaw = extractCalls(pick(files, 'FantasquadreDati.js'), 'R', labels);
   const rosePerSquadra = new Map(squadre.map((s) => [s.id, []]));
   for (const f of roseRaw) {
     const sqId = Number(f[0]);
@@ -404,7 +451,8 @@ export function parseSeason(dir) {
   }));
 
   // --- identità stagione ---------------------------------------------------
-  const anno = String(lega.anno ?? '').trim();
+  // Gli export vecchi scrivono "2015/2016", i recenti "2024/25": normalizziamo.
+  const anno = normAnno(lega.anno);
   const id = anno ? anno.replace(/\//g, '-') : `stagione-${lega.stagione ?? path.basename(dir)}`;
   const campionato = pickCampionato(classifiche);
 
@@ -417,7 +465,11 @@ export function parseSeason(dir) {
     aggiornamento: /^-?\d/.test(String(lega.aggiornamento ?? '')) && !String(lega.aggiornamento).includes('-0001')
       ? String(lega.aggiornamento) : null,
     fantapuntiUfficiali: pairKind === 'mod' ? 'con modificatore' : 'base',
-    squadre, competizioni, gironi, classifiche, rose,
+    competizioniEscluse,
+    squadre,
+    competizioni: competizioni.filter((c) => !compEsterne.has(c.id)),
+    gironi: gironi.filter((g) => !gironiEsterni.has(g.id)),
+    classifiche, rose,
     calendario: matches.map((m) => ({
       compId: m.compId, comp: m.comp, gironeId: m.gironeId, girone: m.girone,
       gio: m.gio, label: m.label,
@@ -431,13 +483,76 @@ export function parseSeason(dir) {
     campionatoGironeId: campionato?.gironeId ?? null,
     statistiche: buildStats(matches, campionato),
     albo: buildAlbo(classifiche, matches),
+    alboStorico: parseAlboStorico(pick(files, 'AlboDOroDati.js')),
     warnings,
   };
 }
 
 const normName = (s) => String(s).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
 
-/** Parsa fmsQueryQ1.js: prima riga = intestazione, righe successive = valori separati da %. */
+/** "2015/2016" → "2015/16"; "2024/25" resta invariato. */
+function normAnno(raw) {
+  const s = String(raw ?? '').trim();
+  const m = s.match(/^(\d{4})\s*\/\s*(\d{2,4})$/);
+  return m ? `${m[1]}/${m[2].slice(-2)}` : s;
+}
+
+/**
+ * Albo d'oro incluso in alcuni export: elenco storico dei piazzamenti, anche di
+ * stagioni per cui non esiste un backup.
+ *   AdOC(IDc, idAttuale, nome, iniziataNel)   competizioni storiche
+ *   AdOF(IDf, idAttuale, nome, iniziataNel)   fantasquadre storiche
+ *   AdOP(idCompetizione, idSquadra, anno, stagione, posizione, presidente, punti, note)
+ * Gli id sono locali al singolo export, quindi risolviamo subito in nomi.
+ */
+function parseAlboStorico(text) {
+  if (!text) return [];
+  const comp = new Map(extractCalls(text, 'AdOC').map((f) => [Number(f[0]), String(f[2] ?? '')]));
+  const squadre = new Map(extractCalls(text, 'AdOF').map((f) => [Number(f[0]), String(f[2] ?? '')]));
+  return extractCalls(text, 'AdOP').map((f) => ({
+    competizione: comp.get(Number(f[0])) ?? '',
+    squadra: squadre.get(Number(f[1])) ?? '',
+    anno: Number(f[2]) || null,
+    stagione: Number(f[3]) || null,
+    posizione: Number(f[4]) || null,
+    allenatore: String(f[5] ?? ''),
+    punti: typeof f[6] === 'number' ? f[6] : null,
+    note: String(f[7] ?? ''),
+  })).filter((r) => r.competizione && r.squadra && r.anno);
+}
+
+/**
+ * Individua la query "Tutti i dati", cioe' quella con tutte le statistiche per
+ * giocatore. L'indice del file cambia fra versioni: negli export recenti e' Q1,
+ * in quelli vecchi e' Q43 (Q1 e' la classifica cannonieri). Si parte dai nomi
+ * dichiarati in QueryDati.js e, se non bastano, si prende la query con
+ * l'intestazione piu' ricca fra quelle che hanno media voto e fantamedia.
+ */
+function pickQueryTuttiIDati(files, warnings) {
+  const elenco = extractCalls(pick(files, 'QueryDati.js'), 'Query');
+  const voce = elenco.find((q) => /tutti i dati/i.test(String(q[1] ?? '')));
+  if (voce) {
+    const src = pick(files, `QueryQ${Number(voce[0])}.js`);
+    if (src) return src;
+  }
+  const candidati = Object.keys(files)
+    .filter((k) => /QueryQ\d+\.js$/i.test(k))
+    .map((k) => {
+      const head = String(extractCalls(files[k], 'RisQuery')[0]?.[0] ?? '').split('%');
+      return { k, head, n: head.length };
+    })
+    .filter((c) => c.head.includes('MVT') && c.head.includes('FMT'))
+    .sort((a, b) => b.n - a.n);
+  if (!candidati.length) {
+    if (Object.keys(files).some((k) => /QueryQ\d+\.js$/i.test(k))) {
+      warnings.push('nessuna query con media voto e fantamedia: rose senza statistiche');
+    }
+    return '';
+  }
+  return files[candidati[0].k];
+}
+
+/** Parsa la query: prima riga = intestazione, righe successive = valori separati da %. */
 function parseQuery(text) {
   const rows = extractCalls(text, 'RisQuery').map((f) => String(f[0]).split('%'));
   if (rows.length < 2) return [];
@@ -449,9 +564,11 @@ function parseQuery(text) {
     gf: col('GF'), gs: col('GS'), ass: col('Ass'), amm: col('Amm'), esp: col('Esp'),
     rp: col('RP'), autogol: col('AGol'), tesseratoIn: col('Tesserato In'),
   };
+  // Gli export vecchi scrivono i decimali con la virgola ("5,848"): va
+  // normalizzata, altrimenti Number() restituisce NaN e la statistica sparisce.
   const n = (r, i, dec = 0) => {
     if (i < 0 || r[i] == null || r[i] === '') return null;
-    const v = Number(r[i]);
+    const v = Number(String(r[i]).trim().replace(',', '.'));
     return Number.isFinite(v) ? (dec ? +v.toFixed(dec) : v) : null;
   };
   const display = (s) => String(s ?? '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -476,9 +593,11 @@ function pickCampionato(classifiche) {
 
 function buildStats(matches, campionato) {
   const inc = campionato ? matches.filter((m) => m.gironeId === campionato.gironeId && m.giocata && !m.riposo) : [];
+  // fp = fantapunti (col modificatore, quelli che decidono i gol);
+  // punti = punteggio normale, senza modificatore.
   const perf = inc.flatMap((m) => [
-    { squadra: m.casa, avv: m.ospite, gio: m.gio, fp: m.fp, gol: m.golCasa, casa: true },
-    { squadra: m.ospite, avv: m.casa, gio: m.gio, fp: m.fpAvv, gol: m.golOspite, casa: false },
+    { squadra: m.casa, avv: m.ospite, gio: m.gio, fp: m.fp, punti: m.fpBase, gol: m.golCasa, casa: true },
+    { squadra: m.ospite, avv: m.casa, gio: m.gio, fp: m.fpAvv, punti: m.fpBaseAvv, gol: m.golOspite, casa: false },
   ]).filter((p) => p.fp != null);
   const golTot = inc.reduce((s, m) => s + m.golCasa + m.golOspite, 0);
   return {
@@ -493,7 +612,10 @@ function buildStats(matches, campionato) {
     risultatiLarghi: inc.slice()
       .sort((a, b) => Math.abs(b.golCasa - b.golOspite) - Math.abs(a.golCasa - a.golOspite) || (b.golCasa + b.golOspite) - (a.golCasa + a.golOspite))
       .slice(0, 10)
-      .map((m) => ({ gio: m.gio, casa: m.casa, ospite: m.ospite, golCasa: m.golCasa, golOspite: m.golOspite, fpCasa: m.fp, fpOspite: m.fpAvv })),
+      .map((m) => ({
+        gio: m.gio, casa: m.casa, ospite: m.ospite, golCasa: m.golCasa, golOspite: m.golOspite,
+        fpCasa: m.fp, fpOspite: m.fpAvv, puntiCasa: m.fpBase, puntiOspite: m.fpBaseAvv,
+      })),
   };
 }
 

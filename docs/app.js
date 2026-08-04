@@ -30,6 +30,11 @@ const n = (v, dec = 0) => (v == null || v === '' || Number.isNaN(v) ? '<span cla
 
 const RUOLI = { P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti', '?': 'Altri' };
 
+// Le due famiglie di punteggio, da tenere sempre distinte nelle etichette:
+// i fantapunti comprendono il modificatore (e decidono i gol), i punti no.
+const FANTA = 'Fantapunti · col modificatore';
+const NORM = 'Punti · senza modificatore';
+
 const formaHtml = (forma, last = 6) =>
   !forma || !forma.length ? '' :
     `<span class="forma" title="Ultime ${Math.min(last, forma.length)} (più recente a destra)">` +
@@ -86,6 +91,22 @@ function table(cols, rows, opts = {}) {
       });
     }
   }
+  // Riga di raggruppamento: serve a separare i blocchi di metriche omogenee
+  // (fantapunti col modificatore contro punti normali) senza allungare i titoli.
+  let groupRow = '';
+  if (cols.some((c) => c.group)) {
+    const spans = [];
+    for (const c of cols) {
+      const last = spans[spans.length - 1];
+      if (last && last.group === (c.group ?? null)) last.n++;
+      else spans.push({ group: c.group ?? null, n: 1, hide: c.hide });
+      if (c.group && !c.hide) spans[spans.length - 1].hide = false;
+    }
+    groupRow = '<tr class="grouprow">' + spans.map((s) =>
+      `<th colspan="${s.n}" class="${[s.group ? 'g' : '', s.hide ? 'hide-sm' : ''].filter(Boolean).join(' ')}">` +
+      `${s.group ? h(s.group) : ''}</th>`).join('') + '</tr>';
+  }
+
   const th = cols.map((c) => {
     const sortable = c.sortable !== false;
     const active = s && s.key === c.key;
@@ -104,7 +125,7 @@ function table(cols, rows, opts = {}) {
     return `<tr${cls ? ` class="${cls}"` : ''}>${tds}</tr>`;
   }).join('');
 
-  return `<div class="tablewrap"><table><thead><tr>${th}</tr></thead><tbody>${tr || `<tr><td colspan="${cols.length}" class="l"><div class="empty">Nessun dato.</div></td></tr>`}</tbody></table></div>`;
+  return `<div class="tablewrap"><table><thead>${groupRow}<tr>${th}</tr></thead><tbody>${tr || `<tr><td colspan="${cols.length}" class="l"><div class="empty">Nessun dato.</div></td></tr>`}</tbody></table></div>`;
 }
 
 /* -------------------------------------------------------------- classifica */
@@ -128,17 +149,27 @@ function viewClassifica(s) {
     { key: 'gf', label: 'GF', title: 'Gol fatti', dec: 0, cls: 'sep' },
     { key: 'gs', label: 'GS', title: 'Gol subiti', dec: 0 },
     { key: 'dr', label: 'DR', title: 'Differenza reti', html: (r) => `${r.dr > 0 ? '+' : ''}${f0.format(r.dr)}` },
+    { key: 'mi', label: 'MI', title: 'Media inglese: punti − 2 × partite giocate', get: (r) => r.pt - 2 * r.g, html: (r) => { const v = r.pt - 2 * r.g; return `<span class="${v > 0 ? 'res V' : v < 0 ? 'dim' : ''}">${v > 0 ? '+' : ''}${f0.format(v)}</span>`; } },
     { key: 'forma', label: 'Forma', title: 'Ultime 6 giornate', sortable: false, cls: 'sep', html: (r) => formaHtml(r.forma) },
-    { key: 'mediaFp', label: 'Media', title: 'Media fantapunti', dec: 2, cls: 'sep strong' },
-    { key: 'totFp', label: 'Totale', title: 'Fantapunti totali', dec: 1, hide: true },
-    { key: 'maxFp', label: 'Max', dec: 1, hide: true },
-    { key: 'minFp', label: 'Min', dec: 1, hide: true },
-    { key: 'mediaSub', label: 'Subita', title: 'Media fantapunti dell’avversario', dec: 2, hide: true },
-    { key: 'casa', label: 'Casa', title: 'Vittorie-pareggi-sconfitte in casa', l: true, hide: true, cls: 'sep', sortable: false, html: (r) => `<span class="dim">${r.vc}-${r.nc}-${r.pc}</span> ${r.gfc}:${r.gsc}` },
-    { key: 'fuori', label: 'Fuori', title: 'Vittorie-pareggi-sconfitte fuori casa', l: true, hide: true, sortable: false, html: (r) => `<span class="dim">${r.vf}-${r.nf}-${r.pf}</span> ${r.gff}:${r.gsf}` },
+
+    { group: FANTA, key: 'mediaFp', label: 'Media', title: 'Media fantapunti (comprende il modificatore)', dec: 2, cls: 'sep strong' },
+    { group: FANTA, key: 'totFp', label: 'Totale', title: 'Fantapunti totali (col modificatore)', dec: 1, hide: true },
+    { group: FANTA, key: 'maxFp', label: 'Max', title: 'Miglior fantapunteggio', dec: 1, hide: true },
+    { group: FANTA, key: 'minFp', label: 'Min', title: 'Peggior fantapunteggio', dec: 1, hide: true },
+    { group: FANTA, key: 'mediaSub', label: 'Avv.', title: 'Media fantapunti dell’avversario: bassa = FantaCulo, alta = FantaSfiga', dec: 2 },
+
+    { group: NORM, key: 'mediaFpBase', label: 'Media', title: 'Media punti senza modificatore', dec: 2, cls: 'sep', hide: true },
+    { group: NORM, key: 'totFpBase', label: 'Totale', title: 'Punti totali senza modificatore', dec: 1, hide: true },
+
+    { key: 'casa', label: 'Casa', title: 'Vittorie-pareggi-sconfitte e reti in casa', l: true, hide: true, cls: 'sep', sortable: false, html: (r) => `<span class="dim">${r.vc}-${r.nc}-${r.pc}</span> ${r.gfc}:${r.gsc}` },
+    { key: 'fuori', label: 'Fuori', title: 'Vittorie-pareggi-sconfitte e reti fuori casa', l: true, hide: true, sortable: false, html: (r) => `<span class="dim">${r.vf}-${r.nf}-${r.pf}</span> ${r.gff}:${r.gsf}` },
   ];
+  if (cur.righe.some((r) => r.devSt)) {
+    cols.splice(cols.findIndex((c) => c.key === 'mediaSub'), 0,
+      { group: FANTA, key: 'devSt', label: 'DSt', title: 'Deviazione standard dei fantapunti: quanto è stato costante', dec: 2, hide: true });
+  }
   if (cur.righe.some((r) => r.pen)) {
-    cols.splice(3, 0, { key: 'pen', label: 'Pen', title: 'Penalizzazione', dec: 0 });
+    cols.splice(3, 0, { key: 'pen', label: 'B/M', title: 'Bonus o malus in punti assegnato dalla lega', dec: 0 });
   }
 
   // Selezione a due livelli: prima la competizione, poi il girone (solo se ce n'è più d'uno).
@@ -159,7 +190,7 @@ function viewClassifica(s) {
   <div class="viewhead">
     <div>
       <h2>${h(cur.comp || 'Classifica')}${cur.girone && !/unico/i.test(cur.girone) ? ` · ${h(cur.girone)}` : ''}</h2>
-      <p>${cur.righe.length} squadre · ${cur.giornate} giornate disputate · fantapunti ${h(s.fantapuntiUfficiali)}${cur.fonte === 'ricalcolo' ? ' · <b>classifica ricalcolata dagli incontri</b>' : ''}</p>
+      <p>${cur.righe.length} squadre · ${cur.giornate} giornate disputate · i gol nascono dai fantapunti ${h(s.fantapuntiUfficiali)}${cur.fonte === 'ricalcolo' ? ' · <b>classifica ricalcolata dagli incontri</b>' : ''}</p>
     </div>
   </div>
   ${table(cols, cur.righe, {
@@ -177,22 +208,33 @@ function recordPanels(cur) {
   const attacco = cur.righe.slice().sort((a, b) => b.gf - a.gf)[0];
   const difesa = cur.righe.slice().sort((a, b) => a.gs - b.gs)[0];
   const media = cur.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp)[0];
+  const mediaNorm = cur.righe.slice().sort((a, b) => b.mediaFpBase - a.mediaFpBase)[0];
   const clean = cur.righe.filter((r) => r.cleanSheet != null).sort((a, b) => b.cleanSheet - a.cleanSheet)[0];
   const filotto = cur.righe.filter((r) => r.filottoV != null).sort((a, b) => b.filottoV - a.filottoV)[0];
+  // Fortuna del sorteggio: chi ha incontrato avversari nel loro giorno peggiore
+  // (FantaCulo) e chi li ha trovati al meglio (FantaSfiga).
+  const conAvv = cur.righe.filter((r) => r.mediaSub);
+  const culo = conAvv.slice().sort((a, b) => a.mediaSub - b.mediaSub)[0];
+  const sfiga = conAvv.slice().sort((a, b) => b.mediaSub - a.mediaSub)[0];
   const item = (k, v, d) => `<dt>${k}</dt><dd>${v}${d ? ` <span class="dim">${d}</span>` : ''}</dd>`;
   return `
   <div class="grid" style="margin-top:0.75rem">
     <div class="panel"><h3>Primati della competizione</h3><dl class="deflist">
       ${item('Miglior attacco', h(attacco.nome), `${attacco.gf} gol`)}
       ${item('Miglior difesa', h(difesa.nome), `${difesa.gs} gol`)}
-      ${item('Media fantapunti', h(media.nome), f2.format(media.mediaFp))}
+      ${item('Miglior media fanta', h(media.nome), f2.format(media.mediaFp))}
+      ${mediaNorm.mediaFpBase ? item('Miglior media punti', h(mediaNorm.nome), f2.format(mediaNorm.mediaFpBase)) : ''}
       ${clean && clean.cleanSheet ? item('Più partite senza subire', h(clean.nome), `${clean.cleanSheet}`) : ''}
       ${filotto && filotto.filottoV ? item('Filotto di vittorie', h(filotto.nome), `${filotto.filottoV}`) : ''}
+      ${culo ? item('FantaCulo', h(culo.nome), `avversari a ${f2.format(culo.mediaSub)} di media`) : ''}
+      ${sfiga ? item('FantaSfiga', h(sfiga.nome), `avversari a ${f2.format(sfiga.mediaSub)} di media`) : ''}
     </dl></div>
-    <div class="panel"><h3>Punteggi estremi</h3><dl class="deflist">
-      ${item('Miglior punteggio', h(best.nome), `${f1.format(best.migliore.fp)} · ${best.migliore.gio}ª vs ${h(best.migliore.avv)}`)}
-      ${worst ? item('Peggior punteggio', h(worst.nome), `${f1.format(worst.peggiore.fp)} · ${worst.peggiore.gio}ª vs ${h(worst.peggiore.avv)}`) : ''}
-    </dl></div>
+    <div class="panel"><h3>Fantapunteggi estremi</h3><dl class="deflist">
+      ${item('Miglior fantapunteggio', h(best.nome), `${f1.format(best.migliore.fp)} · ${best.migliore.gio}ª vs ${h(best.migliore.avv)}`)}
+      ${worst ? item('Peggior fantapunteggio', h(worst.nome), `${f1.format(worst.peggiore.fp)} · ${worst.peggiore.gio}ª vs ${h(worst.peggiore.avv)}`) : ''}
+    </dl>
+    <p class="note" style="margin-top:0.75rem">FantaCulo e FantaSfiga misurano la fortuna del calendario: la media dei fantapunti realizzati dagli avversari incontrati. Più è bassa, più li hai trovati in giornata scarsa.</p>
+    </div>
   </div>`;
 }
 
@@ -433,7 +475,8 @@ function viewStatistiche(s) {
     { key: 'casa', label: '', l: true, html: (r) => `<span class="chip">${r.casa ? 'C' : 'F'}</span>` },
     { key: 'avv', label: 'Avversario', l: true },
     { key: 'gol', label: 'Gol', dec: 0 },
-    { key: 'fp', label: 'Fantapunti', dec, cls: 'strong' },
+    { key: 'fp', label: 'Fanta', title: 'Fantapunti, col modificatore', dec, cls: 'strong' },
+    { key: 'punti', label: 'Punti', title: 'Punteggio normale, senza modificatore', dec, cls: 'dim' },
   ], list, { id });
 
   return `
@@ -447,11 +490,16 @@ function viewStatistiche(s) {
       <dt>Vittorie fuori</dt><dd>${n(st.vittorieFuori)}</dd>
       <dt>Fantapunti ufficiali</dt><dd>${h(s.fantapuntiUfficiali)}</dd>
     </dl></div>
-    <div class="panel"><h3>Classifica per media fantapunti</h3>
-      <dl class="deflist">
-        ${camp.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp).map((r, i) =>
-          `<dt>${i + 1}. ${h(r.nome)}${r.pos !== i + 1 ? ` <span class="dim">(${r.pos}º in classifica)</span>` : ''}</dt><dd>${f2.format(r.mediaFp)}</dd>`).join('')}
-      </dl>
+    <div class="panel"><h3>Media punti: fanta contro normali</h3>
+      ${table([
+        { key: 'pos', label: '#', l: true, cls: 'pos', dec: 0 },
+        { key: 'nome', label: 'Squadra', l: true, sticky: true, html: (r) => `<b>${h(r.nome)}</b>` },
+        { group: FANTA, key: 'mediaFp', label: 'Media', title: 'Media fantapunti, col modificatore', dec: 2, cls: 'sep strong' },
+        { group: NORM, key: 'mediaFpBase', label: 'Media', title: 'Media punti, senza modificatore', dec: 2, cls: 'sep' },
+        { key: 'delta', label: 'Apporto', title: 'Quanto vale il modificatore, in punti per giornata',
+          get: (r) => +(r.mediaFp - r.mediaFpBase).toFixed(3),
+          html: (r) => { const d = r.mediaFp - r.mediaFpBase; return `<span class="${d > 0 ? 'res V' : d < 0 ? 'res P' : 'dim'}">${d > 0 ? '+' : ''}${f2.format(d)}</span>`; } },
+      ], camp.righe.slice().sort((a, b) => b.mediaFp - a.mediaFp), { id: 'medie' })}
     </div>
   </div>
 
@@ -473,11 +521,80 @@ function viewStatistiche(s) {
   <h3 style="margin:1.25rem 0 0.5rem">Risultati più larghi</h3>
   ${table([
     { key: 'gio', label: 'G.', l: true, dec: 0 },
-    { key: 'casa', label: 'Casa', l: true, sticky: true, html: (r) => `<b>${h(r.casa)}</b> <span class="dim">${f1.format(r.fpCasa)}</span>` },
+    { key: 'casa', label: 'Casa', l: true, sticky: true, html: (r) => `<b>${h(r.casa)}</b> <span class="dim" title="fantapunti">${f1.format(r.fpCasa)}</span>` },
     { key: 'ris', label: 'Risultato', sortable: false, html: (r) => `<b>${r.golCasa}–${r.golOspite}</b>` },
-    { key: 'ospite', label: 'Ospite', l: true, html: (r) => `<b>${h(r.ospite)}</b> <span class="dim">${f1.format(r.fpOspite)}</span>` },
+    { key: 'ospite', label: 'Ospite', l: true, html: (r) => `<b>${h(r.ospite)}</b> <span class="dim" title="fantapunti">${f1.format(r.fpOspite)}</span>` },
     { key: 'scarto', label: 'Scarto', get: (r) => Math.abs(r.golCasa - r.golOspite), dec: 0 },
-  ], s.statistiche.risultatiLarghi, { id: 'larghi' })}`;
+  ], s.statistiche.risultatiLarghi, { id: 'larghi' })}
+  <p class="note" style="margin-top:0.5rem">I numeri accanto alle squadre sono i fantapunti, quelli col modificatore, gli stessi da cui derivano i gol.</p>`;
+}
+
+/* --------------------------------------------------------------- palmares */
+
+function viewPalmares() {
+  const idx = state.index;
+  const p = idx.palmares ?? { competizioni: [], righe: [] };
+  if (!p.righe.length) return emptyState('Palmarès vuoto', 'Nessun titolo nelle stagioni in archivio.');
+
+  const anni = (v) => (v ?? []).map((x) => x.anno).join(', ');
+  const cols = [
+    { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
+    {
+      key: 'nome', label: 'Squadra', l: true, sticky: true,
+      html: (r) => `<span class="teamcell"><b>${h(r.nome)}</b>${r.exNomi?.length ? ` <small class="hide-sm">già ${h(r.exNomi.join(', '))}</small>` : ''}</span>`,
+    },
+    {
+      key: 'totale', label: 'Titoli', title: 'Totale trofei vinti', cls: 'strong',
+      html: (r) => (r.totale ? `<span class="chip chip--gold">${r.totale}</span>` : '<span class="dim">0</span>'),
+    },
+    ...p.competizioni.map((c) => ({
+      key: c, label: c.replace(/\s*Jolly$/, ''), title: c, cls: 'sep',
+      get: (r) => (r.per[c]?.length ?? 0),
+      html: (r) => {
+        const v = r.per[c];
+        if (!v?.length) return '<span class="dim">·</span>';
+        return `<b title="${h(anni(v))}">${v.length}</b> <span class="dim hide-sm">${h(anni(v))}</span>`;
+      },
+    })),
+    { key: 'stagioni', label: 'Stagioni', title: 'Stagioni di campionato disputate', dec: 0, cls: 'sep' },
+    {
+      key: 'resa', label: 'Titoli per stagione', title: 'Trofei vinti diviso stagioni disputate',
+      get: (r) => (r.stagioni ? +(r.totale / r.stagioni).toFixed(3) : null),
+      html: (r) => (r.stagioni ? f2.format(r.totale / r.stagioni) : '<span class="dim">—</span>'),
+    },
+  ];
+
+  const st = idx.storico;
+  const storicoCols = st?.vittorie?.length ? [
+    { key: 'rank', label: '#', l: true, cls: 'pos', sortable: false, html: (r, i) => String(i + 1) },
+    { key: 'squadra', label: 'Squadra dell’epoca', l: true, sticky: true, html: (r) => `<b>${h(r.squadra)}</b>` },
+    { key: 'totale', label: 'Titoli', cls: 'strong', html: (r) => `<span class="chip chip--gold">${r.totale}</span>` },
+    ...st.competizioni.map((c) => ({
+      key: 'st-' + c, label: c, title: c, cls: 'sep',
+      get: (r) => (r.per[c]?.length ?? 0),
+      html: (r) => {
+        const v = r.per[c];
+        if (!v?.length) return '<span class="dim">·</span>';
+        const et = v.map((x) => (x.stagione > 1 ? `${x.anno} (${x.stagione}ª)` : String(x.anno))).join(', ');
+        return `<b>${v.length}</b> <span class="dim hide-sm">${h(et)}</span>`;
+      },
+    })),
+  ] : null;
+
+  return `
+  <div class="viewhead">
+    <div>
+      <h2>Palmarès</h2>
+      <p>Trofei vinti da ogni squadra nelle ${idx.stagioni.length} stagioni in archivio${idx.stagioni.length ? `, dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}` : ''}</p>
+    </div>
+  </div>
+  ${table(cols, p.righe, { id: 'palmares', rowClass: (r) => (r.totale ? '' : 'dim') })}
+  ${(idx.franchigie ?? []).length ? `<p class="note" style="margin-top:0.5rem">Le squadre che hanno cambiato nome contano come un'unica franchigia: ${h(idx.franchigie.map((f) => f.nomi.join(' = ')).join(' · '))}. Nelle pagine di stagione resta il nome dell'epoca. La mappa è in <code>franchigie.json</code>.</p>` : ''}
+
+  ${storicoCols ? `
+    <h3 style="margin:1.5rem 0 0.5rem">Prima dell'archivio${st.finoAl ? ` · fino al ${st.finoAl}` : ''}</h3>
+    <p class="note" style="margin-bottom:0.5rem">Titoli registrati nell'albo d'oro dentro i backup, per stagioni di cui non esiste un backup completo. Nomi di squadre e competizioni sono quelli dell'epoca e <b>non</b> vengono uniti con quelli di oggi: le due tabelle non si sommano.</p>
+    ${table(storicoCols, st.vittorie, { id: 'palmares-storico' })}` : ''}`;
 }
 
 /* ------------------------------------------------------------------- albo */
@@ -543,24 +660,32 @@ function viewAlbo() {
 
 const emptyState = (titolo, testo) => `<div class="panel"><div class="empty"><b>${h(titolo)}</b>${h(testo)}</div></div>`;
 
+// Viste di stagione (dipendono dalla stagione scelta) e viste globali (su tutto
+// l'archivio): le seconde vivono su un hash senza stagione.
 const VIEWS = {
   classifica: { label: 'Classifica', render: viewClassifica },
   calendario: { label: 'Calendario', render: viewCalendario },
   rose: { label: 'Rose', render: viewRose },
   statistiche: { label: 'Statistiche', render: viewStatistiche },
 };
+const GLOBALI = {
+  palmares: { label: 'Palmarès', render: viewPalmares },
+  albo: { label: "Albo d'oro", render: viewAlbo },
+};
 
 function renderTabs() {
   tabsEl.innerHTML =
     Object.entries(VIEWS).map(([k, v]) =>
       `<a class="tab" href="#/${encodeURIComponent(state.seasonId ?? '')}/${k}"${state.view === k ? ' aria-current="page"' : ''}>${v.label}</a>`).join('') +
-    `<a class="tab" href="#/albo"${state.view === 'albo' ? ' aria-current="page"' : ''}>Albo d'oro</a>`;
+    Object.entries(GLOBALI).map(([k, v]) =>
+      `<a class="tab" href="#/${k}"${state.view === k ? ' aria-current="page"' : ''}>${v.label}</a>`).join('');
 }
 
 function renderSeasonSelect() {
   seasonSel.innerHTML = state.index.stagioni
     .map((s) => `<option value="${h(s.id)}"${s.id === state.seasonId ? ' selected' : ''}>${h(s.anno ?? s.id)}${s.campione ? ` — ${h(s.campione)}` : ''}</option>`).join('');
-  seasonSel.disabled = state.view === 'albo';
+  seasonSel.disabled = !!GLOBALI[state.view];
+  seasonSel.title = GLOBALI[state.view] ? 'Questa pagina copre tutte le stagioni' : '';
 }
 
 function parseHash() {
@@ -568,7 +693,9 @@ function parseHash() {
   const [pathPart, queryPart] = raw.split('?');
   const parts = pathPart.split('/').filter(Boolean).map(decodeURIComponent);
   const params = new URLSearchParams(queryPart ?? '');
-  if (parts[0] === 'albo') return { seasonId: state.seasonId ?? state.index.stagioni[0]?.id, view: 'albo', params };
+  if (GLOBALI[parts[0]]) {
+    return { seasonId: state.seasonId ?? state.index.stagioni[0]?.id, view: parts[0], params };
+  }
   const seasonId = state.index.stagioni.some((s) => s.id === parts[0]) ? parts[0] : state.index.stagioni[0]?.id;
   const view = VIEWS[parts[1]] ? parts[1] : 'classifica';
   return { seasonId, view, params };
@@ -584,9 +711,9 @@ async function route() {
   renderSeasonSelect();
 
   try {
-    if (view === 'albo') {
-      document.title = `${state.index.lega} · Albo d'oro`;
-      app.innerHTML = `<div class="view">${viewAlbo()}</div>`;
+    if (GLOBALI[view]) {
+      document.title = `${state.index.lega} · ${GLOBALI[view].label}`;
+      app.innerHTML = `<div class="view">${GLOBALI[view].render()}</div>`;
     } else {
       const s = await loadSeason(seasonId);
       document.title = `${s.lega} ${s.anno ?? ''} · ${VIEWS[view].label}`;
@@ -680,7 +807,7 @@ app.addEventListener('input', (e) => {
 
 seasonSel.addEventListener('change', () => {
   state.sort = null;
-  location.hash = `#/${encodeURIComponent(seasonSel.value)}/${state.view === 'albo' ? 'classifica' : state.view}`;
+  location.hash = `#/${encodeURIComponent(seasonSel.value)}/${GLOBALI[state.view] ? 'classifica' : state.view}`;
 });
 
 document.getElementById('theme').addEventListener('click', (e) => {
