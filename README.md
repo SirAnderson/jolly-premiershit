@@ -111,6 +111,19 @@ Scelte che vale la pena conoscere:
   È così che si è scoperto che New Day non è Acqua Brillante: coesistono nel 2016/17 e
   2017/18 (l'allenatore Pierini passa ad Acqua Brillante nel 2019/20, ma è un allenatore
   che cambia squadra, non una franchigia che continua).
+- **Tabellini.** Un file per giornata sotto `docs/data/tabellini/` (~35 kB), scaricato
+  solo quando si apre una partita. Per ogni squadra: formazione con voti, bonus e
+  fantavoti, modificatore scomposto per reparto, fattore campo, parziale, totale e gol.
+  Il totale di ogni tabellino è confrontato col fantapunteggio del calendario:
+  **4.076 su 4.076 coincidono**. Quali undici abbiano contato non è scritto nei dati e
+  viene ricostruito con due regole, accettate solo se la somma dei fantavoti coincide col
+  parziale dichiarato: il blocco iniziale fino al primo ruolo negativo (93,7% dei casi,
+  di norma 11 giocatori, in 40 casi 12) oppure i primi undici con fantavoto (5,7%). Nei
+  21 tabellini privi di voti e nell'unico caso non spiegato la pagina lo dice invece di
+  indovinare.
+- **Rigori.** Nelle fasi a eliminazione diretta i gol dei rigori si sommano al risultato:
+  la finale di Coppa 2022/23, Arro-Gandhi 9-8, sono 2 gol da 74 fantapunti più 7 rigori
+  contro 2 gol da 72,5 più 6. Il tabellino mostra i rigoristi e i loro voti.
 - **Palmarès storico.** Gli export `fcm` contengono un albo d'oro interno con i
   piazzamenti dal 2005 al 2014, cioè stagioni di cui non esiste un backup completo. Viene
   mostrato in fondo alla pagina Palmarès, con i nomi di squadre e competizioni dell'epoca e

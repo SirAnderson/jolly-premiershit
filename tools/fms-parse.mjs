@@ -476,6 +476,7 @@ export function parseSeason(dir) {
     gironi: gironi.filter((g) => !gironiEsterni.has(g.id)),
     classifiche, rose,
     calendario: matches.map((m) => ({
+      id: m.id, // serve per collegare il tabellino della partita
       compId: m.compId, comp: m.comp, gironeId: m.gironeId, girone: m.girone,
       gio: m.gio, label: m.label,
       casaId: m.casaId, ospiteId: m.ospiteId, casa: m.casa, ospite: m.ospite,
@@ -489,6 +490,7 @@ export function parseSeason(dir) {
     statistiche: buildStats(matches, campionato),
     albo: buildAlbo(classifiche, matches),
     alboStorico: parseAlboStorico(pick(files, 'AlboDOroDati.js')),
+    tabellini: parseTabellini(files, labels, matches, warnings),
     warnings,
   };
 }
@@ -587,6 +589,111 @@ function parseQuery(text) {
     amm: n(r, idx.amm), esp: n(r, idx.esp), rp: n(r, idx.rp), autogol: n(r, idx.autogol),
     tesseratoIn: idx.tesseratoIn >= 0 ? (r[idx.tesseratoIn] ?? '') : '',
   }));
+}
+
+/**
+ * Tabellini per giornata (RisultatiDati<N>.js). Firma dichiarata in
+ * <prefisso>RisultatiFunzioni.js:
+ *   T(IDIncontro, IDSquadra, IDLega, Lista, ListaSqA, Ruolo, Voto, Modif, Tot,
+ *     Supplementari, ListaSupplementari, VotoSupplementari, TotaleSquadraSupplementari,
+ *     FattoreCampoSupplementari, GolSupplementari,
+ *     Rigori, ListaRigori, VotoRigori, GolRigori,
+ *     ParzialeSquadra, FattoreCampo, ModPortiere, ModDifesa, ModCentrocampo, ModAttacco,
+ *     ModModulo, ModM1Pers, ModM2Pers, ModM3Pers, TotaleSquadra, Gol)
+ *
+ * La testa (9 campi) e la coda (12) sono stabili; il centro varia con le versioni,
+ * quindi la coda si legge dal fondo. Ruolo: 1-4 = titolare nel proprio reparto,
+ * 5-8 = riserva subentrata (P/D/C/A), negativo = non ha giocato.
+ * A contare nel parziale sono i primi undici con fantavoto: verificato a ogni riga.
+ */
+function parseTabellini(files, labels, matches, warnings) {
+  const perId = new Map(matches.map((m) => [m.id, m]));
+  const split = (s) => (String(s ?? '') === '' ? [] : String(s).split('%'));
+  const nOrNull = (x) => {
+    if (x == null || x === '' || x === 'sv/ng') return null;
+    const v = Number(String(x).replace(',', '.'));
+    return Number.isFinite(v) ? v : null;
+  };
+  const modNum = (x) => (typeof x === 'number' ? x : nOrNull(x));
+
+  const out = [];
+  let controllati = 0, discordanti = 0, nonRicostruiti = 0, senzaTabellino = 0;
+  for (const { name, text } of pickAll(files, /RisultatiDati\d+\.js$/i)) {
+    for (const f of extractCalls(text, 'T', labels)) {
+      if (f.length < 21) continue;
+      const incontroId = Number(f[0]);
+      const m = perId.get(incontroId);
+      if (!m) continue; // incontro di una competizione esclusa
+
+      const tail = f.slice(-12);
+      const [parziale, fattoreCampo, mP, mD, mC, mA, mModulo, m1, m2, m3, totale, gol] = tail;
+      const ids = split(f[3]);
+      const sqA = split(f[4]);
+      const ruoli = split(f[5]).map(Number);
+      const voti = split(f[6]);
+      const modif = split(f[7]);
+      const tot = split(f[8]);
+
+      const giocatori = ids.map((id, i) => ({
+        nome: labels['xg' + id] ?? String(id),
+        serieA: labels['xa' + sqA[i]] ?? '',
+        ruolo: ruoli[i] ?? 0,
+        voto: nOrNull(voti[i]),
+        modif: nOrNull(modif[i]),
+        fantavoto: nOrNull(tot[i]),
+        conta: false,
+      }));
+
+      // Chi ha davvero contato nel parziale. Due regole, provate in ordine e
+      // accettate solo se la somma coincide col parziale dichiarato:
+      //  1. il blocco iniziale fino al primo ruolo negativo (i non utilizzati);
+      //     di norma sono 11, in 40 casi su 4076 sono 12 e la somma torna comunque;
+      //  2. i primi undici con fantavoto.
+      // Se nessuna torna, non si indovina: la formazione resta non ricostruita.
+      const iNeg = giocatori.findIndex((g) => g.ruolo < 0);
+      const candidati = [
+        iNeg > 0 ? giocatori.slice(0, iNeg) : null,
+        giocatori.filter((g) => g.fantavoto != null).slice(0, 11),
+      ].filter(Boolean);
+      let effettivi = null;
+      for (const c of candidati) {
+        const s = c.reduce((a, g) => a + (g.fantavoto ?? 0), 0);
+        if (Math.abs(s - Number(parziale)) < 0.01) { effettivi = c; break; }
+      }
+      if (effettivi) for (const g of effettivi) g.conta = true;
+      const senzaVoti = giocatori.every((g) => g.fantavoto == null);
+
+      const modificatori = [
+        { nome: 'Portiere', v: modNum(mP) }, { nome: 'Difesa', v: modNum(mD) },
+        { nome: 'Centrocampo', v: modNum(mC) }, { nome: 'Attacco', v: modNum(mA) },
+        { nome: 'Modulo', v: modNum(mModulo) }, { nome: 'Personalizzato 1', v: modNum(m1) },
+        { nome: 'Personalizzato 2', v: modNum(m2) }, { nome: 'Personalizzato 3', v: modNum(m3) },
+      ].filter((x) => x.v != null);
+
+      // Verifica indipendente: il totale del tabellino deve coincidere col
+      // fantapunteggio già noto dal calendario.
+      const atteso = m.casaId === Number(f[1]) ? m.fp : m.fpAvv;
+      controllati++;
+      if (atteso != null && Math.abs(Number(totale) - atteso) > 0.01) discordanti++;
+      if (!effettivi && !senzaVoti) nonRicostruiti++;
+      if (senzaVoti) senzaTabellino++;
+
+      const rigoriGol = nOrNull(f[f.length - 12 - 1]); // GolRigori, prima della coda
+      out.push({
+        incontroId, gio: m.gio, squadraId: Number(f[1]),
+        parziale: Number(parziale), fattoreCampo: Number(fattoreCampo) || 0,
+        modificatori, totale: Number(totale), gol: Number(gol) || 0,
+        ricostruito: !!effettivi, senzaVoti,
+        giocatori,
+        rigori: rigoriGol ? { gol: rigoriGol, lista: split(f[f.length - 12 - 3]).map((id) => labels['xg' + id] ?? String(id)), voti: split(f[f.length - 12 - 2]).map(nOrNull) } : null,
+        giornata: name.match(/(\d+)\.js$/)?.[1] ? Number(name.match(/(\d+)\.js$/)[1]) : m.gio,
+      });
+    }
+  }
+  if (discordanti) warnings.push(`tabellini: ${discordanti} su ${controllati} col totale diverso dal calendario`);
+  if (senzaTabellino) warnings.push(`tabellini: ${senzaTabellino} su ${controllati} senza voti nel backup (mostrati come non disponibili)`);
+  if (nonRicostruiti) warnings.push(`tabellini: ${nonRicostruiti} su ${controllati} con formazione non ricostruibile (mostrati senza evidenziare gli undici)`);
+  return out;
 }
 
 /** Il campionato è il girone con più squadre e più giornate. */

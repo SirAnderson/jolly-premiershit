@@ -27,8 +27,12 @@ if (!dirs.length) {
   process.exit(1);
 }
 
-fs.mkdirSync(outDir, { recursive: true });
+// I tabellini stanno in file separati per giornata: sono il grosso dei dati e
+// vengono scaricati solo quando si apre una singola partita.
+const tabDir = path.join(outDir, 'tabellini');
+fs.mkdirSync(tabDir, { recursive: true });
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(outDir, f));
+for (const f of fs.readdirSync(tabDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(tabDir, f));
 
 const index = [];
 let problemi = 0;
@@ -51,6 +55,19 @@ for (const dir of dirs) {
     continue;
   }
   const id = s.id;
+
+  // Tabellini fuori dal file di stagione, uno per giornata.
+  const tabellini = s.tabellini ?? [];
+  delete s.tabellini;
+  const perGiornata = new Map();
+  for (const t of tabellini) {
+    if (!perGiornata.has(t.gio)) perGiornata.set(t.gio, []);
+    perGiornata.get(t.gio).push(t);
+  }
+  for (const [gio, righe] of perGiornata) {
+    fs.writeFileSync(path.join(tabDir, `${id}-${gio}.json`), JSON.stringify(righe));
+  }
+  s.tabelliniGiornate = [...perGiornata.keys()].sort((a, b) => a - b);
 
   fs.writeFileSync(path.join(outDir, `${id}.json`), JSON.stringify(s));
 

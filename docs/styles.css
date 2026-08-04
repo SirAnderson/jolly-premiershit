@@ -431,6 +431,21 @@ tr.z-last td.pos { color: var(--loss); }
   gap: 0.75rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
+/* due colonne piene, per i due tabellini di una partita */
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+
+details > summary {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-size: var(--step--1);
+  font-weight: 550;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  transition: color var(--dur) var(--ease);
+}
+details > summary:hover { color: var(--ink); }
+details[open] > summary { border-bottom: 1px solid var(--line); }
 
 .panel {
   border: 1px solid var(--line);
@@ -471,6 +486,17 @@ tr.z-last td.pos { color: var(--loss); }
   min-width: 3.25rem;
   text-align: center;
 }
+/* il risultato apre il tabellino: deve sembrare cliccabile senza urlare */
+a.match__score--link {
+  color: var(--ink);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+a.match__score--link:hover {
+  background: var(--brand-wash);
+  color: var(--brand);
+}
+
 .match--rest { color: var(--ink-3); grid-template-columns: 1fr; }
 .match--rest .match__score { background: transparent; font-weight: 500; font-size: var(--step--1); }
 
@@ -509,6 +535,8 @@ tr.z-last td.pos { color: var(--loss); }
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 720px) {
+  /* il risultato è il bersaglio da toccare per aprire il tabellino: 44px */
+  a.match__score--link { min-height: 44px; display: grid; place-items: center; }
   .brandmark span { display: none; }
   .viewhead { align-items: flex-start; }
   .hide-sm { display: none; }

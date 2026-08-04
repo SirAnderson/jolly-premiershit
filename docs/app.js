@@ -12,6 +12,7 @@ const seasonSel = document.getElementById('season');
 const state = {
   index: null,
   seasons: new Map(), // id -> json
+  tabellini: new Map(), // "<stagione>-<giornata>" -> tabellini della giornata
   seasonId: null,
   view: 'classifica',
   params: new URLSearchParams(),
@@ -340,15 +341,17 @@ function matchRow(m) {
     </div>`;
   }
   const vc = m.golCasa > m.golOspite, vo = m.golOspite > m.golCasa;
+  // Il risultato è il collegamento al tabellino della partita.
   return `<div class="match">
     <div class="match__t match__t--a">
-      <span class="match__fp">${f1.format(m.fpCasa)}</span>
+      <span class="match__fp" title="fantapunti">${f1.format(m.fpCasa)}</span>
       <b style="${vc ? 'font-weight:700' : ''}">${h(m.casa)}</b>
     </div>
-    <div class="match__score">${m.golCasa}<span class="dim">–</span>${m.golOspite}</div>
+    <a class="match__score match__score--link" href="#/${encodeURIComponent(state.seasonId)}/partita?i=${m.id}"
+       title="Apri il tabellino">${m.golCasa}<span class="dim">–</span>${m.golOspite}</a>
     <div class="match__t">
       <b style="${vo ? 'font-weight:700' : ''}">${h(m.ospite)}</b>
-      <span class="match__fp">${f1.format(m.fpOspite)}</span>
+      <span class="match__fp" title="fantapunti">${f1.format(m.fpOspite)}</span>
     </div>
   </div>`;
 }
@@ -358,7 +361,7 @@ function matchTableSquadra(matches, sqId) {
     const casa = m.casaId === sqId;
     const gf = casa ? m.golCasa : m.golOspite, gs = casa ? m.golOspite : m.golCasa;
     return {
-      gio: m.gio, label: m.label, dove: casa ? 'Casa' : 'Fuori',
+      id: m.id, gio: m.gio, label: m.label, dove: casa ? 'Casa' : 'Fuori',
       avv: casa ? m.ospite : m.casa,
       gf, gs, ris: gf > gs ? 'V' : gf === gs ? 'N' : 'P',
       fp: casa ? m.fpCasa : m.fpOspite,
@@ -369,7 +372,7 @@ function matchTableSquadra(matches, sqId) {
 
   const riposi = matches.filter((m) => m.riposo).length;
   const cols = [
-    { key: 'gio', label: 'G.', l: true, sticky: true, html: (r) => `${h(gLabel(r.label) || r.gio + 'ª')}` },
+    { key: 'gio', label: 'G.', l: true, sticky: true, html: (r) => (r.giocata ? `<a href="#/${encodeURIComponent(state.seasonId)}/partita?i=${r.id}" title="Apri il tabellino">${h(gLabel(r.label) || r.gio + 'ª')}</a>` : h(gLabel(r.label) || r.gio + 'ª')) },
     { key: 'dove', label: '', l: true, html: (r) => `<span class="chip">${r.dove === 'Casa' ? 'C' : 'F'}</span>` },
     { key: 'avv', label: 'Avversario', l: true, html: (r) => `<b>${h(r.avv)}</b>` },
     { key: 'ris', label: '', html: (r) => (r.giocata ? `<span class="res ${r.ris}">${r.ris}</span>` : '<span class="dim">–</span>') },
@@ -526,6 +529,112 @@ function viewStatistiche(s) {
   <p class="note" style="margin-top:0.5rem">I numeri accanto alle squadre sono i fantapunti, quelli col modificatore, gli stessi da cui derivano i gol.</p>`;
 }
 
+/* ---------------------------------------------------------------- partita */
+
+const RUOLO_LETTERA = { 1: 'P', 2: 'D', 3: 'C', 4: 'A', 5: 'P', 6: 'D', 7: 'C', 8: 'A' };
+
+async function loadTabellini(seasonId, gio) {
+  const k = `${seasonId}-${gio}`;
+  if (state.tabellini.has(k)) return state.tabellini.get(k);
+  const r = await fetch(`${DATA}tabellini/${encodeURIComponent(seasonId)}-${gio}.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`tabellino della ${gio}ª giornata non disponibile (HTTP ${r.status})`);
+  const j = await r.json();
+  state.tabellini.set(k, j);
+  return j;
+}
+
+async function viewPartita(s) {
+  const id = Number(state.params.get('i'));
+  const m = s.calendario.find((x) => x.id === id);
+  if (!m) return emptyState('Partita non trovata', 'Il collegamento non corrisponde a nessun incontro di questa stagione.');
+
+  const tornaA = `#/${encodeURIComponent(s.id)}/calendario?c=${m.compId}&gio=${m.gio}`;
+  const intestazione = `
+  <div class="viewhead">
+    <div>
+      <h2>${h(m.casa)} ${m.giocata ? `${m.golCasa}–${m.golOspite}` : '–'} ${h(m.ospite)}</h2>
+      <p>${h(m.comp)}${m.girone && !/unico/i.test(m.girone) ? ` · ${h(m.girone)}` : ''} · ${h(gLabel(m.label) || m.gio + 'ª')} giornata · Serie A ${m.gio}ª</p>
+    </div>
+    <a class="tab" href="${tornaA}" style="border:0">‹ torna al calendario</a>
+  </div>`;
+
+  let righe;
+  try {
+    righe = (await loadTabellini(s.id, m.gio)).filter((t) => t.incontroId === id);
+  } catch (err) {
+    return intestazione + emptyState('Tabellino non disponibile', err.message);
+  }
+  if (!righe.length) return intestazione + emptyState('Tabellino non disponibile', 'Questo incontro non ha un tabellino nel backup.');
+
+  const perSquadra = (sqId) => righe.find((t) => t.squadraId === sqId);
+  const blocchi = [
+    { t: perSquadra(m.casaId), nome: m.casa, dove: 'Casa', fp: m.fpCasa, punti: m.fpBaseCasa, gol: m.golCasa },
+    { t: perSquadra(m.ospiteId), nome: m.ospite, dove: 'Fuori', fp: m.fpOspite, punti: m.fpBaseOspite, gol: m.golOspite },
+  ].filter((b) => b.t);
+
+  return intestazione + `<div class="grid grid--2">${blocchi.map(bloccoSquadra).join('')}</div>
+  <p class="note" style="margin-top:0.75rem">Il <b>parziale</b> è la somma dei fantavoti degli undici che hanno contato: è il punteggio <b>senza modificatore</b>. Sommando fattore campo e modificatori si ottiene il <b>totale fanta</b>, quello che genera i gol.</p>`;
+}
+
+function bloccoSquadra(b) {
+  const t = b.t;
+  const titolari = t.giocatori.filter((g) => g.conta);
+  const altri = t.giocatori.filter((g) => !g.conta);
+
+  const cols = [
+    {
+      key: 'ruolo', label: '', l: true, sortable: false,
+      html: (g) => {
+        const r = Math.abs(g.ruolo);
+        const l = RUOLO_LETTERA[r] ?? '·';
+        const entrato = r >= 5 && r <= 8;
+        return `<span class="chip chip--role" title="${entrato ? 'dalla panchina' : 'titolare'}">${l}${entrato ? '<span aria-hidden="true">↑</span>' : ''}</span>`;
+      },
+    },
+    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (g) => `<b>${h(g.nome)}</b>` },
+    { key: 'serieA', label: 'Squadra', l: true, html: (g) => (/^\{/.test(g.serieA) ? `<span class="dim">${h(g.serieA.replace(/[{}]/g, '').toLowerCase())}</span>` : h(g.serieA)) },
+    { key: 'voto', label: 'Voto', html: (g) => (g.voto == null ? '<span class="dim">sv</span>' : f1.format(g.voto)) },
+    {
+      key: 'modif', label: 'Bonus', title: 'Bonus e malus del giocatore',
+      html: (g) => {
+        if (g.modif == null) return '<span class="dim">—</span>';
+        if (g.modif === 0) return '<span class="dim">0</span>';
+        return `<span class="${g.modif > 0 ? 'res V' : 'res P'}">${g.modif > 0 ? '+' : ''}${f1.format(g.modif)}</span>`;
+      },
+    },
+    { key: 'fantavoto', label: 'Fantavoto', cls: 'strong', html: (g) => (g.fantavoto == null ? '<span class="dim">sv</span>' : f1.format(g.fantavoto)) },
+  ];
+
+  const somma = titolari.reduce((a, g) => a + (g.fantavoto ?? 0), 0);
+  const voci = [
+    ...(t.fattoreCampo ? [{ nome: 'Fattore campo', v: t.fattoreCampo }] : []),
+    ...t.modificatori.filter((x) => x.v !== 0),
+  ];
+
+  return `
+  <div class="panel panel--flush">
+    <div class="rowhead">${h(b.nome)} <span>${h(b.dove)} · ${b.gol} gol</span></div>
+    ${t.senzaVoti
+      ? `<div class="empty"><b>Voti non presenti nel backup</b>Di questa partita restano solo i totali di squadra.</div>`
+      : `${table(cols, titolari.length ? titolari : t.giocatori, { id: `part-${t.squadraId}-a` })}
+         ${!t.ricostruito ? `<p class="note" style="margin:0.5rem 0.75rem">Non è stato possibile stabilire con certezza quali undici hanno contato: la somma dei fantavoti non coincide col parziale dichiarato. Qui sono elencati tutti i convocati.</p>` : ''}
+         ${titolari.length && altri.length ? `
+           <details>
+             <summary>Panchina e non utilizzati · ${altri.length}</summary>
+             ${table(cols, altri, { id: `part-${t.squadraId}-b` })}
+           </details>` : ''}`}
+    <dl class="deflist" style="padding:0.75rem 1rem; border-top:1px solid var(--line)">
+      <dt>Parziale <span class="dim">senza modificatore</span></dt><dd>${n(t.parziale, 1)}</dd>
+      ${voci.map((x) => `<dt>${h(x.nome)}</dt><dd class="${x.v > 0 ? 'res V' : 'res P'}">${x.v > 0 ? '+' : ''}${f1.format(x.v)}</dd>`).join('')}
+      <dt class="strong">Totale fanta</dt><dd class="strong">${n(t.totale, 1)}</dd>
+      <dt>Gol</dt><dd class="strong">${t.gol}</dd>
+      ${t.rigori ? `<dt>Calci di rigore</dt><dd class="strong">${t.rigori.gol}</dd>` : ''}
+    </dl>
+    ${t.rigori ? `<p class="note" style="margin:0 1rem 1rem">Rigoristi: ${h(t.rigori.lista.map((nome, i) => `${nome} (${t.rigori.voti[i] ?? 'sv'})`).join(', '))}</p>` : ''}
+    ${!t.senzaVoti && titolari.length ? `<p class="note" style="margin:0 1rem 1rem">${titolari.length} giocatori conteggiati, somma ${f1.format(somma)}.</p>` : ''}
+  </div>`;
+}
+
 /* --------------------------------------------------------------- palmares */
 
 function viewPalmares() {
@@ -664,6 +773,8 @@ const VIEWS = {
   calendario: { label: 'Calendario', render: viewCalendario },
   rose: { label: 'Rose', render: viewRose },
   statistiche: { label: 'Statistiche', render: viewStatistiche },
+  // Raggiungibile dal risultato nel calendario, non dalle linguette.
+  partita: { label: 'Partita', render: viewPartita, nascosta: true },
 };
 const GLOBALI = {
   palmares: { label: 'Palmarès', render: viewPalmares },
@@ -672,7 +783,7 @@ const GLOBALI = {
 
 function renderTabs() {
   tabsEl.innerHTML =
-    Object.entries(VIEWS).map(([k, v]) =>
+    Object.entries(VIEWS).filter(([, v]) => !v.nascosta).map(([k, v]) =>
       `<a class="tab" href="#/${encodeURIComponent(state.seasonId ?? '')}/${k}"${state.view === k ? ' aria-current="page"' : ''}>${v.label}</a>`).join('') +
     Object.entries(GLOBALI).map(([k, v]) =>
       `<a class="tab" href="#/${k}"${state.view === k ? ' aria-current="page"' : ''}>${v.label}</a>`).join('');
@@ -714,7 +825,8 @@ async function route() {
     } else {
       const s = await loadSeason(seasonId);
       document.title = `${s.lega} ${s.anno ?? ''} · ${VIEWS[view].label}`;
-      app.innerHTML = `<div class="view">${VIEWS[view].render(s)}</div>`;
+      // Alcune viste caricano dati aggiuntivi (i tabellini), quindi sono async.
+      app.innerHTML = `<div class="view">${await VIEWS[view].render(s)}</div>`;
     }
   } catch (err) {
     app.innerHTML = `<div class="panel"><div class="empty"><b>Dati non disponibili</b>${h(err.message)}<br><br>
