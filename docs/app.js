@@ -47,7 +47,8 @@ const teamCell = (nome, allenatore) =>
 
 function setHash(view, params) {
   const q = params && [...params.keys()].length ? '?' + params.toString() : '';
-  location.hash = view === 'albo' ? `#/albo${q}` : `#/${state.seasonId}/${view}${q}`;
+  // Le viste globali vivono su un hash senza stagione.
+  location.hash = GLOBALI[view] ? `#/${view}${q}` : `#/${state.seasonId}/${view}${q}`;
 }
 
 /* ------------------------------------------------------------------ dati */
@@ -724,7 +725,7 @@ function viewPalmares() {
   <div class="viewhead">
     <div>
       <h2>Palmarès</h2>
-      <p>Trofei vinti da ogni squadra nelle ${idx.stagioni.length} stagioni in archivio${idx.stagioni.length ? `, dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}` : ''}</p>
+      <p>Trofei vinti da ogni squadra: le ${idx.stagioni.length} stagioni in archivio${idx.stagioni.length ? ` (${h(idx.stagioni[idx.stagioni.length - 1].anno)} → ${h(idx.stagioni[0].anno)})` : ''}, l'era precedente dall'albo interno ai backup e le coppe europee inter-lega</p>
     </div>
   </div>
   ${table(cols, p.righe, { id: 'palmares', rowClass: (r) => (r.totale ? '' : 'dim') })}
@@ -821,16 +822,129 @@ function viewFranchigie() {
   ${table(presCols, c.presidenti, { id: 'presidenti' })}`;
 }
 
+/* ------------------------------------------- rose sulla nuova piattaforma */
+
+// Le rose dell'ultima stagione FCM trasposte sul listone Fantacalcio.it, per
+// vedere ruoli e quotazioni di ogni giocatore sulla piattaforma nuova. I dati
+// stanno in docs/rose-fantagazz.json, generato da ruoli/genera-rose-fantagazz.py:
+// la fonte sono i file di ruoli/, non i backup, quindi vive fuori da docs/data/
+// (che il build svuota a ogni run).
+async function loadRoseFg() {
+  if (state.roseFg) return state.roseFg;
+  const r = await fetch('rose-fantagazz.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`rose-fantagazz.json non raggiungibile (HTTP ${r.status})`);
+  state.roseFg = await r.json();
+  return state.roseFg;
+}
+
+async function viewRoseFg() {
+  const dati = await loadRoseFg();
+  const sqNome = state.params.get('sq') || dati.squadre[0].nome;
+  const team = dati.squadre.find((s) => s.nome === sqNome) ?? dati.squadre[0];
+  const q = (state.params.get('q') ?? '').toLowerCase();
+  const filtered = q
+    ? team.giocatori.filter((g) => g.nome.toLowerCase().includes(q) || (g.nomeFg ?? '').toLowerCase().includes(q) || (g.squadra ?? '').toLowerCase().includes(q))
+    : team.giocatori;
+
+  const cambi = team.giocatori.filter((g) => g.r && g.r !== g.ruoloFcm).length;
+  const nonQuotati = team.giocatori.filter((g) => !g.r).length;
+  // Regole della migrazione: si porta un giocatore nel 2026/27 rinnovandogli il
+  // contratto (1 vincolo per ruolo + 1 opzione in tutto), ma solo se è a listino
+  // e il contratto è in scadenza. Chi ha più di un anno resta senza usare nulla.
+  // I portieri sono fuori dai rinnovi e non compaiono proprio (esclusi dal JSON).
+  const vincolabile = (g) => Boolean(g.r) && g.anni === 1;
+  const vincolabili = team.giocatori.filter(vincolabile).length;
+  const sottoContratto = team.giocatori.filter((g) => g.r && g.anni > 1).length;
+
+  // Il gruppo è il ruolo sul listone nuovo — è con quello che si giocherà — e
+  // chi arriva da un ruolo diverso lo dichiara sulla riga ("prima A"). Chi non
+  // è a listino non ha un ruolo nuovo: resta nel gruppo del suo ruolo FCM.
+  const gruppi = ['D', 'C', 'A'].map((ruolo) => ({
+    ruolo, players: filtered.filter((g) => (g.r ?? g.ruoloFcm) === ruolo),
+  })).filter((g) => g.players.length);
+
+  const cols = [
+    {
+      key: 'r', label: '', l: true, sortable: false,
+      html: (g) => `<span class="chip chip--role">${h(g.r ?? g.ruoloFcm)}</span>${g.r && g.r !== g.ruoloFcm ? ` <span class="chip chip--brand" title="Su FCM era tra i ${(RUOLI[g.ruoloFcm] ?? g.ruoloFcm).toLowerCase()}">prima ${h(g.ruoloFcm)}</span>` : ''}`,
+    },
+    {
+      key: 'nome', label: 'Giocatore', l: true, sticky: true,
+      // Barrato = non più a listino: resta in elenco, ma è dichiarato cancellato.
+      html: (g) => (g.r ? cellaNome(g.nome) : `<s title="Non è sul listone Fantacalcio.it 2026/27">${cellaNome(g.nome)}</s>`),
+    },
+    {
+      key: 'squadra', label: 'Squadra', l: true,
+      html: (g) => (g.r
+        ? `${h(g.squadra)}${g.nota ? ` <span class="dim" title="${h(g.nota === 'cambio squadra' ? 'ha cambiato squadra rispetto alla lista FCM' : 'abbinamento dei nomi col listone da verificare: ' + g.nota)}">*</span>` : ''}`
+        : `<span class="dim">${h(g.squadra)}</span>`),
+    },
+    { key: 'costo', label: 'Costo', title: 'Crediti pagati su FCM', dec: 0, cls: 'sep' },
+    { key: 'anni', label: 'Contratto', title: 'Anni di contratto rimanenti', dec: 0, hide: true },
+    {
+      key: 'rinnovo', label: 'Rinnovo', title: 'Chi si può portare nel 2026/27: 1 vincolo per ruolo più 1 opzione in tutto, solo su giocatori a listino col contratto in scadenza',
+      l: true, cls: 'sep', get: (g) => (!g.r ? 2 : g.anni > 1 ? 1 : 0),
+      html: (g) => (!g.r
+        ? `<span class="res P" title="${g.anni > 1 ? 'Il contratto sarebbe ancora valido, ma il giocatore non è sul listone 2026/27' : 'Non è sul listone 2026/27: non si può vincolare né opzionare'}">non a listino</span>`
+        : g.anni > 1
+          ? `<span class="res P" title="Contratto ancora in corso (${g.anni} anni): resta in rosa senza usare vincolo né opzione, ma non è più vincolabile né opzionabile">sotto contratto</span>`
+          : '<span class="res V" title="Contratto in scadenza: si può tenere con un vincolo di ruolo o con l’opzione">vincolabile</span>'),
+    },
+  ];
+
+  return `
+  <div class="toolbar">
+    <div class="field">
+      <label for="rosa-select">Squadra</label>
+      <select id="rosa-select">
+        ${dati.squadre.map((s) => `<option value="${h(s.nome)}"${s.nome === team.nome ? ' selected' : ''}>${h(s.nome)}</option>`).join('')}
+      </select>
+    </div>
+    <input type="search" id="rosa-q" placeholder="Cerca giocatore o squadra…" value="${h(state.params.get('q') ?? '')}" aria-label="Cerca nella rosa">
+  </div>
+
+  <div class="viewhead">
+    <div>
+      <h2>${h(team.nome)}</h2>
+      <p>${h(team.presidente)} · la rosa a fine stagione sul listone Fantacalcio.it ${h(dati.stagione)}, senza i portieri (fuori dai rinnovi) · <b>${vincolabili} vincolabili</b>${
+        sottoContratto ? ` · ${sottoContratto} già sotto contratto` : ''} · ${
+        cambi ? `<b>${cambi} cambi${cambi === 1 ? 'o' : ''} di ruolo</b>` : 'nessun cambio di ruolo'}${
+        nonQuotati ? ` · ${nonQuotati} giocator${nonQuotati === 1 ? 'e' : 'i'} non più a listino` : ''}</p>
+    </div>
+  </div>
+
+  <div class="legenda">
+    <span class="res V">vincolabile</span>
+    <span class="chip chip--loss">contratto in corso · non vincolabile</span>
+    <span class="chip chip--loss"><s>rimosso dal listone</s></span>
+    <span class="chip chip--gold">cambio di ruolo</span>
+  </div>
+
+  ${filtered.length ? gruppi.map((g) => `
+    <div class="panel panel--flush" style="margin-bottom:0.75rem">
+      <div class="rowhead">${RUOLI[g.ruolo]}<span>${g.players.length}${
+        g.players.some(vincolabile) ? ` · ${g.players.filter(vincolabile).length} vincolabili` : ''}</span></div>
+      ${table(cols, g.players, {
+        id: `rosefg-${g.ruolo}`,
+        // Rosso = non vincolabile (rimosso dal listone o con contratto in corso).
+        rowClass: (p) => (!p.r || p.anni > 1 ? 'z-blocco' : p.r !== p.ruoloFcm ? 'z-cambio' : ''),
+      })}
+    </div>`).join('') : emptyState('Nessun risultato', `Nessun giocatore corrisponde a “${state.params.get('q')}”.`)}`;
+}
+
 /* ------------------------------------------------------------------- albo */
 
 function viewAlbo() {
   const idx = state.index;
   const st = idx.storico ?? {};
+  const eu = idx.europee ?? { competizioni: [], righe: [] };
   // Le stagioni in archivio, poi quelle dell'era precedente ricavate dall'albo
-  // interno ai backup: colonne unite, righe in continuità.
+  // interno ai backup: colonne unite, righe in continuità. Le coppe europee
+  // (inter-lega, da coppe-europee.json) si fondono nelle righe per annata.
   const comps = [...new Set([
     ...idx.stagioni.flatMap((s) => (s.albo ?? []).map((a) => a.competizione)),
     ...(st.righe ?? []).flatMap((r) => Object.keys(r.per)),
+    ...eu.competizioni,
   ])];
 
   const righeAlbo = [
@@ -848,12 +962,27 @@ function viewAlbo() {
     })),
   ];
 
+  // Coppe europee: nella riga dell'annata se esiste, altrimenti riga nuova
+  // (es. 2025/26, vinta prima che la stagione entrasse in archivio).
+  for (const r of eu.righe) {
+    let riga = righeAlbo.find((x) => String(x.anno) === String(r.anno));
+    if (!riga) {
+      riga = { anno: r.anno, id: null, pre: false, per: {} };
+      const inizio = Number(String(r.anno).slice(0, 4));
+      const i = righeAlbo.findIndex((x) => Number(String(x.anno).slice(0, 4)) < inizio);
+      if (i === -1) righeAlbo.push(riga); else righeAlbo.splice(i, 0, riga);
+    }
+    for (const [c, v] of Object.entries(r.per)) riga.per[c] = { vincitore: v.vincitore, dettaglio: v.dettaglio };
+  }
+
   const alboCols = [
     {
       key: 'anno', label: 'Stagione', l: true, sticky: true,
       html: (r) => (r.pre
         ? `<b class="dim" title="prima dell'archivio: nessun backup completo">${h(r.anno)}</b>`
-        : `<a href="#/${encodeURIComponent(r.id)}/classifica"><b>${h(r.anno ?? r.id)}</b></a>`),
+        : r.id
+          ? `<a href="#/${encodeURIComponent(r.id)}/classifica"><b>${h(r.anno ?? r.id)}</b></a>`
+          : `<b title="stagione non ancora in archivio: per ora solo le coppe europee">${h(r.anno)}</b>`),
     },
     ...comps.map((c) => ({
       key: c, label: c, l: true, sortable: false,
@@ -892,7 +1021,8 @@ function viewAlbo() {
     <div>
       <h2>Albo d'oro</h2>
       <p>${idx.stagioni.length} stagioni in archivio, dal ${h(idx.stagioni[idx.stagioni.length - 1].anno)} al ${h(idx.stagioni[0].anno)}${
-        (st.righe ?? []).length ? ` · più ${st.righe.length} stagioni precedenti dall'albo interno ai backup` : ''}</p>
+        (st.righe ?? []).length ? ` · più ${st.righe.length} stagioni precedenti dall'albo interno ai backup` : ''}${
+        eu.righe.length ? ' · coppe europee inter-lega dichiarate dalla lega' : ''}</p>
     </div>
   </div>
   ${table(alboCols, righeAlbo, { id: 'albo' })}
@@ -919,6 +1049,7 @@ const GLOBALI = {
   palmares: { label: 'Palmarès', render: viewPalmares },
   albo: { label: "Albo d'oro", render: viewAlbo },
   franchigie: { label: 'Franchigie', render: viewFranchigie },
+  'rose-2026-27': { label: 'Rose 2026/27', render: viewRoseFg },
 };
 
 function renderTabs() {
@@ -961,7 +1092,8 @@ async function route() {
   try {
     if (GLOBALI[view]) {
       document.title = `${state.index.lega} · ${GLOBALI[view].label}`;
-      app.innerHTML = `<div class="view">${GLOBALI[view].render()}</div>`;
+      // Anche una vista globale può caricare dati aggiuntivi (le rose 2026/27).
+      app.innerHTML = `<div class="view">${await GLOBALI[view].render()}</div>`;
     } else {
       const s = await loadSeason(seasonId);
       document.title = `${s.lega} ${s.anno ?? ''} · ${VIEWS[view].label}`;

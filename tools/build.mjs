@@ -324,6 +324,56 @@ for (const r of storico.filter((x) => x.posizione === 1)) {
   t.totale++;
   palmares.set(k, t);
 }
+// Coppe europee: le competizioni inter-lega contro la Zibelliga non sono nei
+// backup (le avversarie stanno in altre leghe), quindi i vincitori vengono da
+// coppe-europee.json, dichiarato a mano dalla lega. Contano solo le vittorie
+// Premiershit: la regola di esclusione è documentata nel file stesso.
+const ORDINE_EUROPEE = ['Champions League', 'Europa League', 'Supercoppa Europea', 'Coppa Intercontinentale'];
+const europeeRighe = new Map(); // etichetta anno → { anno, per }
+const euFile = path.join(repo, 'coppe-europee.json');
+if (fs.existsSync(euFile)) {
+  let europee = null;
+  try { europee = JSON.parse(fs.readFileSync(euFile, 'utf8')); }
+  catch (e) { console.error(`⚠ coppe-europee.json non valido (${e.message}): ignorato`); }
+  if (europee?.vittorie?.length) {
+    console.log('\nCoppe europee (coppe-europee.json, solo vittorie Premiershit):');
+    for (const v of europee.vittorie) {
+      const franchigia = v.franchigia ?? franchigiaDi(v.squadra);
+      if (v.giaNellAlboInterno) {
+        console.log(`  · ${v.competizione} ${v.stagione} (${v.squadra}): già nell'albo interno, non contata due volte`);
+        continue;
+      }
+      const inizio = Number(v.stagione.slice(0, 4));
+      const s = index.find((x) => x.anno === v.stagione);
+      // etichetta coerente con l'albo: annata se la stagione esiste (o esisterà),
+      // anno secco per l'era pre-archivio.
+      const etichetta = s ? s.anno : inizio < annoMinArchivio ? String(inizio) : v.stagione;
+      const dettaglio = [v.nota, franchigia !== v.squadra ? `oggi ${franchigia}` : ''].filter(Boolean).join(' · ');
+
+      const t = palmares.get(franchigia) ?? { nome: franchigia, exNomi: [], per: {}, totale: 0 };
+      if (v.squadra !== franchigia && !t.exNomi.includes(v.squadra)) t.exNomi.push(v.squadra);
+      (t.per[v.competizione] ??= []).push({
+        anno: etichetta,
+        ...(s ? { id: s.id } : {}),
+        come: v.squadra,
+        dettaglio: v.nota ?? '',
+        ...(inizio < annoMinArchivio ? { preArchivio: true } : {}),
+        europea: true,
+      });
+      t.totale++;
+      palmares.set(franchigia, t);
+
+      const riga = europeeRighe.get(etichetta) ?? { anno: etichetta, per: {} };
+      riga.per[v.competizione] = { vincitore: v.squadra, franchigia, dettaglio };
+      europeeRighe.set(etichetta, riga);
+      console.log(`  · ${v.competizione} ${v.stagione}: ${v.squadra}${franchigia !== v.squadra ? ` (oggi ${franchigia})` : ''}${s ? '' : inizio < annoMinArchivio ? ' [pre-archivio]' : ' [stagione non in archivio]'}`);
+    }
+    console.log('  · le vittorie Zibelliga e Castellina del documento restano fuori (regola nel file)');
+    for (const comp of ORDINE_EUROPEE) {
+      if (!ordineComp.includes(comp) && [...palmares.values()].some((t) => t.per[comp])) ordineComp.push(comp);
+    }
+  }
+}
 for (const t of palmares.values()) {
   for (const comp of Object.keys(t.per)) {
     // Prima le annate recenti: gli anni pre-archivio sono numeri secchi.
@@ -354,6 +404,13 @@ fs.writeFileSync(
     stagioni: index,
     allTime: allTimeRows,
     palmares: { competizioni: ordineComp, righe: palmaresRows },
+    // Righe delle coppe europee per l'albo d'oro: la vista le fonde nelle righe
+    // di stagione esistenti (per etichetta) e crea righe nuove per le annate
+    // non ancora in archivio (es. 2025/26).
+    europee: {
+      competizioni: ORDINE_EUROPEE.filter((c) => [...europeeRighe.values()].some((r) => r.per[c])),
+      righe: [...europeeRighe.values()].sort((a, b) => String(b.anno).localeCompare(String(a.anno), 'it')),
+    },
     continuita: {
       stagioni: stagioniContinuita.map((s) => ({ etichetta: s.etichetta, anno: s.anno, fonte: s.fonte })),
       catene: catene.map((c) => ({

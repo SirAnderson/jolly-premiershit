@@ -390,6 +390,14 @@ tr.z-champ td.pos { color: var(--gold); font-weight: 700; }
 tr.z-champ td.sticky { background: color-mix(in oklch, var(--gold-wash) 55%, var(--surface)); }
 tr.z-last td.pos { color: var(--loss); }
 
+/* Rose 2026/27: riga gialla per i cambi di ruolo (come nell'excel), riga rossa
+   per chi non è vincolabile (contratto in corso, o rimosso dal listone: quello
+   ha anche il nome barrato), riga spenta per i portieri (mai vincolabili) */
+tr.z-cambio td { background: var(--gold-wash); }
+tr.z-blocco td { background: var(--loss-wash); }
+tr.z-blocco s { text-decoration-thickness: 1px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+
 /* --------------------------------------------------------------- badge/chip */
 
 .chip {
@@ -406,6 +414,7 @@ tr.z-last td.pos { color: var(--loss); }
 }
 .chip--brand { background: var(--brand-wash); color: var(--brand); }
 .chip--gold { background: var(--gold-wash); color: var(--gold); }
+.chip--loss { background: var(--loss-wash); color: var(--loss); }
 .chip--role { min-width: 1.15rem; justify-content: center; }
 
 .forma { display: inline-flex; gap: 2px; }

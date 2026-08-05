@@ -1,0 +1,33 @@
+{
+  "_fonte": "Albo d'oro Zibelliga-Coppe Europee-AGG.docx (in radice al repo): albi delle quattro coppe inter-lega giocate contro la Zibelliga (ex lega di Castellina), dal 2004/05.",
+  "_regola": "Contano solo le vittorie di squadre Jolly Premiershit, quelle marcate '(JOLLY PREMIERSHIT)' nel documento. Le voci coi soli nomi dei presidenti sono le squadre Zibelliga delle stesse persone e restano fuori: Mana & Mello (CL 2020/21, Supercoppa 2021/22) è Zibelliga; il Delle di Winning Eleven È UN ALTRO DELLE, non Sir; La Raza (Pedar & Oddi), La Luce (Boni & Freschi) e Birra Moretti (Mamo) sono Zibelliga. Confermato dalla lega, agosto 2026.",
+  "_nomi": "squadra = nome dell'epoca con la grafia dell'archivio (es. 'ChinaGhebber' nel 2019/20, 'Hamana Club' nel 2016/17), così il build lo riconduce da solo alla franchigia. 'franchigia' esplicita solo quando l'archivio non conosce quel nome: Spartak Oddamnation, che il documento dichiara essere l'ex nome di RC Auto (oggi Top Team).",
+  "vittorie": [
+    { "competizione": "Champions League", "stagione": "2013/14", "squadra": "Spartak Oddamnation", "franchigia": "Top Team",
+      "giaNellAlboInterno": true,
+      "nota": "l'albo interno la registra già come 'Champions League 2013' di Seven Heaven (stessa franchigia, AdOF conserva un solo nome): non va contata due volte" },
+    { "competizione": "Champions League", "stagione": "2015/16", "squadra": "Hamana Club" },
+    { "competizione": "Champions League", "stagione": "2019/20", "squadra": "ChinaGhebber" },
+
+    { "competizione": "Europa League", "stagione": "2014/15", "squadra": "ChinaGabber" },
+    { "competizione": "Europa League", "stagione": "2015/16", "squadra": "RC Auto" },
+    { "competizione": "Europa League", "stagione": "2017/18", "squadra": "Hamana State Warriors" },
+    { "competizione": "Europa League", "stagione": "2020/21", "squadra": "Top Team" },
+    { "competizione": "Europa League", "stagione": "2023/24", "squadra": "Bancomat" },
+    { "competizione": "Europa League", "stagione": "2024/25", "squadra": "Baroque Works" },
+    { "competizione": "Europa League", "stagione": "2025/26", "squadra": "Hellfire F.C." },
+
+    { "competizione": "Supercoppa Europea", "stagione": "2014/15", "squadra": "RC Auto" },
+    { "competizione": "Supercoppa Europea", "stagione": "2016/17", "squadra": "Hamana Club" },
+    { "competizione": "Supercoppa Europea", "stagione": "2025/26", "squadra": "Baroque Works" },
+
+    { "competizione": "Coppa Intercontinentale", "stagione": "2015/16", "squadra": "Los Pollos Chiarenzanos" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2016/17", "squadra": "Real Colizzati" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2017/18", "squadra": "Acqua Brillante" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2018/19", "squadra": "ChinaGhebber" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2019/20", "squadra": "Piazza Affari" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2021/22", "squadra": "Top Team" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2023/24", "squadra": "Baroque Works" },
+    { "competizione": "Coppa Intercontinentale", "stagione": "2024/25", "squadra": "Baroque Works", "nota": "edizione Club World Cup" }
+  ]
+}

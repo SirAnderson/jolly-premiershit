@@ -4,8 +4,8 @@ Archivio storico della lega di fantacalcio **Jolly Premiershit**: sito statico c
 consultabili i backup FMS di tutte le stagioni.
 
 - **Online**: <https://siranderson.github.io/jolly-premiershit/> · repo `SirAnderson/jolly-premiershit`
-- **Stato**: 10 stagioni in archivio (2015/16 → 2024/25), 15 stagioni ricostruite (2009 →
-  2024/25), 4.076 tabellini, 1.330 giocatori distinti
+- **Stato**: 11 stagioni in archivio (2015/16 → 2025/26), 16 stagioni ricostruite (2009 →
+  2025/26), 4.484 tabellini, 1.417 giocatori distinti
 - Il README spiega il *cosa* per un lettore umano. Questo file spiega il *perché* e le
   trappole: leggilo prima di toccare parser o dati.
 
@@ -36,6 +36,13 @@ cartelle js_*_fms / js_*_fcm        i backup, FUORI dal repo (in Downloads o in 
 **non vanno mai riscritti**: ogni correzione passa da `correzioni.json`, così il dato resta
 distinguibile dalla correzione.
 
+Caso a parte: la pagina **Rose 2026/27** (migrazione della lega a Fantacalcio.it) legge
+`docs/rose-fantagazz.json`, generato da `ruoli/genera-rose-fantagazz.py` (Python + openpyxl)
+dai file di `ruoli/`, non dai backup. Sta in `docs/` e **non** in `docs/data/` perché il
+build svuota `docs/data/` a ogni run e lo cancellerebbe. L'abbinamento dei nomi fra le due
+piattaforme e le sue trappole (omonimi, iniziali, cognomi composti) sono documentati in
+testa allo script.
+
 ## Il principio che regge tutto: verificare, non assumere
 
 Ogni informazione dedotta dai backup è confrontata con una fonte indipendente, e quando la
@@ -44,8 +51,8 @@ del progetto: mantienila.
 
 - Le classifiche del file sono confrontate col **ricalcolo dagli incontri**; ogni differenza
   è un avviso di build.
-- Il totale di ogni tabellino è confrontato col fantapunteggio del calendario: **4.076 su
-  4.076 coincidono**.
+- Il totale di ogni tabellino è confrontato col fantapunteggio del calendario: **4.484 su
+  4.484 coincidono**.
 - Quali undici hanno contato in una partita non è nei dati: si ricostruisce con due regole
   accettate solo se la somma torna col parziale dichiarato (99,5% dei casi). Nei 21 tabellini
   senza voti e nell'unico caso inspiegato la pagina scrive che non lo sa.
@@ -109,6 +116,13 @@ Gli alias dei presidenti **non sono cosmetici**: senza Sir=Delle, Real Colizzati
 F.C. sembra un passaggio di mano invece di un cambio di nome. E i soprannomi di **una sola
 lettera** contano: la "R" di Top Team è una persona (un filtro `length > 1` creava due
 passaggi di mano inesistenti).
+
+**`coppe-europee.json`** — vittorie nelle coppe inter-lega contro la Zibelliga (Champions,
+Europa League, Supercoppa Europea, Intercontinentale), assenti dai backup: fonte è il docx
+in radice al repo. Contano solo le vittorie Premiershit; le voci coi nomi dei presidenti
+sono squadre Zibelliga delle stesse persone (il Delle di Winning Eleven **è un altro
+Delle**, non Sir). La CL 2013/14 è già nell'albo interno come "Seven Heaven 2013": il file
+la marca `giaNellAlboInterno` e il build la salta dichiarandolo.
 
 **`franchigie.json`** — override dell'identità delle squadre. **Oggi vuoto**, perché le
 unioni si derivano dalla ricostruzione; conserva le `_decisioni` prese sui casi ambigui. Le
