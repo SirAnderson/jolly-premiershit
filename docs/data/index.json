@@ -1,7 +1,40 @@
 {
- "generato": "2026-08-05T07:30:44.953Z",
+ "generato": "2026-08-05T08:57:21.775Z",
  "lega": "Jolly Premiershit",
  "stagioni": [
+  {
+   "id": "2025-26",
+   "lega": "Jolly Premiershit",
+   "stagione": 17,
+   "anno": "2025/26",
+   "cartella": "js_2025-26_17_fms",
+   "squadre": 10,
+   "giornate": 36,
+   "campione": "Bancomat",
+   "albo": [
+    {
+     "competizione": "Campionato",
+     "vincitore": "Bancomat",
+     "allenatore": "Gaul Fede e Peter",
+     "dettaglio": "68 pt",
+     "tipo": "campionato"
+    },
+    {
+     "competizione": "Coppa Jolly",
+     "vincitore": "Arro-Gandhi",
+     "allenatore": "Dag e Mascia",
+     "dettaglio": "Arro-Gandhi 3-1 Acqua Brillante",
+     "tipo": "coppa"
+    },
+    {
+     "competizione": "Supercoppa Jolly",
+     "vincitore": "Top Team",
+     "allenatore": "R e Andre",
+     "dettaglio": "Piazza Affari 0-2 Top Team",
+     "tipo": "coppa"
+    }
+   ]
+  },
   {
    "id": "2024-25",
    "lega": "Jolly Premiershit",
@@ -321,6 +354,96 @@
  ],
  "allTime": [
   {
+   "nome": "Bancomat",
+   "allenatore": "Gaul, Peter e Fede",
+   "exNomi": [],
+   "stagioni": 11,
+   "pt": 610,
+   "g": 396,
+   "v": 178,
+   "n": 76,
+   "p": 142,
+   "gf": 740,
+   "gs": 637,
+   "totFp": 28799.5,
+   "titoli": 2,
+   "coppe": 1,
+   "podi": 6,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 1,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 6,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 9,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 7,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 1,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 2,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 7,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 5,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 2,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 2,
+     "nome": "Bancomat"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 2,
+     "nome": "Bancomat"
+    }
+   ],
+   "dr": 103,
+   "mediaPt": 1.54,
+   "mediaFp": 72.726,
+   "posMedia": 4
+  },
+  {
    "nome": "Baroque Works",
    "allenatore": "Manuel, Gugo e Pierini",
    "exNomi": [
@@ -329,20 +452,26 @@
     "New Day",
     "New Team"
    ],
-   "stagioni": 10,
-   "pt": 544,
-   "g": 360,
-   "v": 158,
-   "n": 70,
-   "p": 132,
-   "gf": 601,
-   "gs": 586,
-   "totFp": 25889.5,
+   "stagioni": 11,
+   "pt": 601,
+   "g": 396,
+   "v": 173,
+   "n": 82,
+   "p": 141,
+   "gf": 678,
+   "gs": 639,
+   "totFp": 28563.5,
    "titoli": 1,
    "coppe": 4,
-   "podi": 4,
+   "podi": 5,
    "ultimi": 1,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 3,
+     "nome": "Baroque Works"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -404,29 +533,125 @@
      "nome": "New Team"
     }
    ],
-   "dr": 15,
-   "mediaPt": 1.51,
-   "mediaFp": 71.915,
-   "posMedia": 4.8
+   "dr": 39,
+   "mediaPt": 1.52,
+   "mediaFp": 72.13,
+   "posMedia": 4.64
+  },
+  {
+   "nome": "Acqua Brillante",
+   "allenatore": "Maggio e Martins",
+   "exNomi": [],
+   "stagioni": 11,
+   "pt": 591,
+   "g": 396,
+   "v": 171,
+   "n": 78,
+   "p": 147,
+   "gf": 688,
+   "gs": 632,
+   "totFp": 28541.5,
+   "titoli": 1,
+   "coppe": 1,
+   "podi": 4,
+   "ultimi": 0,
+   "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 2,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 4,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 5,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 7,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 3,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 1,
+     "nome": "Acqua Brillante"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 9,
+     "nome": "Acqua Brillante"
+    }
+   ],
+   "dr": 56,
+   "mediaPt": 1.49,
+   "mediaFp": 72.074,
+   "posMedia": 4.82
   },
   {
    "nome": "Piazza Affari",
    "allenatore": "Bob e Pedar",
    "exNomi": [],
-   "stagioni": 10,
-   "pt": 543,
-   "g": 360,
-   "v": 159,
-   "n": 66,
-   "p": 135,
-   "gf": 638,
-   "gs": 590,
-   "totFp": 26040,
+   "stagioni": 11,
+   "pt": 578,
+   "g": 396,
+   "v": 167,
+   "n": 77,
+   "p": 152,
+   "gf": 682,
+   "gs": 653,
+   "totFp": 28538,
    "titoli": 2,
    "coppe": 1,
    "podi": 5,
    "ultimi": 1,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 8,
+     "nome": "Piazza Affari"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -488,94 +713,10 @@
      "nome": "Piazza Affari"
     }
    ],
-   "dr": 48,
-   "mediaPt": 1.51,
-   "mediaFp": 72.333,
-   "posMedia": 4.2
-  },
-  {
-   "nome": "Bancomat",
-   "allenatore": "Gaul, Peter e Fede",
-   "exNomi": [],
-   "stagioni": 10,
-   "pt": 542,
-   "g": 360,
-   "v": 158,
-   "n": 68,
-   "p": 134,
-   "gf": 673,
-   "gs": 597,
-   "totFp": 26182,
-   "titoli": 1,
-   "coppe": 1,
-   "podi": 5,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 16,
-     "anno": "2024/25",
-     "pos": 6,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 15,
-     "anno": "2023/24",
-     "pos": 9,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 14,
-     "anno": "2022/23",
-     "pos": 7,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 12,
-     "anno": "2021/22",
-     "pos": 1,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 12,
-     "anno": "2020/21",
-     "pos": 2,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 7,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 5,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 2,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 8,
-     "anno": "2016/17",
-     "pos": 2,
-     "nome": "Bancomat"
-    },
-    {
-     "stagione": 7,
-     "anno": "2015/16",
-     "pos": 2,
-     "nome": "Bancomat"
-    }
-   ],
-   "dr": 76,
-   "mediaPt": 1.51,
-   "mediaFp": 72.728,
-   "posMedia": 4.3
+   "dr": 29,
+   "mediaPt": 1.46,
+   "mediaFp": 72.066,
+   "posMedia": 4.55
   },
   {
    "nome": "Hellfire F.C.",
@@ -583,20 +724,26 @@
    "exNomi": [
     "Real Colizzati"
    ],
-   "stagioni": 10,
-   "pt": 537,
-   "g": 360,
-   "v": 157,
-   "n": 66,
-   "p": 137,
-   "gf": 639,
-   "gs": 567,
-   "totFp": 25988,
+   "stagioni": 11,
+   "pt": 571,
+   "g": 396,
+   "v": 165,
+   "n": 76,
+   "p": 155,
+   "gf": 677,
+   "gs": 627,
+   "totFp": 28472.5,
    "titoli": 1,
    "coppe": 1,
    "podi": 4,
    "ultimi": 0,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 9,
+     "nome": "Hellfire F.C."
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -658,94 +805,10 @@
      "nome": "Real Colizzati"
     }
    ],
-   "dr": 72,
-   "mediaPt": 1.49,
-   "mediaFp": 72.189,
-   "posMedia": 5
-  },
-  {
-   "nome": "Acqua Brillante",
-   "allenatore": "Maggio e Martins",
-   "exNomi": [],
-   "stagioni": 10,
-   "pt": 528,
-   "g": 360,
-   "v": 154,
-   "n": 66,
-   "p": 140,
-   "gf": 626,
-   "gs": 587,
-   "totFp": 25938.5,
-   "titoli": 1,
-   "coppe": 1,
-   "podi": 3,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 16,
-     "anno": "2024/25",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 15,
-     "anno": "2023/24",
-     "pos": 3,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 14,
-     "anno": "2022/23",
-     "pos": 5,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 12,
-     "anno": "2021/22",
-     "pos": 4,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 12,
-     "anno": "2020/21",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 5,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 7,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 3,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 8,
-     "anno": "2016/17",
-     "pos": 1,
-     "nome": "Acqua Brillante"
-    },
-    {
-     "stagione": 7,
-     "anno": "2015/16",
-     "pos": 9,
-     "nome": "Acqua Brillante"
-    }
-   ],
-   "dr": 39,
-   "mediaPt": 1.47,
-   "mediaFp": 72.051,
-   "posMedia": 5.1
+   "dr": 50,
+   "mediaPt": 1.44,
+   "mediaFp": 71.9,
+   "posMedia": 5.36
   },
   {
    "nome": "Top Team",
@@ -753,20 +816,26 @@
    "exNomi": [
     "RC Auto"
    ],
-   "stagioni": 10,
-   "pt": 502,
-   "g": 360,
-   "v": 143,
-   "n": 73,
-   "p": 144,
-   "gf": 580,
-   "gs": 584,
-   "totFp": 25766,
+   "stagioni": 11,
+   "pt": 558,
+   "g": 396,
+   "v": 160,
+   "n": 78,
+   "p": 158,
+   "gf": 632,
+   "gs": 630,
+   "totFp": 28307,
    "titoli": 1,
-   "coppe": 1,
+   "coppe": 2,
    "podi": 1,
    "ultimi": 0,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 4,
+     "nome": "Top Team"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -828,96 +897,10 @@
      "nome": "RC Auto"
     }
    ],
-   "dr": -4,
-   "mediaPt": 1.39,
-   "mediaFp": 71.572,
-   "posMedia": 5.9
-  },
-  {
-   "nome": "Albanian Sniper",
-   "allenatore": "Jurgen, Alle E Oddi",
-   "exNomi": [
-    "Los Pollos Chiarenzanos"
-   ],
-   "stagioni": 10,
-   "pt": 501,
-   "g": 360,
-   "v": 143,
-   "n": 72,
-   "p": 145,
-   "gf": 600,
-   "gs": 595,
-   "totFp": 25846.5,
-   "titoli": 0,
-   "coppe": 3,
-   "podi": 3,
-   "ultimi": 0,
-   "posizioni": [
-    {
-     "stagione": 16,
-     "anno": "2024/25",
-     "pos": 8,
-     "nome": "Albanian Sniper"
-    },
-    {
-     "stagione": 15,
-     "anno": "2023/24",
-     "pos": 5,
-     "nome": "Albanian Sniper"
-    },
-    {
-     "stagione": 14,
-     "anno": "2022/23",
-     "pos": 2,
-     "nome": "Albanian Sniper"
-    },
-    {
-     "stagione": 12,
-     "anno": "2021/22",
-     "pos": 2,
-     "nome": "Albanian Sniper"
-    },
-    {
-     "stagione": 12,
-     "anno": "2020/21",
-     "pos": 4,
-     "nome": "Los Pollos Chiarenzanos"
-    },
-    {
-     "stagione": 11,
-     "anno": "2019/20",
-     "pos": 9,
-     "nome": "Los Pollos Chiarenzanos"
-    },
-    {
-     "stagione": 10,
-     "anno": "2018/19",
-     "pos": 2,
-     "nome": "Los Pollos Chiarenzanos"
-    },
-    {
-     "stagione": 9,
-     "anno": "2017/18",
-     "pos": 9,
-     "nome": "Los Pollos Chiarenzanos"
-    },
-    {
-     "stagione": 8,
-     "anno": "2016/17",
-     "pos": 8,
-     "nome": "Los Pollos Chiarenzanos"
-    },
-    {
-     "stagione": 7,
-     "anno": "2015/16",
-     "pos": 8,
-     "nome": "Los Pollos Chiarenzanos"
-    }
-   ],
-   "dr": 5,
-   "mediaPt": 1.39,
-   "mediaFp": 71.796,
-   "posMedia": 5.7
+   "dr": 2,
+   "mediaPt": 1.41,
+   "mediaFp": 71.482,
+   "posMedia": 5.73
   },
   {
    "nome": "Arro-Gandhi",
@@ -925,20 +908,26 @@
    "exNomi": [
     "The Animals"
    ],
-   "stagioni": 10,
-   "pt": 497,
-   "g": 360,
-   "v": 141,
-   "n": 74,
-   "p": 145,
-   "gf": 534,
-   "gs": 564,
-   "totFp": 25448.5,
+   "stagioni": 11,
+   "pt": 548,
+   "g": 396,
+   "v": 155,
+   "n": 83,
+   "p": 158,
+   "gf": 598,
+   "gs": 634,
+   "totFp": 28066,
    "titoli": 2,
-   "coppe": 4,
+   "coppe": 5,
    "podi": 4,
    "ultimi": 2,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 6,
+     "nome": "Arro-Gandhi"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -1000,10 +989,102 @@
      "nome": "The Animals"
     }
    ],
-   "dr": -30,
+   "dr": -36,
    "mediaPt": 1.38,
-   "mediaFp": 70.69,
-   "posMedia": 5.2
+   "mediaFp": 70.874,
+   "posMedia": 5.27
+  },
+  {
+   "nome": "Albanian Sniper",
+   "allenatore": "Jurgen, Alle E Oddi",
+   "exNomi": [
+    "Los Pollos Chiarenzanos"
+   ],
+   "stagioni": 11,
+   "pt": 532,
+   "g": 396,
+   "v": 151,
+   "n": 79,
+   "p": 166,
+   "gf": 635,
+   "gs": 654,
+   "totFp": 28296.5,
+   "titoli": 0,
+   "coppe": 3,
+   "podi": 3,
+   "ultimi": 1,
+   "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 10,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 16,
+     "anno": "2024/25",
+     "pos": 8,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 15,
+     "anno": "2023/24",
+     "pos": 5,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 14,
+     "anno": "2022/23",
+     "pos": 2,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 12,
+     "anno": "2021/22",
+     "pos": 2,
+     "nome": "Albanian Sniper"
+    },
+    {
+     "stagione": 12,
+     "anno": "2020/21",
+     "pos": 4,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 11,
+     "anno": "2019/20",
+     "pos": 9,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 10,
+     "anno": "2018/19",
+     "pos": 2,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 9,
+     "anno": "2017/18",
+     "pos": 9,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 8,
+     "anno": "2016/17",
+     "pos": 8,
+     "nome": "Los Pollos Chiarenzanos"
+    },
+    {
+     "stagione": 7,
+     "anno": "2015/16",
+     "pos": 8,
+     "nome": "Los Pollos Chiarenzanos"
+    }
+   ],
+   "dr": -19,
+   "mediaPt": 1.34,
+   "mediaFp": 71.456,
+   "posMedia": 6.09
   },
   {
    "nome": "ChinaGhebber",
@@ -1011,20 +1092,26 @@
    "exNomi": [
     "ChinaGabber"
    ],
-   "stagioni": 10,
-   "pt": 455,
-   "g": 360,
-   "v": 129,
-   "n": 68,
-   "p": 163,
-   "gf": 548,
-   "gs": 634,
-   "totFp": 25506.5,
+   "stagioni": 11,
+   "pt": 506,
+   "g": 396,
+   "v": 143,
+   "n": 77,
+   "p": 176,
+   "gf": 598,
+   "gs": 683,
+   "totFp": 28035.5,
    "titoli": 1,
    "coppe": 2,
    "podi": 1,
    "ultimi": 1,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 5,
+     "nome": "ChinaGhebber"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -1086,10 +1173,10 @@
      "nome": "ChinaGabber"
     }
    ],
-   "dr": -86,
-   "mediaPt": 1.26,
-   "mediaFp": 70.851,
-   "posMedia": 6.9
+   "dr": -85,
+   "mediaPt": 1.28,
+   "mediaFp": 70.797,
+   "posMedia": 6.73
   },
   {
    "nome": "Justice League Unlimited",
@@ -1099,20 +1186,26 @@
     "Hamana Club",
     "Boomerang"
    ],
-   "stagioni": 10,
-   "pt": 402,
-   "g": 360,
-   "v": 109,
-   "n": 75,
-   "p": 176,
-   "gf": 493,
-   "gs": 628,
-   "totFp": 25305,
+   "stagioni": 11,
+   "pt": 449,
+   "g": 396,
+   "v": 121,
+   "n": 86,
+   "p": 189,
+   "gf": 544,
+   "gs": 683,
+   "totFp": 27866,
    "titoli": 0,
    "coppe": 0,
    "podi": 0,
    "ultimi": 5,
    "posizioni": [
+    {
+     "stagione": 17,
+     "anno": "2025/26",
+     "pos": 7,
+     "nome": "Justice League Unlimited"
+    },
     {
      "stagione": 16,
      "anno": "2024/25",
@@ -1174,10 +1267,10 @@
      "nome": "Hamana Club"
     }
    ],
-   "dr": -135,
-   "mediaPt": 1.12,
-   "mediaFp": 70.292,
-   "posMedia": 7.9
+   "dr": -139,
+   "mediaPt": 1.13,
+   "mediaFp": 70.369,
+   "posMedia": 7.82
   }
  ],
  "palmares": {
@@ -1185,7 +1278,10 @@
    "Campionato",
    "Coppa Jolly",
    "Supercoppa Jolly",
-   "Champions League"
+   "Champions League",
+   "Europa League",
+   "Supercoppa Europea",
+   "Coppa Intercontinentale"
   ],
   "righe": [
    {
@@ -1194,6 +1290,26 @@
      "Animal Friends"
     ],
     "per": {
+     "Coppa Jolly": [
+      {
+       "anno": "2025/26",
+       "id": "2025-26",
+       "come": "Arro-Gandhi",
+       "dettaglio": "Arro-Gandhi 3-1 Acqua Brillante"
+      },
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Arro-Gandhi",
+       "dettaglio": "Arro-Gandhi 9-8 Hamana State Warriors"
+      },
+      {
+       "anno": "2010",
+       "come": "Animal Friends",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ],
      "Supercoppa Jolly": [
       {
        "anno": "2024/25",
@@ -1239,24 +1355,10 @@
        "dettaglio": "69 pt",
        "preArchivio": true
       }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2022/23",
-       "id": "2022-23",
-       "come": "Arro-Gandhi",
-       "dettaglio": "Arro-Gandhi 9-8 Hamana State Warriors"
-      },
-      {
-       "anno": "2010",
-       "come": "Animal Friends",
-       "dettaglio": "3 pt",
-       "preArchivio": true
-      }
      ]
     },
-    "totale": 9,
-    "stagioni": 10
+    "totale": 10,
+    "stagioni": 11
    },
    {
     "nome": "Piazza Affari",
@@ -1289,17 +1391,35 @@
        "come": "Piazza Affari",
        "dettaglio": "Hamana State Warriors 1-2 Piazza Affari"
       }
+     ],
+     "Coppa Intercontinentale": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "Piazza Affari",
+       "dettaglio": "",
+       "europea": true
+      }
      ]
     },
-    "totale": 4,
-    "stagioni": 10
+    "totale": 5,
+    "stagioni": 11
    },
    {
     "nome": "Top Team",
     "exNomi": [
-     "Seven Heaven"
+     "Seven Heaven",
+     "RC Auto"
     ],
     "per": {
+     "Supercoppa Jolly": [
+      {
+       "anno": "2025/26",
+       "id": "2025-26",
+       "come": "Top Team",
+       "dettaglio": "Piazza Affari 0-2 Top Team"
+      }
+     ],
      "Coppa Jolly": [
       {
        "anno": "2024/25",
@@ -1341,10 +1461,44 @@
        "dettaglio": "3 pt",
        "preArchivio": true
       }
+     ],
+     "Europa League": [
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Top Team",
+       "dettaglio": "",
+       "europea": true
+      },
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "RC Auto",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Supercoppa Europea": [
+      {
+       "anno": "2014",
+       "come": "RC Auto",
+       "dettaglio": "",
+       "preArchivio": true,
+       "europea": true
+      }
+     ],
+     "Coppa Intercontinentale": [
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Top Team",
+       "dettaglio": "",
+       "europea": true
+      }
      ]
     },
-    "totale": 6,
-    "stagioni": 10
+    "totale": 11,
+    "stagioni": 11
    },
    {
     "nome": "Hellfire F.C.",
@@ -1374,10 +1528,145 @@
        "come": "Real Colizzati",
        "dettaglio": "Real Colizzati 5-1 Los Pollos Chiarenzanos"
       }
+     ],
+     "Europa League": [
+      {
+       "anno": "2025/26",
+       "id": "2025-26",
+       "come": "Hellfire F.C.",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Coppa Intercontinentale": [
+      {
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Real Colizzati",
+       "dettaglio": "",
+       "europea": true
+      }
      ]
     },
-    "totale": 3,
-    "stagioni": 10
+    "totale": 5,
+    "stagioni": 11
+   },
+   {
+    "nome": "Bancomat",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2025/26",
+       "id": "2025-26",
+       "come": "Bancomat",
+       "dettaglio": "68 pt"
+      },
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Bancomat",
+       "dettaglio": "68 pt"
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "Bancomat",
+       "dettaglio": "Acqua Brillante 1-5 Bancomat"
+      }
+     ],
+     "Europa League": [
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Bancomat",
+       "dettaglio": "",
+       "europea": true
+      }
+     ]
+    },
+    "totale": 4,
+    "stagioni": 11
+   },
+   {
+    "nome": "Baroque Works",
+    "exNomi": [],
+    "per": {
+     "Campionato": [
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Baroque Works",
+       "dettaglio": "78 pt"
+      }
+     ],
+     "Supercoppa Jolly": [
+      {
+       "anno": "2022/23",
+       "id": "2022-23",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 4-0 Bancomat"
+      },
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Baroque Works",
+       "dettaglio": "Top Team 0-1 Baroque Works"
+      }
+     ],
+     "Coppa Jolly": [
+      {
+       "anno": "2021/22",
+       "id": "2021-22",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 2-1 Arro-Gandhi"
+      },
+      {
+       "anno": "2020/21",
+       "id": "2020-21",
+       "come": "Baroque Works",
+       "dettaglio": "Baroque Works 2-0 Bancomat"
+      }
+     ],
+     "Europa League": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Baroque Works",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Supercoppa Europea": [
+      {
+       "anno": "2025/26",
+       "id": "2025-26",
+       "come": "Baroque Works",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Coppa Intercontinentale": [
+      {
+       "anno": "2024/25",
+       "id": "2024-25",
+       "come": "Baroque Works",
+       "dettaglio": "edizione Club World Cup",
+       "europea": true
+      },
+      {
+       "anno": "2023/24",
+       "id": "2023-24",
+       "come": "Baroque Works",
+       "dettaglio": "",
+       "europea": true
+      }
+     ]
+    },
+    "totale": 9,
+    "stagioni": 11
    },
    {
     "nome": "Albanian Sniper",
@@ -1421,86 +1710,19 @@
        "dettaglio": "67 pt",
        "preArchivio": true
       }
-     ]
-    },
-    "totale": 5,
-    "stagioni": 10
-   },
-   {
-    "nome": "Baroque Works",
-    "exNomi": [],
-    "per": {
-     "Campionato": [
-      {
-       "anno": "2022/23",
-       "id": "2022-23",
-       "come": "Baroque Works",
-       "dettaglio": "78 pt"
-      }
      ],
-     "Supercoppa Jolly": [
+     "Coppa Intercontinentale": [
       {
-       "anno": "2022/23",
-       "id": "2022-23",
-       "come": "Baroque Works",
-       "dettaglio": "Baroque Works 4-0 Bancomat"
-      },
-      {
-       "anno": "2021/22",
-       "id": "2021-22",
-       "come": "Baroque Works",
-       "dettaglio": "Top Team 0-1 Baroque Works"
-      }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2021/22",
-       "id": "2021-22",
-       "come": "Baroque Works",
-       "dettaglio": "Baroque Works 2-1 Arro-Gandhi"
-      },
-      {
-       "anno": "2020/21",
-       "id": "2020-21",
-       "come": "Baroque Works",
-       "dettaglio": "Baroque Works 2-0 Bancomat"
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Los Pollos Chiarenzanos",
+       "dettaglio": "",
+       "europea": true
       }
      ]
     },
-    "totale": 5,
-    "stagioni": 10
-   },
-   {
-    "nome": "Acqua Brillante",
-    "exNomi": [
-     "Inchinatevi allo Shogun Mitsokunimito"
-    ],
-    "per": {
-     "Campionato": [
-      {
-       "anno": "2016/17",
-       "id": "2016-17",
-       "come": "Acqua Brillante",
-       "dettaglio": "75 pt"
-      }
-     ],
-     "Coppa Jolly": [
-      {
-       "anno": "2016/17",
-       "id": "2016-17",
-       "come": "Acqua Brillante",
-       "dettaglio": "Acqua Brillante 2-1 Bancomat"
-      },
-      {
-       "anno": "2013",
-       "come": "Inchinatevi allo Shogun Mitsokunimito",
-       "dettaglio": "3 pt",
-       "preArchivio": true
-      }
-     ]
-    },
-    "totale": 3,
-    "stagioni": 10
+    "totale": 6,
+    "stagioni": 11
    },
    {
     "nome": "ChinaGhebber",
@@ -1529,34 +1751,78 @@
        "come": "ChinaGabber",
        "dettaglio": "63 pt"
       }
+     ],
+     "Champions League": [
+      {
+       "anno": "2019/20",
+       "id": "2019-20",
+       "come": "ChinaGhebber",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Europa League": [
+      {
+       "anno": "2014",
+       "come": "ChinaGabber",
+       "dettaglio": "",
+       "preArchivio": true,
+       "europea": true
+      }
+     ],
+     "Coppa Intercontinentale": [
+      {
+       "anno": "2018/19",
+       "id": "2018-19",
+       "come": "ChinaGhebber",
+       "dettaglio": "",
+       "europea": true
+      }
      ]
     },
-    "totale": 3,
-    "stagioni": 10
+    "totale": 6,
+    "stagioni": 11
    },
    {
-    "nome": "Bancomat",
-    "exNomi": [],
+    "nome": "Acqua Brillante",
+    "exNomi": [
+     "Inchinatevi allo Shogun Mitsokunimito"
+    ],
     "per": {
      "Campionato": [
       {
-       "anno": "2021/22",
-       "id": "2021-22",
-       "come": "Bancomat",
-       "dettaglio": "68 pt"
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Acqua Brillante",
+       "dettaglio": "75 pt"
       }
      ],
-     "Supercoppa Jolly": [
+     "Coppa Jolly": [
+      {
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Acqua Brillante",
+       "dettaglio": "Acqua Brillante 2-1 Bancomat"
+      },
+      {
+       "anno": "2013",
+       "come": "Inchinatevi allo Shogun Mitsokunimito",
+       "dettaglio": "3 pt",
+       "preArchivio": true
+      }
+     ],
+     "Coppa Intercontinentale": [
       {
        "anno": "2017/18",
        "id": "2017-18",
-       "come": "Bancomat",
-       "dettaglio": "Acqua Brillante 1-5 Bancomat"
+       "come": "Acqua Brillante",
+       "dettaglio": "",
+       "europea": true
       }
      ]
     },
-    "totale": 2,
-    "stagioni": 10
+    "totale": 4,
+    "stagioni": 11
    },
    {
     "nome": "Justice League Unlimited",
@@ -1573,10 +1839,202 @@
        "dettaglio": "71 pt",
        "preArchivio": true
       }
+     ],
+     "Champions League": [
+      {
+       "anno": "2015/16",
+       "id": "2015-16",
+       "come": "Hamana Club",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Europa League": [
+      {
+       "anno": "2017/18",
+       "id": "2017-18",
+       "come": "Hamana State Warriors",
+       "dettaglio": "",
+       "europea": true
+      }
+     ],
+     "Supercoppa Europea": [
+      {
+       "anno": "2016/17",
+       "id": "2016-17",
+       "come": "Hamana Club",
+       "dettaglio": "",
+       "europea": true
+      }
      ]
     },
-    "totale": 1,
-    "stagioni": 10
+    "totale": 4,
+    "stagioni": 11
+   }
+  ]
+ },
+ "europee": {
+  "competizioni": [
+   "Champions League",
+   "Europa League",
+   "Supercoppa Europea",
+   "Coppa Intercontinentale"
+  ],
+  "righe": [
+   {
+    "anno": "2025/26",
+    "per": {
+     "Europa League": {
+      "vincitore": "Hellfire F.C.",
+      "franchigia": "Hellfire F.C.",
+      "dettaglio": ""
+     },
+     "Supercoppa Europea": {
+      "vincitore": "Baroque Works",
+      "franchigia": "Baroque Works",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2024/25",
+    "per": {
+     "Europa League": {
+      "vincitore": "Baroque Works",
+      "franchigia": "Baroque Works",
+      "dettaglio": ""
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Baroque Works",
+      "franchigia": "Baroque Works",
+      "dettaglio": "edizione Club World Cup"
+     }
+    }
+   },
+   {
+    "anno": "2023/24",
+    "per": {
+     "Europa League": {
+      "vincitore": "Bancomat",
+      "franchigia": "Bancomat",
+      "dettaglio": ""
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Baroque Works",
+      "franchigia": "Baroque Works",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2021/22",
+    "per": {
+     "Coppa Intercontinentale": {
+      "vincitore": "Top Team",
+      "franchigia": "Top Team",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2020/21",
+    "per": {
+     "Europa League": {
+      "vincitore": "Top Team",
+      "franchigia": "Top Team",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2019/20",
+    "per": {
+     "Champions League": {
+      "vincitore": "ChinaGhebber",
+      "franchigia": "ChinaGhebber",
+      "dettaglio": ""
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Piazza Affari",
+      "franchigia": "Piazza Affari",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2018/19",
+    "per": {
+     "Coppa Intercontinentale": {
+      "vincitore": "ChinaGhebber",
+      "franchigia": "ChinaGhebber",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2017/18",
+    "per": {
+     "Europa League": {
+      "vincitore": "Hamana State Warriors",
+      "franchigia": "Justice League Unlimited",
+      "dettaglio": "oggi Justice League Unlimited"
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Acqua Brillante",
+      "franchigia": "Acqua Brillante",
+      "dettaglio": ""
+     }
+    }
+   },
+   {
+    "anno": "2016/17",
+    "per": {
+     "Supercoppa Europea": {
+      "vincitore": "Hamana Club",
+      "franchigia": "Justice League Unlimited",
+      "dettaglio": "oggi Justice League Unlimited"
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Real Colizzati",
+      "franchigia": "Hellfire F.C.",
+      "dettaglio": "oggi Hellfire F.C."
+     }
+    }
+   },
+   {
+    "anno": "2015/16",
+    "per": {
+     "Champions League": {
+      "vincitore": "Hamana Club",
+      "franchigia": "Justice League Unlimited",
+      "dettaglio": "oggi Justice League Unlimited"
+     },
+     "Europa League": {
+      "vincitore": "RC Auto",
+      "franchigia": "Top Team",
+      "dettaglio": "oggi Top Team"
+     },
+     "Coppa Intercontinentale": {
+      "vincitore": "Los Pollos Chiarenzanos",
+      "franchigia": "Albanian Sniper",
+      "dettaglio": "oggi Albanian Sniper"
+     }
+    }
+   },
+   {
+    "anno": "2014",
+    "per": {
+     "Europa League": {
+      "vincitore": "ChinaGabber",
+      "franchigia": "ChinaGhebber",
+      "dettaglio": "oggi ChinaGhebber"
+     },
+     "Supercoppa Europea": {
+      "vincitore": "RC Auto",
+      "franchigia": "Top Team",
+      "dettaglio": "oggi Top Team"
+     }
+    }
    }
   ]
  },
@@ -1656,6 +2114,11 @@
     "etichetta": "2024/25",
     "anno": 2024,
     "fonte": "backup"
+   },
+   {
+    "etichetta": "2025/26",
+    "anno": 2025,
+    "fonte": "backup"
    }
   ],
   "catene": [
@@ -1665,8 +2128,8 @@
      "Inchinatevi allo Shogun Mitsokunimito"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "christian",
@@ -1796,6 +2259,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Acqua Brillante",
+      "allenatore": "Maggio e Martins",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -1806,8 +2277,8 @@
      "Los Pollos Chiarenzanos"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "gabri",
@@ -1937,6 +2408,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Albanian Sniper",
+      "allenatore": "Jurgen e Giorgio",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -1947,8 +2426,8 @@
      "The Animals"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "dag",
@@ -2074,6 +2553,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Arro-Gandhi",
+      "allenatore": "Dag e Mascia",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2083,8 +2570,8 @@
      "Duilio"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "duilio",
@@ -2213,6 +2700,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Bancomat",
+      "allenatore": "Gaul Fede e Peter",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2227,8 +2722,8 @@
      "Dick Dastardly"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "piero",
@@ -2364,6 +2859,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Baroque Works",
+      "allenatore": "Teppenny e Oddi",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2374,8 +2877,8 @@
      "ChinaGabber"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "batu",
@@ -2504,6 +3007,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "ChinaGhebber",
+      "allenatore": "Gabri e Cina",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2514,8 +3025,8 @@
      "Real Colizzati"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "ajo",
@@ -2642,6 +3153,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Hellfire F.C.",
+      "allenatore": "Sir e Simo",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2653,8 +3172,8 @@
      "Hamana State Warriors"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "meme",
@@ -2782,6 +3301,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Justice League Unlimited",
+      "allenatore": "Mana e Mello",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2789,8 +3316,8 @@
     "nome": "Piazza Affari",
     "exNomi": [],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "bob",
@@ -2916,6 +3443,14 @@
       "passaggio": false,
       "fonte": "backup",
       "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
+      "nome": "Piazza Affari",
+      "allenatore": "Bob e Pedar",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
      }
     ]
    },
@@ -2926,8 +3461,8 @@
      "RC Auto"
     ],
     "dal": "2009",
-    "al": "2024/25",
-    "stagioni": 15,
+    "al": "2025/26",
+    "stagioni": 16,
     "attiva": true,
     "presidenti": [
      "ricky",
@@ -3051,6 +3586,14 @@
      },
      {
       "etichetta": "2024/25",
+      "nome": "Top Team",
+      "allenatore": "R e Andre",
+      "passaggio": false,
+      "fonte": "backup",
+      "nomeAlbo": null
+     },
+     {
+      "etichetta": "2025/26",
       "nome": "Top Team",
       "allenatore": "R e Andre",
       "passaggio": false,
@@ -3412,12 +3955,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Piazza Affari"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Piazza Affari"
@@ -3500,12 +4048,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Arro-Gandhi"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Animal Friends",
@@ -3590,12 +4143,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "ChinaGhebber"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Shanga Ghebber",
@@ -3681,12 +4239,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Albanian Sniper"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Albanian Sniper"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Shanga Ghebber",
@@ -3771,12 +4334,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Arro-Gandhi"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Arro-Gandhi"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Animal Friends",
@@ -3861,12 +4429,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Piazza Affari"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Piazza Affari"
      }
     ],
     "alias": [],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Piazza Affari"
@@ -3949,14 +4522,19 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Top Team"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Top Team"
      }
     ],
     "alias": [
      "R"
     ],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Seven Heaven",
@@ -4041,14 +4619,19 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Hellfire F.C."
      }
     ],
     "alias": [
      "Delle"
     ],
-    "stagioni": 15,
+    "stagioni": 16,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "L'Invincibile Armada",
@@ -4128,14 +4711,19 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "ChinaGhebber"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "ChinaGhebber"
      }
     ],
     "alias": [
      "Livro"
     ],
-    "stagioni": 14,
+    "stagioni": 15,
     "dal": "2010",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "I Cugini",
@@ -4215,14 +4803,19 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Baroque Works"
      }
     ],
     "alias": [
      "Alle"
     ],
-    "stagioni": 14,
+    "stagioni": 15,
     "dal": "2009",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Shanga Ghebber",
@@ -4299,12 +4892,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Bancomat"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Bancomat"
      }
     ],
     "alias": [],
-    "stagioni": 13,
+    "stagioni": 14,
     "dal": "2012",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Duilio",
@@ -4378,14 +4976,19 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Bancomat"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Bancomat"
      }
     ],
     "alias": [
      "Pietro"
     ],
-    "stagioni": 13,
+    "stagioni": 14,
     "dal": "2012",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Duilio",
@@ -4454,12 +5057,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Justice League Unlimited"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Justice League Unlimited"
      }
     ],
     "alias": [],
-    "stagioni": 12,
+    "stagioni": 13,
     "dal": "2013",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Boomerang",
@@ -4520,12 +5128,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Bancomat"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Bancomat"
      }
     ],
     "alias": [],
-    "stagioni": 10,
+    "stagioni": 11,
     "dal": "2015/16",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Bancomat"
@@ -4583,12 +5196,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Acqua Brillante"
      }
     ],
     "alias": [],
-    "stagioni": 10,
+    "stagioni": 11,
     "dal": "2015/16",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Acqua Brillante"
@@ -4646,12 +5264,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Acqua Brillante"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Acqua Brillante"
      }
     ],
     "alias": [],
-    "stagioni": 10,
+    "stagioni": 11,
     "dal": "2015/16",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Acqua Brillante"
@@ -4704,12 +5327,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Baroque Works"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Baroque Works"
      }
     ],
     "alias": [],
-    "stagioni": 9,
+    "stagioni": 10,
     "dal": "2014",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Shanga Ghebber",
@@ -4749,12 +5377,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Top Team"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Top Team"
      }
     ],
     "alias": [],
-    "stagioni": 6,
+    "stagioni": 7,
     "dal": "2019/20",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Top Team"
@@ -4777,12 +5410,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Albanian Sniper"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Albanian Sniper"
      }
     ],
     "alias": [],
-    "stagioni": 3,
+    "stagioni": 4,
     "dal": "2010",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "I Cugini",
@@ -4807,12 +5445,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Hellfire F.C."
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Hellfire F.C."
      }
     ],
     "alias": [],
-    "stagioni": 3,
+    "stagioni": 4,
     "dal": "2022/23",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Hellfire F.C."
@@ -4825,12 +5468,17 @@
       "annata": "2024/25",
       "anno": 2024,
       "squadra": "Justice League Unlimited"
+     },
+     {
+      "annata": "2025/26",
+      "anno": 2025,
+      "squadra": "Justice League Unlimited"
      }
     ],
     "alias": [],
-    "stagioni": 1,
+    "stagioni": 2,
     "dal": "2024/25",
-    "al": "2024/25",
+    "al": "2025/26",
     "attivo": true,
     "squadre": [
      "Justice League Unlimited"
@@ -6537,7 +7185,7 @@
     "Inchinatevi allo Shogun Mitsokunimito",
     "Acqua Brillante"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Albanian Sniper",
@@ -6546,7 +7194,7 @@
     "Los Pollos Chiarenzanos",
     "Albanian Sniper"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Arro-Gandhi",
@@ -6555,7 +7203,7 @@
     "The Animals",
     "Arro-Gandhi"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Bancomat",
@@ -6563,7 +7211,7 @@
     "Duilio",
     "Bancomat"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Baroque Works",
@@ -6576,7 +7224,7 @@
     "Dick Dastardly",
     "Baroque Works"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "ChinaGhebber",
@@ -6585,7 +7233,7 @@
     "ChinaGabber",
     "ChinaGhebber"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Hellfire F.C.",
@@ -6594,7 +7242,7 @@
     "Real Colizzati",
     "Hellfire F.C."
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Justice League Unlimited",
@@ -6604,7 +7252,7 @@
     "Hamana State Warriors",
     "Justice League Unlimited"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   },
   {
    "franchigia": "Top Team",
@@ -6613,7 +7261,7 @@
     "RC Auto",
     "Top Team"
    ],
-   "motivo": "ricostruzione dai presidenti, 2009 → 2024/25"
+   "motivo": "ricostruzione dai presidenti, 2009 → 2025/26"
   }
  ]
 }

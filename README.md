@@ -117,7 +117,7 @@ Scelte che vale la pena conoscere:
   solo quando si apre una partita. Per ogni squadra: formazione con voti, bonus e
   fantavoti, modificatore scomposto per reparto, fattore campo, parziale, totale e gol.
   Il totale di ogni tabellino è confrontato col fantapunteggio del calendario:
-  **4.076 su 4.076 coincidono**. Quali undici abbiano contato non è scritto nei dati e
+  **4.484 su 4.484 coincidono**. Quali undici abbiano contato non è scritto nei dati e
   viene ricostruito con due regole, accettate solo se la somma dei fantavoti coincide col
   parziale dichiarato: il blocco iniziale fino al primo ruolo negativo (93,7% dei casi,
   di norma 11 giocatori, in 40 casi 12) oppure i primi undici con fantavoto (5,7%). Nei
