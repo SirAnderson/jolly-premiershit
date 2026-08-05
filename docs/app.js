@@ -407,9 +407,8 @@ function viewRose(s) {
 
   const cols = (ruolo) => [
     { key: 'costo', label: 'Costo', title: 'Crediti pagati all’asta o al mercato', dec: 0 },
-    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (p) => `<b>${h(p.nome)}</b>` },
+    { key: 'nome', label: 'Giocatore', l: true, sticky: true, html: (p) => cellaNome(p.nome) },
     { key: 'serieA', label: 'Squadra', l: true, html: (p) => (/^\{/.test(p.serieA) ? `<span class="dim">${h(p.serieA.replace(/[{}]/g, '').toLowerCase())}</span>` : h(p.serieA)) },
-    { key: 'quota', label: 'Quot.', title: 'Quotazione di listino a fine stagione', dec: 0, hide: true },
     { key: 'pres', label: 'Pres', title: 'Presenze in Serie A', dec: 0, cls: 'sep' },
     { key: 'mv', label: 'MV', title: 'Media voto', html: perGiocate('mv') },
     { key: 'fm', label: 'FM', title: 'Fantamedia', cls: 'strong', html: perGiocate('fm') },
@@ -781,8 +780,7 @@ function viewFranchigie() {
     { key: 'annata', label: 'Stagione', l: true, sticky: true, html: (p) => `${h(p.annata)}${p.dataIncerta ? ' <span class="dim" title="Il nome precedente viene dall’albo, che ne conserva uno solo per il 2009-2014: il cambio è avvenuto entro questa stagione">o prima</span>' : ''}` },
     {
       key: 'tipo', label: '', l: true,
-      html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>` +
-        (p.ritorni?.length ? ` <span class="chip" style="text-transform:capitalize" title="Era già stato in questa squadra">rientra ${h(p.ritorni.join(', '))}</span>` : ''),
+      html: (p) => `<span class="chip ${p.tipo === 'passaggio' ? 'chip--gold' : 'chip--brand'}">${p.tipo === 'passaggio' ? 'passaggio di mano' : 'nuovo nome'}</span>`,
     },
     { key: 'da', label: 'Prima', l: true, html: (p) => `<b>${h(p.da)}</b> <span class="dim">${h(p.daPresidenti ?? '')}</span>` },
     { key: 'a', label: 'Dopo', l: true, html: (p) => `<b>${h(p.a)}</b> <span class="dim">${h(p.aPresidenti ?? '')}</span>` },

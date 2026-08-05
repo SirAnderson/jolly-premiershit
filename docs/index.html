@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="styles.css">
 <script>
   // Tema risolto prima del primo paint: nessun lampo di bianco in dark mode.
+  // Chiaro di default: lo scuro solo se scelto col pulsante, non dal sistema.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('jp-theme'); } catch (e) {}
-    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
   })();
 </script>
 </head>
