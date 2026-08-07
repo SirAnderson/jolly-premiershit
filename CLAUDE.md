@@ -12,12 +12,19 @@ consultabili i backup FMS di tutte le stagioni.
 ## Comandi
 
 ```bash
-node tools/build.mjs      # rigenera docs/data/ dalle cartelle-stagione
-node tools/serve.mjs      # anteprima su http://localhost:4173 (fetch non funziona su file://)
+node tools/build.mjs           # rigenera docs/data/ dalle cartelle-stagione
+node tools/serve.mjs           # anteprima su http://localhost:4173 (fetch non funziona su file://)
+node tools/top-manager.mjs     # docs/top-manager.json: il Miglior Fantamister
+node tools/genera-finanze.mjs  # docs/finanze.json: il capitale sociale (legge top-manager.json)
+python tools/genera-documenti.py  # i due .docx della lega, da docs/finanze.json
 ```
 
+L'ordine conta: `top-manager` prima di `genera-finanze`, che prima di `genera-documenti`.
+
 Non esistono dipendenze, test o build step per il sito: solo Node per il builder.
-`node --check <file>` è l'unico controllo sintattico disponibile.
+`node --check <file>` è l'unico controllo sintattico disponibile. I due generatori
+accessori (rose Fantacalcio.it e documenti della lega) usano Python: `openpyxl` il primo,
+`python-docx` il secondo.
 
 ## Architettura
 
@@ -35,6 +42,16 @@ cartelle js_*_fms / js_*_fcm        i backup, FUORI dal repo (in Downloads o in 
 `docs/data/` è **generato**: non modificarlo a mano, si rigenera. I backup sono la fonte e
 **non vanno mai riscritti**: ogni correzione passa da `correzioni.json`, così il dato resta
 distinguibile dalla correzione.
+
+Caso a parte anche la pagina **Fantamilioni**: legge `docs/finanze.json`, generato da
+`tools/genera-finanze.mjs` incrociando `docs/data/` col tariffario manuale `finanze.json`.
+Sta in `docs/` per la stessa ragione delle rose (il build svuota `docs/data/`). Da quello
+stesso JSON `tools/genera-documenti.py` scrive i due `.docx` che circolano nella lega.
+
+Stessa famiglia la pagina **Top Manager**: legge `docs/top-manager.json`, generato da
+`tools/top-manager.mjs` dai tabellini di `docs/data/` — e dove ci sono dalla cartella
+`Top Manager/` in radice, che contiene i dati veri di FMS (`TopManagerDati<N>.php`, una
+giornata per file). È anche la fonte del premio FantaMister nelle finanze.
 
 Caso a parte: la pagina **Rose 2026/27** (migrazione della lega a Fantacalcio.it) legge
 `docs/rose-fantagazz.json`, generato da `ruoli/genera-rose-fantagazz.py` (Python + openpyxl)
@@ -99,7 +116,7 @@ classifiche **complete con i presidenti**: è la base della ricostruzione. Ma:
 
 ## Lo strato di conoscenza manuale
 
-Due file, entrambi con il motivo scritto accanto a ogni voce. Il build stampa tutto ciò che
+Quattro file, tutti col motivo scritto accanto a ogni voce. Il build stampa tutto ciò che
 applica: le correzioni non devono mai diventare magia invisibile.
 
 **`correzioni.json`** — ciò che i backup non sanno, dichiarato da chi c'era:
@@ -124,9 +141,67 @@ sono squadre Zibelliga delle stesse persone (il Delle di Winning Eleven **è un 
 Delle**, non Sir). La CL 2013/14 è già nell'albo interno come "Seven Heaven 2013": il file
 la marca `giaNellAlboInterno` e il build la salta dichiarandolo.
 
+**`finanze.json`** — il capitale sociale delle fantasquadre (regola in `regole soldi.txt`):
+260 dalla lega + quello che non hai speso + i ricavi dei piazzamenti dell'anno prima. Il
+generatore prende dall'archivio tutto il possibile e da qui **solo ciò che l'archivio non
+sa**: le coppe inter-lega. Trappole già pagate:
+
+- Il **riporto** è il campo `crediti` della squadra a fine stagione: coincide al credito
+  con quello che la lega si è annotata a mano, verificato su tutte le squadre del 2024/25.
+  Ma da regolamento **si riportano al massimo 80 mln**: l'eccedenza si perde, e il taglio
+  non va mai nascosto (il residuo vero resta accanto al riporto, in pagina e come nota in
+  testa al documento). Il tetto è sul riporto, non sul totale: coi premi si supera 340.
+- Il **divario massimo di 100 mln** fra la più ricca e la più povera si **verifica e basta**.
+  Rientrare nel limite è una decisione della lega — chi cede, chi riceve, quanto — non un
+  calcolo: se salta, il generatore lo dichiara e si ferma lì. È lo stesso principio dei
+  tabellini senza voti: meglio scrivere che non si sa, che indovinare.
+- **Miglior Rosa** e **FantaSfiga** non sono competizioni ma metriche di classifica:
+  `mediaFpBase` e `mediaSubBase`, entrambe **senza modificatore**. Il metodo riproduce
+  esattamente le assegnazioni dichiarate dalla lega per il 2024/25 — è la verifica che lo
+  regge. Miglior Rosa va senza modificatore anche perché col modificatore il 2025/26 dava
+  un pari esatto fra Bancomat e Arro-Gandhi (decisione della lega, agosto 2026).
+- Il girone della finale si cerca con `/^finale$/i`: **`Semifinale A` contiene «finale»**.
+- Un posto senza nome ha **due significati diversi** e vanno tenuti distinti: la coppa
+  vinta dalla Zibelliga è assegnata (i soldi non entrano in Premiershit, ma il premio non è
+  in sospeso), il premio da compilare è in sospeso e va dichiarato col suo importo.
+- Il **10° posto vale 0**: resta nel tabellone dei piazzamenti, sparisce dalle voci della
+  squadra. Nei `.docx` lo zero però si scrive: è la prova che il piazzamento c'è.
+
 **`franchigie.json`** — override dell'identità delle squadre. **Oggi vuoto**, perché le
 unioni si derivano dalla ricostruzione; conserva le `_decisioni` prese sui casi ambigui. Le
 unioni forzate a mano si riconoscono nell'output del build: `⚑` invece di `·`.
+
+## Il Top Manager (il "Miglior Fantamister" delle regole)
+
+Misura quanti fantapunti un allenatore ha lasciato in panchina. Per ogni squadra e ogni
+giornata di campionato:
+
+- **realizzati** = `parziale` del tabellino, cioè la somma dei fantavoti degli undici che
+  hanno contato, **senza modificatori**;
+- **potenziali** = il miglior undici componibile con **tutti** i giocatori a voto della rosa
+  — titolari, panchina **e tribuna** — su qualunque modulo con 3-6 D, 3-6 C, 1-3 A. Un posto
+  che la rosa non copre vale **0**;
+- **voti** = quanti giocatori della rosa hanno preso voto; la **riserva d'ufficio** (ruolo
+  `0`) non è un giocatore e non conta;
+- **scarto** = `|potenziali − realizzati|`, in **valore assoluto**: se la riserva d'ufficio
+  entra nei realizzati ma non fra i potenziali, i realizzati possono superarli;
+- la classifica è `Σscarto / Σvoti`, e **più basso è meglio**.
+
+Nei tabellini il **ruolo codifica anche la zona**: `1-4` titolari, `5-8` panchina, `−5…−8`
+tribuna, `−1…−4` titolari sostituiti, `0` riserva d'ufficio. Il reparto è `|ruolo|` ridotto
+a 1-4.
+
+Ognuna di quelle scelte è stata pagata: la tribuna nel pool dà 340 potenziali giusti su 360
+contro 187 escludendola, e i moduli sono nove (compresi 3-6-1 e 6-3-1), non i sei del
+regolamento. Verifica complessiva: sulle **326 righe su 360 in cui archivio e dati FMS
+partono dagli stessi voti, i potenziali coincidono 325 volte**. Le righe che divergono
+stanno tutte sulle giornate **16 e 24** del 2025/26, dove il backup ha meno voti di quanti
+ne avesse FMS — voti arrivati dopo l'export. Dove esistono i dati FMS sono loro a fare
+testo, e `docs/top-manager.json` dichiara per ogni stagione quale fonte ha usato.
+
+Attenzione a una cosa: il ricalcolo dall'archivio e i dati FMS **scambiano il 3° e il 4°
+posto** del 2025/26 (distano 0,003), e lì passano 3 mln contro 1. È il motivo per cui il
+generatore preferisce i dati veri invece di fidarsi del proprio conto.
 
 ## La ricostruzione delle franchigie
 
@@ -179,6 +254,15 @@ Copia la cartella di backup in `seasons/` o lasciala in `Downloads`: il builder 
 entrambi (`seasons/` è in `.gitignore`, i backup non entrano nel repo). Poi
 `node tools/build.mjs` e **leggi gli avvisi**: due cartelle con la stessa annata vengono
 ignorate con un messaggio, e ogni disallineamento fra file e ricalcolo viene stampato.
+
+Poi, a stagione chiusa, i soldi: aggiungi la voce dell'annata in `finanze.json` (solo i
+piazzamenti delle coppe inter-lega) e lancia `node tools/top-manager.mjs`,
+`node tools/genera-finanze.mjs` e `python tools/genera-documenti.py`, in quest'ordine. Se
+hai anche i `TopManagerDati<N>.php` della stagione, mettili in `Top Manager/` **prima**: il
+generatore riconosce da sé a che stagione appartengono confrontando i realizzati, e se sono
+suoi li usa al posto del ricalcolo. Anche qui **leggi gli avvisi**: ogni premio
+del tariffario rimasto senza squadra viene elencato col suo importo, e finisce dichiarato
+in cima al documento invece di sparire dai totali.
 
 ## Possibili prossimi passi
 

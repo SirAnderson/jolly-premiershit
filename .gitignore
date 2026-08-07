@@ -2,3 +2,22 @@ node_modules/
 .DS_Store
 Thumbs.db
 seasons/
+
+# I backup FMS non entrano nel repo: il builder li cerca in seasons/ o in Downloads.
+# Questi pattern servono solo a non committarli per sbaglio se li copi qui in radice.
+js_*_fms/
+js_*_fcm/
+
+# I due documenti della lega sono generati da tools/genera-documenti.py a ogni run, e
+# si rifanno in un comando da docs/finanze.json, che invece è committato. Il suffisso
+# con l'annata li distingue dai due .docx SENZA suffisso, che sono gli originali della
+# lega e restano tracciati: servono a verificare il generatore sul 2024/25.
+/Fantamilioni iniziali ????-??.docx
+/Piazzamenti e fantamilioni vinti ????-??.docx
+~$*.docx
+
+# Contorno degli strumenti
+__pycache__/
+*.pyc
+.venv/
+venv/

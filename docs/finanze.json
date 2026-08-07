@@ -1,0 +1,752 @@
+{
+ "_generato": "tools/genera-finanze.mjs — non modificare a mano: le correzioni vanno in finanze.json",
+ "fonte": "'regole soldi.txt' in radice al repo: la regola del capitale sociale delle fantasquadre. Ogni squadra parte da 260 mln dati dalla lega, ci somma il capitale non speso l'anno prima e i ricavi dei piazzamenti. I ricavi si incassano all'inizio della stagione successiva a quella in cui sono stati vinti.",
+ "metodo": "Il generatore (tools/genera-finanze.mjs) ricava dall'archivio tutto ciò che l'archivio sa: il riporto è il credito residuo della squadra a fine stagione, i piazzamenti di campionato vengono dalla classifica finale, quelli di Coppa e Supercoppa Jolly dal girone 'Finale'. Tutte e tre le statistiche del fantamister sono calcolate: Miglior Rosa, FantaSfiga e — da agosto 2026 — anche il Miglior Fantamister, che arriva da docs/top-manager.json. Qui sotto resta solo ciò che l'archivio NON può sapere: le coppe inter-lega.",
+ "verifica": "Il metodo di Miglior Rosa e FantaSfiga è stato confrontato col 2024/25, l'unica stagione con un documento dei piazzamenti già compilato: media punti senza modificatore → Piazza Affari, Baroque Works, Hellfire; media punti degli avversari → Justice League. Entrambi coincidono con le assegnazioni dichiarate dalla lega.",
+ "base": 260,
+ "tariffario": [
+  {
+   "premio": "Campionato",
+   "mln": [
+    15,
+    10,
+    8,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "fonte": "archivio",
+   "come": "posizione nella classifica finale del campionato"
+  },
+  {
+   "premio": "Coppa Jolly",
+   "mln": [
+    10,
+    5
+   ],
+   "fonte": "archivio",
+   "come": "finalista e vincitrice del girone 'Finale'",
+   "nota": "è la 'Coppa di Lega' delle regole"
+  },
+  {
+   "premio": "Supercoppa Jolly",
+   "mln": [
+    6,
+    3
+   ],
+   "fonte": "archivio",
+   "come": "finalista e vincitrice del girone 'Finale'",
+   "nota": "è la 'Supercoppa di Lega' delle regole"
+  },
+  {
+   "premio": "Champions League",
+   "mln": [
+    10,
+    6
+   ],
+   "fonte": "manuale",
+   "come": "coppa inter-lega contro la Zibelliga: le avversarie stanno in backup separati"
+  },
+  {
+   "premio": "Coppa Uefa",
+   "mln": [
+    6,
+    3
+   ],
+   "fonte": "manuale",
+   "come": "coppa inter-lega contro la Zibelliga"
+  },
+  {
+   "premio": "Supercoppa Europea",
+   "mln": [
+    6,
+    3
+   ],
+   "fonte": "manuale",
+   "come": "coppa inter-lega contro la Zibelliga"
+  },
+  {
+   "premio": "Coppa Intercontinentale",
+   "mln": [
+    10
+   ],
+   "fonte": "manuale",
+   "come": "coppa inter-lega contro la Zibelliga"
+  },
+  {
+   "premio": "Mondiale per Club",
+   "mln": [
+    30,
+    15,
+    5,
+    5
+   ],
+   "fonte": "manuale",
+   "come": "torneo inter-lega",
+   "nota": "non è nelle regole scritte: introdotto dopo. Nel 2024/25 due piazzamenti da 5 mln oltre a vincitrice e finalista"
+  },
+  {
+   "premio": "FantaMister",
+   "mln": [
+    8,
+    5,
+    3,
+    1
+   ],
+   "fonte": "derivata",
+   "come": "classifica Top Manager: meno punti persi per voto, in campionato",
+   "nota": "il 'Miglior Fantamister' delle regole. Era l'unica delle tre statistiche del fantamister che l'archivio non sapesse calcolare, e si trascriveva a mano; ora la calcola tools/top-manager.mjs, che dove esistono usa i dati veri di FMS (cartella 'Top Manager/'). Per smentirlo basta riempire 'fantaMister' nella stagione: l'elenco a mano ha la precedenza"
+  },
+  {
+   "premio": "Miglior Rosa",
+   "mln": [
+    6,
+    3,
+    1
+   ],
+   "fonte": "derivata",
+   "come": "media punti senza modificatore più alta in campionato",
+   "nota": "senza modificatore perché il modificatore è una scelta del mister, non un merito della rosa: col modificatore nel 2025/26 Bancomat e Arro-Gandhi sarebbero a pari esatto. Decisione della lega, agosto 2026"
+  },
+  {
+   "premio": "FantaSfiga",
+   "mln": [
+    5
+   ],
+   "fonte": "derivata",
+   "come": "media punti degli avversari più alta in campionato",
+   "nota": "la stessa che il sito mostra in 'Fortuna del calendario'"
+  }
+ ],
+ "stagioni": [
+  {
+   "stagione": "2025/26",
+   "finanzia": "2026/27",
+   "seasonId": "2025-26",
+   "base": 260,
+   "limiti": {
+    "riportoMax": 80,
+    "_riportoMax": "Da regolamento il capitale che si riporta all'anno dopo non può superare gli 80 mln: l'eccedenza si perde. Si applica al riporto, non al totale, quindi una squadra può comunque superare 340 grazie ai premi.",
+    "divarioMax": 100,
+    "_divarioMax": "Da regolamento fra il capitale della squadra più ricca e quello della più povera non possono esserci più di 100 mln. Qui è una verifica, non una correzione: come rientrare nel limite è una decisione della lega, non un calcolo, quindi se salta il generatore lo dichiara e si ferma lì."
+   },
+   "divario": {
+    "valore": 83,
+    "limite": 100,
+    "ricca": {
+     "nome": "Hellfire F.C.",
+     "totale": 352
+    },
+    "povera": {
+     "nome": "ChinaGhebber",
+     "totale": 269
+    },
+    "rispettato": true
+   },
+   "squadre": [
+    {
+     "nome": "Acqua Brillante",
+     "presidente": "Maggio e Martins",
+     "riporto": 59,
+     "residuo": 59,
+     "riportoPerso": 0,
+     "premi": 16,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 2,
+       "mln": 10
+      },
+      {
+       "premio": "Coppa Jolly",
+       "pos": 2,
+       "mln": 5
+      },
+      {
+       "premio": "FantaMister",
+       "pos": 4,
+       "mln": 1
+      }
+     ],
+     "totale": 335
+    },
+    {
+     "nome": "Albanian Sniper",
+     "presidente": "Jurgen e Giorgio",
+     "riporto": 77,
+     "residuo": 77,
+     "riportoPerso": 0,
+     "premi": 0,
+     "voci": [],
+     "totale": 337
+    },
+    {
+     "nome": "Arro-Gandhi",
+     "presidente": "Dag e Mascia",
+     "riporto": 53,
+     "residuo": 53,
+     "riportoPerso": 0,
+     "premi": 22,
+     "voci": [
+      {
+       "premio": "Coppa Jolly",
+       "pos": 1,
+       "mln": 10
+      },
+      {
+       "premio": "FantaSfiga",
+       "pos": 1,
+       "mln": 5
+      },
+      {
+       "premio": "Campionato",
+       "pos": 6,
+       "mln": 4
+      },
+      {
+       "premio": "Miglior Rosa",
+       "pos": 2,
+       "mln": 3
+      }
+     ],
+     "totale": 335
+    },
+    {
+     "nome": "Bancomat",
+     "presidente": "Gaul Fede e Peter",
+     "riporto": 44,
+     "residuo": 44,
+     "riportoPerso": 0,
+     "premi": 16,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 1,
+       "mln": 15
+      },
+      {
+       "premio": "Miglior Rosa",
+       "pos": 3,
+       "mln": 1
+      }
+     ],
+     "totale": 320
+    },
+    {
+     "nome": "Baroque Works",
+     "presidente": "Teppenny e Oddi",
+     "riporto": 19,
+     "residuo": 19,
+     "riportoPerso": 0,
+     "premi": 20,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 3,
+       "mln": 8
+      },
+      {
+       "premio": "Miglior Rosa",
+       "pos": 1,
+       "mln": 6
+      },
+      {
+       "premio": "Supercoppa Europea",
+       "pos": 1,
+       "mln": 6
+      }
+     ],
+     "totale": 299
+    },
+    {
+     "nome": "ChinaGhebber",
+     "presidente": "Gabri e Cina",
+     "riporto": 1,
+     "residuo": 1,
+     "riportoPerso": 0,
+     "premi": 8,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 5,
+       "mln": 5
+      },
+      {
+       "premio": "FantaMister",
+       "pos": 3,
+       "mln": 3
+      }
+     ],
+     "totale": 269
+    },
+    {
+     "nome": "Hellfire F.C.",
+     "presidente": "Sir e Simo",
+     "riporto": 80,
+     "residuo": 83,
+     "riportoPerso": 3,
+     "premi": 12,
+     "voci": [
+      {
+       "premio": "Coppa Uefa",
+       "pos": 1,
+       "mln": 6
+      },
+      {
+       "premio": "FantaMister",
+       "pos": 2,
+       "mln": 5
+      },
+      {
+       "premio": "Campionato",
+       "pos": 9,
+       "mln": 1
+      }
+     ],
+     "totale": 352
+    },
+    {
+     "nome": "Justice League Unlimited",
+     "presidente": "Mana e Mello",
+     "riporto": 13,
+     "residuo": 13,
+     "riportoPerso": 0,
+     "premi": 6,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 7,
+       "mln": 3
+      },
+      {
+       "premio": "Coppa Uefa",
+       "pos": 2,
+       "mln": 3
+      }
+     ],
+     "totale": 279
+    },
+    {
+     "nome": "Piazza Affari",
+     "presidente": "Bob e Pedar",
+     "riporto": 42,
+     "residuo": 42,
+     "riportoPerso": 0,
+     "premi": 13,
+     "voci": [
+      {
+       "premio": "FantaMister",
+       "pos": 1,
+       "mln": 8
+      },
+      {
+       "premio": "Supercoppa Jolly",
+       "pos": 2,
+       "mln": 3
+      },
+      {
+       "premio": "Campionato",
+       "pos": 8,
+       "mln": 2
+      }
+     ],
+     "totale": 315
+    },
+    {
+     "nome": "Top Team",
+     "presidente": "R e Andre",
+     "riporto": 13,
+     "residuo": 13,
+     "riportoPerso": 0,
+     "premi": 12,
+     "voci": [
+      {
+       "premio": "Campionato",
+       "pos": 4,
+       "mln": 6
+      },
+      {
+       "premio": "Supercoppa Jolly",
+       "pos": 1,
+       "mln": 6
+      }
+     ],
+     "totale": 285
+    }
+   ],
+   "perCompetizione": [
+    {
+     "premio": "Campionato",
+     "come": "posizione nella classifica finale del campionato",
+     "nota": "",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 15,
+       "squadra": "Bancomat",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 10,
+       "squadra": "Acqua Brillante",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 3,
+       "mln": 8,
+       "squadra": "Baroque Works",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 4,
+       "mln": 6,
+       "squadra": "Top Team",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 5,
+       "mln": 5,
+       "squadra": "ChinaGhebber",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 6,
+       "mln": 4,
+       "squadra": "Arro-Gandhi",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 7,
+       "mln": 3,
+       "squadra": "Justice League Unlimited",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 8,
+       "mln": 2,
+       "squadra": "Piazza Affari",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 9,
+       "mln": 1,
+       "squadra": "Hellfire F.C.",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 10,
+       "mln": 0,
+       "squadra": "Albanian Sniper",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Coppa Jolly",
+     "come": "finalista e vincitrice del girone 'Finale'",
+     "nota": "è la 'Coppa di Lega' delle regole",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 10,
+       "squadra": "Arro-Gandhi",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 5,
+       "squadra": "Acqua Brillante",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Supercoppa Jolly",
+     "come": "finalista e vincitrice del girone 'Finale'",
+     "nota": "è la 'Supercoppa di Lega' delle regole",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 6,
+       "squadra": "Top Team",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 3,
+       "squadra": "Piazza Affari",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Champions League",
+     "come": "coppa inter-lega contro la Zibelliga: le avversarie stanno in backup separati",
+     "nota": "",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 10,
+       "squadra": null,
+       "altraLega": "Winning Eleven",
+       "dettaglio": "Wanderlust 1-2 Winning Eleven · 67 - 73 fp",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 6,
+       "squadra": null,
+       "altraLega": "Wanderlust",
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Coppa Uefa",
+     "come": "coppa inter-lega contro la Zibelliga",
+     "nota": "",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 6,
+       "squadra": "Hellfire F.C.",
+       "altraLega": null,
+       "dettaglio": "Justice League 0-1 Hellfire F.C. · 65 - 68,5 fp",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 3,
+       "squadra": "Justice League Unlimited",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Supercoppa Europea",
+     "come": "coppa inter-lega contro la Zibelliga",
+     "nota": "",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 6,
+       "squadra": "Baroque Works",
+       "altraLega": null,
+       "dettaglio": "La Luce 2.0 1-5 Baroque Works · 71 - 85,5 fp",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 3,
+       "squadra": null,
+       "altraLega": "La Luce 2.0",
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Coppa Intercontinentale",
+     "come": "coppa inter-lega contro la Zibelliga",
+     "nota": "",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 10,
+       "squadra": null,
+       "altraLega": "Winning Eleven",
+       "dettaglio": "",
+       "valore": null,
+       "valoreCome": "",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "FantaMister",
+     "come": "classifica Top Manager: meno punti persi per voto, in campionato",
+     "nota": "il 'Miglior Fantamister' delle regole. Era l'unica delle tre statistiche del fantamister che l'archivio non sapesse calcolare, e si trascriveva a mano; ora la calcola tools/top-manager.mjs, che dove esistono usa i dati veri di FMS (cartella 'Top Manager/'). Per smentirlo basta riempire 'fantaMister' nella stagione: l'elenco a mano ha la precedenza",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 8,
+       "squadra": "Piazza Affari",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 0.247,
+       "valoreCome": "punti persi per voto",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 5,
+       "squadra": "Hellfire F.C.",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 0.256,
+       "valoreCome": "punti persi per voto",
+       "sospeso": false
+      },
+      {
+       "pos": 3,
+       "mln": 3,
+       "squadra": "ChinaGhebber",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 0.282,
+       "valoreCome": "punti persi per voto",
+       "sospeso": false
+      },
+      {
+       "pos": 4,
+       "mln": 1,
+       "squadra": "Acqua Brillante",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 0.285,
+       "valoreCome": "punti persi per voto",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "Miglior Rosa",
+     "come": "media punti senza modificatore più alta in campionato",
+     "nota": "senza modificatore perché il modificatore è una scelta del mister, non un merito della rosa: col modificatore nel 2025/26 Bancomat e Arro-Gandhi sarebbero a pari esatto. Decisione della lega, agosto 2026",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 6,
+       "squadra": "Baroque Works",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 72.194,
+       "valoreCome": "media punti",
+       "sospeso": false
+      },
+      {
+       "pos": 2,
+       "mln": 3,
+       "squadra": "Arro-Gandhi",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 71.417,
+       "valoreCome": "media punti",
+       "sospeso": false
+      },
+      {
+       "pos": 3,
+       "mln": 1,
+       "squadra": "Bancomat",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 70.375,
+       "valoreCome": "media punti",
+       "sospeso": false
+      }
+     ]
+    },
+    {
+     "premio": "FantaSfiga",
+     "come": "media punti degli avversari più alta in campionato",
+     "nota": "la stessa che il sito mostra in 'Fortuna del calendario'",
+     "posti": [
+      {
+       "pos": 1,
+       "mln": 5,
+       "squadra": "Arro-Gandhi",
+       "altraLega": null,
+       "dettaglio": "",
+       "valore": 71.472,
+       "valoreCome": "media punti degli avversari",
+       "sospeso": false
+      }
+     ]
+    }
+   ],
+   "nonDisputate": [
+    {
+     "premio": "Mondiale per Club",
+     "motivo": "non disputato nel 2025/26 (confermato dalla lega, agosto 2026)"
+    }
+   ],
+   "sospesi": []
+  }
+ ]
+}

@@ -930,6 +930,200 @@ async function viewRoseFg() {
     </div>`).join('') : emptyState('Nessun risultato', `Nessun giocatore corrisponde a “${state.params.get('q')}”.`)}`;
 }
 
+/* ------------------------------------------------- capitale sociale (soldi) */
+
+// I fantamilioni con cui ogni squadra parte l'anno: 260 dalla lega, più quello
+// che non ha speso, più i premi dei piazzamenti dell'anno prima. Sta in
+// docs/finanze.json — generato da tools/genera-finanze.mjs — e non in
+// docs/data/, che il build svuota a ogni run.
+async function loadFinanze() {
+  if (state.finanze) return state.finanze;
+  const r = await fetch('finanze.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`finanze.json non raggiungibile (HTTP ${r.status})`);
+  state.finanze = await r.json();
+  return state.finanze;
+}
+
+const mln = (v) => `${f0.format(v)} <span class="dim">mln</span>`;
+
+async function viewFinanze() {
+  const dati = await loadFinanze();
+  const anno = state.params.get('a');
+  const st = dati.stagioni.find((x) => x.finanzia === anno) ?? dati.stagioni[0];
+  const inSospeso = st.sospesi.reduce((a, s) => a + s.mln, 0);
+  const d = st.divario ?? {};
+
+  // Tabella non ordinabile, in ordine alfabetico: qui non c'è una classifica da
+  // leggere, c'è il capitale di ognuno da spuntare. Ordinarla per totale
+  // suggerirebbe una gara che non esiste, e il numero di riga sarebbe un rango
+  // finto — infatti non c'è nemmeno la colonna '#'.
+  const cols = [
+    { key: 'nome', label: 'Squadra', l: true, sticky: true, sortable: false, html: (q) => teamCell(q.nome, q.presidente) },
+    { key: 'base', label: 'Lega', title: `Quota uguale per tutti, data dalla lega a inizio stagione`, dec: 0, sortable: false, get: () => st.base },
+    {
+      key: 'riporto', sortable: false,
+      label: 'Riporto',
+      title: `Capitale non speso nel ${st.stagione}${st.limiti.riportoMax ? `, fino a un massimo di ${st.limiti.riportoMax} mln da regolamento` : ''}`,
+      // Il taglio non si nasconde: accanto al riporto resta scritto il residuo
+      // vero e quanto se n'è perso.
+      html: (q) => (q.riportoPerso
+        ? `${f0.format(q.riporto)} <small class="dim" title="Credito residuo a fine mercato ${f0.format(q.residuo)}: oltre il tetto di ${f0.format(st.limiti.riportoMax)} mln il capitale non si riporta">da ${f0.format(q.residuo)}, −${f0.format(q.riportoPerso)}</small>`
+        : n(q.riporto, 0)),
+    },
+    { key: 'premi', label: 'Premi', title: `Ricavi dei piazzamenti ${st.stagione}, incassati adesso`, dec: 0, sortable: false, html: (q) => (q.premi ? `<span class="res V">+${f0.format(q.premi)}</span>` : '<span class="dim">0</span>') },
+    { key: 'totale', label: 'Capitale', title: `Fantamilioni disponibili per il mercato ${st.finanzia}`, dec: 0, sortable: false, cls: 'sep strong' },
+    {
+      key: 'voci', label: 'Da dove', l: true, cls: 'sep', sortable: false, hide: true,
+      html: (q) => (q.voci.length
+        ? q.voci.map((v) => `<span class="chip" title="${h(v.premio)}, ${v.pos}° posto">${h(v.premio)} ${v.pos}° <b>+${f0.format(v.mln)}</b></span>`).join(' ')
+        : '<span class="dim">nessun premio</span>'),
+    },
+  ];
+
+  // Un pannello per premio: il documento dei piazzamenti, reso leggibile.
+  // Un posto può essere vuoto in due modi diversi, e la differenza conta: la
+  // coppa vinta dall'altra lega è assegnata (i soldi non entrano qui), il premio
+  // ancora da compilare è in sospeso.
+  const posto = (p) => {
+    const chi = p.squadra
+      ? `<b>${h(p.squadra)}</b>`
+      : p.altraLega
+        ? `<span class="dim">${h(p.altraLega)} <small>Zibelliga</small></span>`
+        : p.sospeso
+          ? '<span class="chip chip--brand">da definire</span>'
+          : '<span class="dim">nessuno</span>';
+    const info = p.dettaglio || (p.valore != null ? `${p.valoreCome} ${f2.format(p.valore)}` : '');
+    return `<dt>${p.pos}° ${chi}${info ? ` <small class="dim">${h(info)}</small>` : ''}</dt>
+      <dd class="${p.squadra ? '' : 'dim'}">${mln(p.mln)}</dd>`;
+  };
+
+  return `
+  ${dati.stagioni.length > 1 ? `<div class="toolbar">${segmented(dati.stagioni.map((x) => ({
+    id: x.finanzia, label: x.finanzia, active: x === st,
+  })), 'a')}</div>` : ''}
+
+  <div class="viewhead">
+    <div>
+      <h2>Fantamilioni iniziali ${h(st.finanzia)}</h2>
+      <p>${f0.format(st.base)} dalla lega, più il capitale non speso nel ${h(st.stagione)}${
+        st.limiti.riportoMax ? ` fino a ${f0.format(st.limiti.riportoMax)} mln` : ''}, più i ricavi dei piazzamenti${
+        inSospeso ? ` · <b>${f0.format(inSospeso)} mln ancora in sospeso</b>` : ''}</p>
+    </div>
+  </div>
+  ${table(cols, st.squadre, { id: 'capitale' })}
+
+  ${st.sospesi.length || d.limite != null ? `<div class="legenda" style="margin-top:0.75rem">
+    ${d.limite == null ? '' : `<span class="chip ${d.rispettato ? '' : 'chip--loss'}" title="${
+      d.rispettato
+        ? `Da regolamento fra la più ricca e la più povera non possono passare più di ${f0.format(d.limite)} mln: il limite è rispettato`
+        : `Da regolamento il divario non può superare ${f0.format(d.limite)} mln: come rientrare lo decide la lega`}">divario ${
+      f0.format(d.valore)}/${f0.format(d.limite)} mln · ${h(d.ricca.nome)} ${f0.format(d.ricca.totale)} − ${h(d.povera.nome)} ${f0.format(d.povera.totale)}</span>`}
+    ${st.sospesi.map((s) => `<span class="chip chip--brand" title="${h(s.motivo)}">${h(s.premio)} ${s.posizioni.map((p) => `${p}°`).join(', ')} · ${f0.format(s.mln)} mln da assegnare</span>`).join('')}
+  </div>` : ''}
+
+  <h3 style="margin:1.5rem 0 0.5rem">Piazzamenti e fantamilioni vinti ${h(st.stagione)}
+    <span class="dim" style="font-weight:450; font-size:var(--step--1)">· si incassano all'inizio del ${h(st.finanzia)}</span></h3>
+  <div class="grid">
+    ${st.perCompetizione.map((c) => `
+      <div class="panel"${c.come ? ` title="${h(c.come)}${c.nota ? ` — ${c.nota}` : ''}"` : ''}>
+        <h3>${h(c.premio)}</h3>
+        <dl class="deflist">${c.posti.map(posto).join('')}</dl>
+      </div>`).join('')}
+  </div>
+
+  ${st.nonDisputate.length ? `<p class="dim" style="margin-top:0.75rem; font-size:var(--step--1)">${
+    st.nonDisputate.map((x) => `${h(x.premio)}: ${h(x.motivo)}`).join(' · ')}</p>` : ''}`;
+}
+
+/* --------------------------------------------------------- top manager */
+
+// Quanti fantapunti ogni allenatore ha lasciato in panchina. Sta in
+// docs/top-manager.json — generato da tools/top-manager.mjs — e non in
+// docs/data/, che il build svuota a ogni run.
+async function loadTopManager() {
+  if (state.topManager) return state.topManager;
+  const r = await fetch('top-manager.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`top-manager.json non raggiungibile (HTTP ${r.status})`);
+  state.topManager = await r.json();
+  return state.topManager;
+}
+
+async function viewTopManager() {
+  const dati = await loadTopManager();
+  const scelta = state.params.get('a') ?? dati.stagioni[0]?.anno;
+  const allTime = scelta === 'all-time';
+  const st = dati.stagioni.find((x) => x.anno === scelta) ?? dati.stagioni[0];
+
+  // La colonna che decide è lo scarto per voto; le altre servono a capirla, quindi
+  // stanno sotto un'intestazione di gruppo e spariscono in mobile.
+  const comuni = [
+    { key: 'pos', label: '#', sortable: false, cls: 'dim' },
+    { key: 'squadra', label: 'Squadra', l: true, sticky: true, html: (r) => teamCell(r.squadra, r.presidente) },
+  ];
+  const cols = allTime
+    ? [...comuni,
+      { key: 'stagioni', label: 'Stagioni', dec: 0, hide: true },
+      { key: 'vittorie', label: 'Vinte', title: 'Stagioni chiuse al primo posto di questa classifica', dec: 0 },
+      { key: 'partite', label: 'Partite', dec: 0, hide: true, group: 'Totali' },
+      { key: 'scarto', label: 'Punti persi', title: 'Somma di tutti gli scarti', dec: 1, group: 'Totali' },
+      { key: 'voti', label: 'Voti', title: 'Somma dei giocatori a voto', dec: 0, hide: true, group: 'Totali' },
+      { key: 'scartoPerVoto', label: 'Per voto', title: 'Punti persi per ogni giocatore a voto che aveva in rosa: più basso è meglio', dec: 3, cls: 'sep strong' }]
+    : [...comuni,
+      { key: 'partite', label: 'Partite', dec: 0, hide: true },
+      { key: 'realizzati', label: 'Realizzati', title: 'Fantapunti fatti dagli undici che hanno contato, senza modificatori', dec: 1, hide: true, group: 'Totali · senza modificatore' },
+      { key: 'potenziali', label: 'Potenziali', title: 'Fantapunti del miglior undici che la rosa a voto permetteva', dec: 1, hide: true, group: 'Totali · senza modificatore' },
+      { key: 'scarto', label: 'Punti persi', title: 'Differenza fra potenziali e realizzati, sommata su tutte le giornate', dec: 1, group: 'Totali · senza modificatore' },
+      { key: 'voti', label: 'Voti', title: 'Giocatori della rosa che hanno preso voto, sommati su tutte le giornate', dec: 0, hide: true },
+      { key: 'scartoPerVoto', label: 'Per voto', title: 'Punti persi per ogni giocatore a voto che aveva in rosa: più basso è meglio', dec: 3, cls: 'sep strong' }];
+
+  const righe = allTime ? dati.allTime : st.classifica;
+
+  // Le due giornate estreme della stagione: la formazione perfetta e quella sbagliata.
+  const estremo = (r, titolo, spiega) => `
+    <div class="panel">
+      <h3>${titolo}</h3>
+      <dl class="deflist">
+        <dt><b>${h(r.squadra)}</b> <small class="dim">${h(gLabel(r.label))} giornata</small></dt>
+        <dd>${f3.format(r.scartoPerVoto)}</dd>
+        <dt class="dim">${f1.format(r.realizzati)} fatti su ${f1.format(r.potenziali)} possibili${r.modulo ? ` · miglior undici ${h(r.modulo)}` : ''}</dt>
+        <dd class="dim">${f1.format(r.scarto)} persi su ${r.voti} voti</dd>
+      </dl>
+      <p class="dim" style="font-size:var(--step--1); margin:0.25rem 0 0">${spiega}</p>
+    </div>`;
+
+  return `
+  <div class="toolbar">${segmented([
+    ...dati.stagioni.map((x) => ({ id: x.anno, label: x.anno, active: !allTime && x === st })),
+    { id: 'all-time', label: 'All-time', active: allTime },
+  ], 'a')}</div>
+
+  <div class="viewhead">
+    <div>
+      <h2>Top Manager${allTime ? ' · all-time' : ` ${h(st.anno)}`}</h2>
+      <p>Punti lasciati in panchina per ogni giocatore a voto che avevi in rosa: si confronta la
+        formazione schierata col miglior undici che quella rosa permetteva quel giorno.
+        Più basso è meglio.${allTime ? ' Per franchigia: chi prende una squadra ne eredita la storia.' : ''}</p>
+    </div>
+  </div>
+
+  ${table(cols, righe, { id: allTime ? 'tm-alltime' : `tm-${st.id}` })}
+
+  <div class="legenda" style="margin-top:0.75rem">
+    ${allTime
+      ? `<span class="chip" title="Il ricalcolo è validato contro i dati FMS del 2025/26: 325 potenziali su 326 righe confrontabili">${dati.stagioni.length} stagioni</span>`
+      : `<span class="chip${st.fonte === 'dati FMS' ? ' chip--brand' : ''}" title="${st.fonte === 'dati FMS'
+        ? `Numeri presi dal sito FMS. Sulle ${st.confronto.confrontabili} righe che partono dagli stessi voti il ricalcolo dall'archivio ne riproduce ${st.confronto.potenzialiUguali}`
+        : 'Nessun dato FMS per questa stagione: numeri ricalcolati dai tabellini del backup'}">${h(st.fonte)}</span>
+      <span class="chip" title="Giornate di campionato considerate">${st.giornate} giornate</span>`}
+    <span class="chip" title="Le prime quattro incassano 8, 5, 3 e 1 mln all'inizio della stagione dopo">premio Miglior Fantamister</span>
+  </div>
+
+  ${allTime ? '' : `<div class="grid" style="margin-top:1rem">
+    ${estremo(st.migliore, 'La giornata perfetta', 'Meno punti persi di tutti, in rapporto ai voti che aveva.')}
+    ${estremo(st.peggiore, 'La giornata storta', 'La formazione più lontana da quella che poteva schierare.')}
+  </div>`}`;
+}
+
 /* ------------------------------------------------------------------- albo */
 
 function viewAlbo() {
@@ -1048,6 +1242,8 @@ const GLOBALI = {
   albo: { label: "Albo d'oro", render: viewAlbo },
   franchigie: { label: 'Franchigie', render: viewFranchigie },
   'rose-2026-27': { label: 'Rose 2026/27', render: viewRoseFg },
+  'top-manager': { label: 'Top Manager', render: viewTopManager },
+  fantamilioni: { label: 'Fantamilioni', render: viewFinanze },
 };
 
 function renderTabs() {

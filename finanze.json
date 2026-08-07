@@ -1,0 +1,74 @@
+{
+  "_fonte": "'regole soldi.txt' in radice al repo: la regola del capitale sociale delle fantasquadre. Ogni squadra parte da 260 mln dati dalla lega, ci somma il capitale non speso l'anno prima e i ricavi dei piazzamenti. I ricavi si incassano all'inizio della stagione successiva a quella in cui sono stati vinti.",
+
+  "_derivate": "Il generatore (tools/genera-finanze.mjs) ricava dall'archivio tutto ciò che l'archivio sa: il riporto è il credito residuo della squadra a fine stagione, i piazzamenti di campionato vengono dalla classifica finale, quelli di Coppa e Supercoppa Jolly dal girone 'Finale'. Tutte e tre le statistiche del fantamister sono calcolate: Miglior Rosa, FantaSfiga e — da agosto 2026 — anche il Miglior Fantamister, che arriva da docs/top-manager.json. Qui sotto resta solo ciò che l'archivio NON può sapere: le coppe inter-lega.",
+
+  "_verifica": "Il metodo di Miglior Rosa e FantaSfiga è stato confrontato col 2024/25, l'unica stagione con un documento dei piazzamenti già compilato: media punti senza modificatore → Piazza Affari, Baroque Works, Hellfire; media punti degli avversari → Justice League. Entrambi coincidono con le assegnazioni dichiarate dalla lega.",
+
+  "base": 260,
+
+  "limiti": {
+    "riportoMax": 80,
+    "_riportoMax": "Da regolamento il capitale che si riporta all'anno dopo non può superare gli 80 mln: l'eccedenza si perde. Si applica al riporto, non al totale, quindi una squadra può comunque superare 340 grazie ai premi.",
+    "divarioMax": 100,
+    "_divarioMax": "Da regolamento fra il capitale della squadra più ricca e quello della più povera non possono esserci più di 100 mln. Qui è una verifica, non una correzione: come rientrare nel limite è una decisione della lega, non un calcolo, quindi se salta il generatore lo dichiara e si ferma lì."
+  },
+
+  "tariffario": [
+    { "premio": "Campionato", "mln": [15, 10, 8, 6, 5, 4, 3, 2, 1, 0], "fonte": "archivio",
+      "come": "posizione nella classifica finale del campionato" },
+    { "premio": "Coppa Jolly", "mln": [10, 5], "fonte": "archivio",
+      "come": "finalista e vincitrice del girone 'Finale'", "nota": "è la 'Coppa di Lega' delle regole" },
+    { "premio": "Supercoppa Jolly", "mln": [6, 3], "fonte": "archivio",
+      "come": "finalista e vincitrice del girone 'Finale'", "nota": "è la 'Supercoppa di Lega' delle regole" },
+    { "premio": "Champions League", "mln": [10, 6], "fonte": "manuale",
+      "come": "coppa inter-lega contro la Zibelliga: le avversarie stanno in backup separati" },
+    { "premio": "Coppa Uefa", "mln": [6, 3], "fonte": "manuale",
+      "come": "coppa inter-lega contro la Zibelliga" },
+    { "premio": "Supercoppa Europea", "mln": [6, 3], "fonte": "manuale",
+      "come": "coppa inter-lega contro la Zibelliga" },
+    { "premio": "Coppa Intercontinentale", "mln": [10], "fonte": "manuale",
+      "come": "coppa inter-lega contro la Zibelliga" },
+    { "premio": "Mondiale per Club", "mln": [30, 15, 5, 5], "fonte": "manuale",
+      "come": "torneo inter-lega", "nota": "non è nelle regole scritte: introdotto dopo. Nel 2024/25 due piazzamenti da 5 mln oltre a vincitrice e finalista" },
+    { "premio": "FantaMister", "mln": [8, 5, 3, 1], "fonte": "derivata",
+      "come": "classifica Top Manager: meno punti persi per voto, in campionato",
+      "nota": "il 'Miglior Fantamister' delle regole. Era l'unica delle tre statistiche del fantamister che l'archivio non sapesse calcolare, e si trascriveva a mano; ora la calcola tools/top-manager.mjs, che dove esistono usa i dati veri di FMS (cartella 'Top Manager/'). Per smentirlo basta riempire 'fantaMister' nella stagione: l'elenco a mano ha la precedenza" },
+    { "premio": "Miglior Rosa", "mln": [6, 3, 1], "fonte": "derivata",
+      "come": "media punti senza modificatore più alta in campionato",
+      "nota": "senza modificatore perché il modificatore è una scelta del mister, non un merito della rosa: col modificatore nel 2025/26 Bancomat e Arro-Gandhi sarebbero a pari esatto. Decisione della lega, agosto 2026" },
+    { "premio": "FantaSfiga", "mln": [5], "fonte": "derivata",
+      "come": "media punti degli avversari più alta in campionato",
+      "nota": "la stessa che il sito mostra in 'Fortuna del calendario'" }
+  ],
+
+  "stagioni": [
+    {
+      "stagione": "2025/26",
+      "finanzia": "2026/27",
+      "_fonte": "finali delle coppe inter-lega comunicate dalla lega (schermate dei tabellini FMS, agosto 2026); vincitrici confrontate con l'Albo d'oro Zibelliga-Coppe Europee in radice e con coppe-europee.json.",
+      "coppe": [
+        { "competizione": "Champions League", "pos": 1, "squadra": null, "altraLega": "Winning Eleven",
+          "dettaglio": "Wanderlust 1-2 Winning Eleven · 67 - 73 fp",
+          "nota": "finale tutta Zibelliga: il premio non entra nella Premiershit" },
+        { "competizione": "Champions League", "pos": 2, "squadra": null, "altraLega": "Wanderlust" },
+
+        { "competizione": "Coppa Uefa", "pos": 1, "squadra": "Hellfire F.C.",
+          "dettaglio": "Justice League 0-1 Hellfire F.C. · 65 - 68,5 fp" },
+        { "competizione": "Coppa Uefa", "pos": 2, "squadra": "Justice League Unlimited" },
+
+        { "competizione": "Supercoppa Europea", "pos": 1, "squadra": "Baroque Works",
+          "dettaglio": "La Luce 2.0 1-5 Baroque Works · 71 - 85,5 fp" },
+        { "competizione": "Supercoppa Europea", "pos": 2, "squadra": null, "altraLega": "La Luce 2.0" },
+
+        { "competizione": "Coppa Intercontinentale", "pos": 1, "squadra": null, "altraLega": "Winning Eleven",
+          "nota": "vinta da una squadra Zibelliga: il premio non entra nella Premiershit" }
+      ],
+      "fantaMister": [],
+      "_fantaMister": "Vuoto perché non serve più trascriverlo: lo calcola tools/top-manager.mjs dai dati FMS in 'Top Manager/' (primi quattro, 8-5-3-1 mln). Riempire questo elenco solo per smentire il calcolo: se c'è, ha la precedenza.",
+      "nonDisputate": [
+        { "premio": "Mondiale per Club", "motivo": "non disputato nel 2025/26 (confermato dalla lega, agosto 2026)" }
+      ]
+    }
+  ]
+}

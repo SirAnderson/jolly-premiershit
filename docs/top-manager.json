@@ -1,0 +1,1665 @@
+{
+ "_generato": "tools/top-manager.mjs — non modificare a mano",
+ "metodo": "Scarto per voto = |potenziali − realizzati| sommato su tutte le giornate di campionato, diviso per i voti validi. I potenziali sono il miglior undici componibile con tutti i giocatori a voto della rosa (titolari, panchina e tribuna), su qualunque modulo con 3-6 difensori, 3-6 centrocampisti e 1-3 attaccanti. Più basso è meglio.",
+ "verifica": "Il ricalcolo è validato contro i dati FMS del 2025/26: 325 potenziali su 326 righe confrontabili. Dove i dati FMS esistono sono loro a fare testo.",
+ "stagioni": [
+  {
+   "id": "2025-26",
+   "anno": "2025/26",
+   "fonte": "dati FMS",
+   "confronto": {
+    "righe": 360,
+    "realizzatiUguali": 346,
+    "potenzialiUguali": 325,
+    "confrontabili": 326
+   },
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 141,
+     "voti": 570,
+     "realizzati": 2428.5,
+     "potenziali": 2569.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.247
+    },
+    {
+     "pos": 2,
+     "squadra": "Hellfire F.C.",
+     "partite": 36,
+     "scarto": 149.5,
+     "voti": 583,
+     "realizzati": 2436,
+     "potenziali": 2580.5,
+     "presidente": "Sir e Simo",
+     "scartoPerVoto": 0.256
+    },
+    {
+     "pos": 3,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 169,
+     "voti": 600,
+     "realizzati": 2484.5,
+     "potenziali": 2653.5,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.282
+    },
+    {
+     "pos": 4,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 173,
+     "voti": 607,
+     "realizzati": 2528.5,
+     "potenziali": 2694.5,
+     "presidente": "Maggio e Martins",
+     "scartoPerVoto": 0.285
+    },
+    {
+     "pos": 5,
+     "squadra": "Justice League Unlimited",
+     "partite": 36,
+     "scarto": 203.5,
+     "voti": 636,
+     "realizzati": 2485,
+     "potenziali": 2688.5,
+     "presidente": "Mana e Mello",
+     "scartoPerVoto": 0.32
+    },
+    {
+     "pos": 6,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 220,
+     "voti": 666,
+     "realizzati": 2564.5,
+     "potenziali": 2784.5,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.33
+    },
+    {
+     "pos": 7,
+     "squadra": "Albanian Sniper",
+     "partite": 36,
+     "scarto": 213,
+     "voti": 613,
+     "realizzati": 2400.5,
+     "potenziali": 2613.5,
+     "presidente": "Jurgen e Giorgio",
+     "scartoPerVoto": 0.347
+    },
+    {
+     "pos": 8,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 239,
+     "voti": 676,
+     "realizzati": 2530,
+     "potenziali": 2763,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.354
+    },
+    {
+     "pos": 9,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 236.5,
+     "voti": 667,
+     "realizzati": 2600.5,
+     "potenziali": 2837,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.355
+    },
+    {
+     "pos": 10,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 242.5,
+     "voti": 663,
+     "realizzati": 2485,
+     "potenziali": 2727.5,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.366
+    }
+   ],
+   "migliore": {
+    "gio": 9,
+    "squadra": "Acqua Brillante",
+    "realizzati": 73,
+    "potenziali": 73,
+    "modulo": "4-3-3",
+    "voti": 13,
+    "scarto": 0,
+    "label": "7a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 10,
+    "squadra": "Bancomat",
+    "realizzati": 66.5,
+    "potenziali": 86.5,
+    "modulo": "3-4-3",
+    "voti": 18,
+    "scarto": 20,
+    "label": "8a",
+    "scartoPerVoto": 1.111
+   }
+  },
+  {
+   "id": "2024-25",
+   "anno": "2024/25",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 150,
+     "voti": 605,
+     "realizzati": 2497,
+     "potenziali": 2646,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.248
+    },
+    {
+     "pos": 2,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 157,
+     "voti": 598,
+     "realizzati": 2529.5,
+     "potenziali": 2686.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.263
+    },
+    {
+     "pos": 3,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 178.5,
+     "voti": 608,
+     "realizzati": 2630.5,
+     "potenziali": 2809,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.294
+    },
+    {
+     "pos": 4,
+     "squadra": "Hellfire F.C.",
+     "partite": 36,
+     "scarto": 176,
+     "voti": 597,
+     "realizzati": 2531,
+     "potenziali": 2707,
+     "presidente": "Sir e Simo",
+     "scartoPerVoto": 0.295
+    },
+    {
+     "pos": 5,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 195,
+     "voti": 633,
+     "realizzati": 2504,
+     "potenziali": 2699,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.308
+    },
+    {
+     "pos": 6,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 193.5,
+     "voti": 627,
+     "realizzati": 2509.5,
+     "potenziali": 2703,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.309
+    },
+    {
+     "pos": 7,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 206,
+     "voti": 662,
+     "realizzati": 2562,
+     "potenziali": 2768,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.311
+    },
+    {
+     "pos": 8,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 206.5,
+     "voti": 634,
+     "realizzati": 2476,
+     "potenziali": 2682.5,
+     "presidente": "Maggio e Martins",
+     "scartoPerVoto": 0.326
+    },
+    {
+     "pos": 9,
+     "squadra": "Justice League Unlimited",
+     "partite": 36,
+     "scarto": 205.5,
+     "voti": 601,
+     "realizzati": 2469,
+     "potenziali": 2674.5,
+     "presidente": "Mana e Mello",
+     "scartoPerVoto": 0.342
+    },
+    {
+     "pos": 10,
+     "squadra": "Albanian Sniper",
+     "partite": 36,
+     "scarto": 251,
+     "voti": 647,
+     "realizzati": 2494,
+     "potenziali": 2745,
+     "presidente": "Jurgen e Giorgio",
+     "scartoPerVoto": 0.388
+    }
+   ],
+   "migliore": {
+    "gio": 21,
+    "squadra": "Top Team",
+    "realizzati": 70.5,
+    "potenziali": 70.5,
+    "modulo": "5-4-1",
+    "voti": 12,
+    "scarto": 0,
+    "label": "19a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 18,
+    "squadra": "Acqua Brillante",
+    "realizzati": 69,
+    "potenziali": 91,
+    "modulo": "3-4-3",
+    "voti": 20,
+    "scarto": 22,
+    "label": "16a",
+    "scartoPerVoto": 1.1
+   }
+  },
+  {
+   "id": "2023-24",
+   "anno": "2023/24",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 140,
+     "voti": 596,
+     "realizzati": 2580,
+     "potenziali": 2720,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.235
+    },
+    {
+     "pos": 2,
+     "squadra": "Hellfire F.C.",
+     "partite": 36,
+     "scarto": 174.5,
+     "voti": 620,
+     "realizzati": 2567.5,
+     "potenziali": 2742,
+     "presidente": "Sir e Simo",
+     "scartoPerVoto": 0.281
+    },
+    {
+     "pos": 3,
+     "squadra": "Hamana State Warriors",
+     "partite": 36,
+     "scarto": 177.5,
+     "voti": 627,
+     "realizzati": 2484.5,
+     "potenziali": 2662,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.283
+    },
+    {
+     "pos": 4,
+     "squadra": "Albanian Sniper",
+     "partite": 36,
+     "scarto": 199,
+     "voti": 636,
+     "realizzati": 2514.5,
+     "potenziali": 2713.5,
+     "presidente": "Jurgen",
+     "scartoPerVoto": 0.313
+    },
+    {
+     "pos": 5,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 199,
+     "voti": 619,
+     "realizzati": 2494.5,
+     "potenziali": 2693.5,
+     "presidente": "Maggio Martins e Pierini",
+     "scartoPerVoto": 0.321
+    },
+    {
+     "pos": 6,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 217.5,
+     "voti": 654,
+     "realizzati": 2501,
+     "potenziali": 2718.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.333
+    },
+    {
+     "pos": 7,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 218.5,
+     "voti": 647,
+     "realizzati": 2456.5,
+     "potenziali": 2675,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.338
+    },
+    {
+     "pos": 8,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 232,
+     "voti": 662,
+     "realizzati": 2579,
+     "potenziali": 2811,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.35
+    },
+    {
+     "pos": 9,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 248,
+     "voti": 694,
+     "realizzati": 2512,
+     "potenziali": 2760,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.357
+    },
+    {
+     "pos": 10,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 232,
+     "voti": 647,
+     "realizzati": 2491.5,
+     "potenziali": 2723.5,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.359
+    }
+   ],
+   "migliore": {
+    "gio": 20,
+    "squadra": "Albanian Sniper",
+    "realizzati": 68,
+    "potenziali": 68,
+    "modulo": "3-4-3",
+    "voti": 16,
+    "scarto": 0,
+    "label": "19a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 10,
+    "squadra": "Arro-Gandhi",
+    "realizzati": 83,
+    "potenziali": 104,
+    "modulo": "3-4-3",
+    "voti": 22,
+    "scarto": 21,
+    "label": "9a",
+    "scartoPerVoto": 0.955
+   }
+  },
+  {
+   "id": "2022-23",
+   "anno": "2022/23",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 124,
+     "voti": 562,
+     "realizzati": 2503,
+     "potenziali": 2627,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.221
+    },
+    {
+     "pos": 2,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 154,
+     "voti": 614,
+     "realizzati": 2479,
+     "potenziali": 2633,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.251
+    },
+    {
+     "pos": 3,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 184,
+     "voti": 593,
+     "realizzati": 2420,
+     "potenziali": 2604,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.31
+    },
+    {
+     "pos": 4,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 192,
+     "voti": 603,
+     "realizzati": 2479,
+     "potenziali": 2671,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.318
+    },
+    {
+     "pos": 5,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 203,
+     "voti": 625,
+     "realizzati": 2431,
+     "potenziali": 2634,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.325
+    },
+    {
+     "pos": 6,
+     "squadra": "Hellfire F.C.",
+     "partite": 36,
+     "scarto": 202.5,
+     "voti": 621,
+     "realizzati": 2514,
+     "potenziali": 2716.5,
+     "presidente": "Sir e Simo",
+     "scartoPerVoto": 0.326
+    },
+    {
+     "pos": 7,
+     "squadra": "Hamana State Warriors",
+     "partite": 36,
+     "scarto": 210.5,
+     "voti": 644,
+     "realizzati": 2407,
+     "potenziali": 2617.5,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.327
+    },
+    {
+     "pos": 8,
+     "squadra": "Albanian Sniper",
+     "partite": 36,
+     "scarto": 256.5,
+     "voti": 657,
+     "realizzati": 2615,
+     "potenziali": 2871.5,
+     "presidente": "Jurgen",
+     "scartoPerVoto": 0.39
+    },
+    {
+     "pos": 9,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 292,
+     "voti": 730,
+     "realizzati": 2579.5,
+     "potenziali": 2871.5,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.4
+    },
+    {
+     "pos": 10,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 266,
+     "voti": 657,
+     "realizzati": 2499.5,
+     "potenziali": 2765.5,
+     "presidente": "Maggio Martins e Pierini",
+     "scartoPerVoto": 0.405
+    }
+   ],
+   "migliore": {
+    "gio": 11,
+    "squadra": "ChinaGhebber",
+    "realizzati": 63.5,
+    "potenziali": 63.5,
+    "modulo": "3-4-3",
+    "voti": 15,
+    "scarto": 0,
+    "label": "9a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 32,
+    "squadra": "Hellfire F.C.",
+    "realizzati": 73.5,
+    "potenziali": 92,
+    "modulo": "5-3-2",
+    "voti": 18,
+    "scarto": 18.5,
+    "label": "30a",
+    "scartoPerVoto": 1.028
+   }
+  },
+  {
+   "id": "2021-22",
+   "anno": "2021/22",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Real Colizzati",
+     "partite": 36,
+     "scarto": 168,
+     "voti": 595,
+     "realizzati": 2503,
+     "potenziali": 2671,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.282
+    },
+    {
+     "pos": 2,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 181.5,
+     "voti": 634,
+     "realizzati": 2594,
+     "potenziali": 2775.5,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.286
+    },
+    {
+     "pos": 3,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 184,
+     "voti": 619,
+     "realizzati": 2554.5,
+     "potenziali": 2738.5,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.297
+    },
+    {
+     "pos": 4,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 173.5,
+     "voti": 564,
+     "realizzati": 2487,
+     "potenziali": 2660.5,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.308
+    },
+    {
+     "pos": 5,
+     "squadra": "Hamana State Warriors",
+     "partite": 36,
+     "scarto": 207,
+     "voti": 626,
+     "realizzati": 2393.5,
+     "potenziali": 2600.5,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.331
+    },
+    {
+     "pos": 6,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 216.5,
+     "voti": 623,
+     "realizzati": 2442.5,
+     "potenziali": 2659,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.348
+    },
+    {
+     "pos": 7,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 269.5,
+     "voti": 692,
+     "realizzati": 2592,
+     "potenziali": 2861.5,
+     "presidente": "Maggio Martins e Pierini",
+     "scartoPerVoto": 0.389
+    },
+    {
+     "pos": 8,
+     "squadra": "Albanian Sniper",
+     "partite": 36,
+     "scarto": 252.5,
+     "voti": 644,
+     "realizzati": 2593.5,
+     "potenziali": 2846,
+     "presidente": "Jurgen",
+     "scartoPerVoto": 0.392
+    },
+    {
+     "pos": 9,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 269.5,
+     "voti": 683,
+     "realizzati": 2507,
+     "potenziali": 2776.5,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.395
+    },
+    {
+     "pos": 10,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 278,
+     "voti": 699,
+     "realizzati": 2564.5,
+     "potenziali": 2842.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.398
+    }
+   ],
+   "migliore": {
+    "gio": 11,
+    "squadra": "Real Colizzati",
+    "realizzati": 73,
+    "potenziali": 73,
+    "modulo": "3-4-3",
+    "voti": 13,
+    "scarto": 0,
+    "label": "9a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 9,
+    "squadra": "Arro-Gandhi",
+    "realizzati": 62,
+    "potenziali": 87,
+    "modulo": "4-3-3",
+    "voti": 19,
+    "scarto": 25,
+    "label": "7a",
+    "scartoPerVoto": 1.316
+   }
+  },
+  {
+   "id": "2020-21",
+   "anno": "2020/21",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 179.5,
+     "voti": 647,
+     "realizzati": 2643,
+     "potenziali": 2822.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.277
+    },
+    {
+     "pos": 2,
+     "squadra": "Real Colizzati",
+     "partite": 36,
+     "scarto": 161,
+     "voti": 580,
+     "realizzati": 2513.5,
+     "potenziali": 2674.5,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.278
+    },
+    {
+     "pos": 3,
+     "squadra": "Baroque Works",
+     "partite": 36,
+     "scarto": 188.5,
+     "voti": 649,
+     "realizzati": 2548.5,
+     "potenziali": 2737,
+     "presidente": "Teppenny e Oddi",
+     "scartoPerVoto": 0.29
+    },
+    {
+     "pos": 4,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 191,
+     "voti": 622,
+     "realizzati": 2640.5,
+     "potenziali": 2831.5,
+     "presidente": "Maggio Martins e Pierini",
+     "scartoPerVoto": 0.307
+    },
+    {
+     "pos": 5,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 36,
+     "scarto": 182.5,
+     "voti": 589,
+     "realizzati": 2491.5,
+     "potenziali": 2674,
+     "presidente": "Jurgen e Iaco",
+     "scartoPerVoto": 0.31
+    },
+    {
+     "pos": 6,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 181,
+     "voti": 580,
+     "realizzati": 2519.5,
+     "potenziali": 2700.5,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.312
+    },
+    {
+     "pos": 7,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 193.5,
+     "voti": 605,
+     "realizzati": 2565,
+     "potenziali": 2758.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.32
+    },
+    {
+     "pos": 8,
+     "squadra": "Hamana State Warriors",
+     "partite": 36,
+     "scarto": 216.5,
+     "voti": 642,
+     "realizzati": 2569,
+     "potenziali": 2785.5,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.337
+    },
+    {
+     "pos": 9,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 235.5,
+     "voti": 677,
+     "realizzati": 2608.5,
+     "potenziali": 2844,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.348
+    },
+    {
+     "pos": 10,
+     "squadra": "Arro-Gandhi",
+     "partite": 36,
+     "scarto": 236.5,
+     "voti": 623,
+     "realizzati": 2377.5,
+     "potenziali": 2614,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.38
+    }
+   ],
+   "migliore": {
+    "gio": 16,
+    "squadra": "Hamana State Warriors",
+    "realizzati": 88,
+    "potenziali": 88,
+    "modulo": "3-4-3",
+    "voti": 16,
+    "scarto": 0,
+    "label": "15a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 18,
+    "squadra": "Top Team",
+    "realizzati": 60.5,
+    "potenziali": 84.5,
+    "modulo": "3-5-2",
+    "voti": 20,
+    "scarto": 24,
+    "label": "17a",
+    "scartoPerVoto": 1.2
+   }
+  },
+  {
+   "id": "2019-20",
+   "anno": "2019/20",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Real Colizzati",
+     "partite": 35,
+     "scarto": 140.5,
+     "voti": 574,
+     "realizzati": 2483,
+     "potenziali": 2623.5,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.245
+    },
+    {
+     "pos": 2,
+     "squadra": "Hamana State Warriors",
+     "partite": 35,
+     "scarto": 149.5,
+     "voti": 603,
+     "realizzati": 2367.5,
+     "potenziali": 2517,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.248
+    },
+    {
+     "pos": 3,
+     "squadra": "Arro-Gandhi",
+     "partite": 35,
+     "scarto": 148,
+     "voti": 587,
+     "realizzati": 2566,
+     "potenziali": 2714,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.252
+    },
+    {
+     "pos": 4,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 36,
+     "scarto": 175.5,
+     "voti": 611,
+     "realizzati": 2500.5,
+     "potenziali": 2676,
+     "presidente": "Jurgen e Iaco",
+     "scartoPerVoto": 0.287
+    },
+    {
+     "pos": 5,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 182,
+     "voti": 622,
+     "realizzati": 2556.5,
+     "potenziali": 2738.5,
+     "presidente": "Maggio Martins e Pierini",
+     "scartoPerVoto": 0.293
+    },
+    {
+     "pos": 6,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 177,
+     "voti": 591,
+     "realizzati": 2521.5,
+     "potenziali": 2698.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.299
+    },
+    {
+     "pos": 7,
+     "squadra": "Top Team",
+     "partite": 35,
+     "scarto": 206,
+     "voti": 606,
+     "realizzati": 2442.5,
+     "potenziali": 2648.5,
+     "presidente": "R e Andre",
+     "scartoPerVoto": 0.34
+    },
+    {
+     "pos": 8,
+     "squadra": "Piazza Affari",
+     "partite": 35,
+     "scarto": 221,
+     "voti": 627,
+     "realizzati": 2521,
+     "potenziali": 2742,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.352
+    },
+    {
+     "pos": 9,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 229.5,
+     "voti": 621,
+     "realizzati": 2519,
+     "potenziali": 2748.5,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.37
+    },
+    {
+     "pos": 10,
+     "squadra": "Dick Dastardly",
+     "partite": 35,
+     "scarto": 268,
+     "voti": 645,
+     "realizzati": 2390.5,
+     "potenziali": 2658.5,
+     "presidente": "Gare Ciba e Gnappo",
+     "scartoPerVoto": 0.416
+    }
+   ],
+   "migliore": {
+    "gio": 13,
+    "squadra": "Bancomat",
+    "realizzati": 73.5,
+    "potenziali": 73.5,
+    "modulo": "3-4-3",
+    "voti": 14,
+    "scarto": 0,
+    "label": "11a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 15,
+    "squadra": "Piazza Affari",
+    "realizzati": 56,
+    "potenziali": 71.5,
+    "modulo": "3-4-3",
+    "voti": 16,
+    "scarto": 15.5,
+    "label": "13a",
+    "scartoPerVoto": 0.969
+   }
+  },
+  {
+   "id": "2018-19",
+   "anno": "2018/19",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "The Animals",
+     "partite": 36,
+     "scarto": 120.5,
+     "voti": 527,
+     "realizzati": 2426.5,
+     "potenziali": 2547,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.229
+    },
+    {
+     "pos": 2,
+     "squadra": "Hamana State Warriors",
+     "partite": 36,
+     "scarto": 136.5,
+     "voti": 544,
+     "realizzati": 2534.5,
+     "potenziali": 2671,
+     "presidente": "Mana e Puch",
+     "scartoPerVoto": 0.251
+    },
+    {
+     "pos": 3,
+     "squadra": "Mappet",
+     "partite": 36,
+     "scarto": 141.5,
+     "voti": 558,
+     "realizzati": 2447,
+     "potenziali": 2588.5,
+     "presidente": "Alle Pierini e Gare",
+     "scartoPerVoto": 0.254
+    },
+    {
+     "pos": 4,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 204,
+     "voti": 662,
+     "realizzati": 2503.5,
+     "potenziali": 2707.5,
+     "presidente": "Gaul Fede e Peter",
+     "scartoPerVoto": 0.308
+    },
+    {
+     "pos": 5,
+     "squadra": "ChinaGhebber",
+     "partite": 36,
+     "scarto": 194,
+     "voti": 612,
+     "realizzati": 2526,
+     "potenziali": 2720,
+     "presidente": "Gabri e Cina",
+     "scartoPerVoto": 0.317
+    },
+    {
+     "pos": 6,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 213,
+     "voti": 667,
+     "realizzati": 2623.5,
+     "potenziali": 2836.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.319
+    },
+    {
+     "pos": 7,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 36,
+     "scarto": 224,
+     "voti": 676,
+     "realizzati": 2561.5,
+     "potenziali": 2785.5,
+     "presidente": "Jurgen e Iaco",
+     "scartoPerVoto": 0.331
+    },
+    {
+     "pos": 8,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 233,
+     "voti": 690,
+     "realizzati": 2458.5,
+     "potenziali": 2691.5,
+     "presidente": "R e Gnappo",
+     "scartoPerVoto": 0.338
+    },
+    {
+     "pos": 9,
+     "squadra": "Real Colizzati",
+     "partite": 36,
+     "scarto": 206.5,
+     "voti": 575,
+     "realizzati": 2464.5,
+     "potenziali": 2671,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.359
+    },
+    {
+     "pos": 10,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 266,
+     "voti": 664,
+     "realizzati": 2466.5,
+     "potenziali": 2732.5,
+     "presidente": "Maggio Martins e Ciba",
+     "scartoPerVoto": 0.401
+    }
+   ],
+   "migliore": {
+    "gio": 14,
+    "squadra": "The Animals",
+    "realizzati": 76,
+    "potenziali": 76,
+    "modulo": "4-3-3",
+    "voti": 13,
+    "scarto": 0,
+    "label": "12a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 9,
+    "squadra": "Los Pollos Chiarenzanos",
+    "realizzati": 61,
+    "potenziali": 81.5,
+    "modulo": "3-4-3",
+    "voti": 17,
+    "scarto": 20.5,
+    "label": "7a",
+    "scartoPerVoto": 1.206
+   }
+  },
+  {
+   "id": "2017-18",
+   "anno": "2017/18",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "ChinaGabber",
+     "partite": 34,
+     "scarto": 144.5,
+     "voti": 571,
+     "realizzati": 2386,
+     "potenziali": 2530.5,
+     "presidente": "Gabri e Livro",
+     "scartoPerVoto": 0.253
+    },
+    {
+     "pos": 2,
+     "squadra": "Piazza Affari",
+     "partite": 35,
+     "scarto": 155,
+     "voti": 606,
+     "realizzati": 2464.5,
+     "potenziali": 2619.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.256
+    },
+    {
+     "pos": 3,
+     "squadra": "New Day",
+     "partite": 34,
+     "scarto": 144.5,
+     "voti": 562,
+     "realizzati": 2346,
+     "potenziali": 2490.5,
+     "presidente": "Pierini Alle e Gare",
+     "scartoPerVoto": 0.257
+    },
+    {
+     "pos": 4,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 35,
+     "scarto": 165.5,
+     "voti": 610,
+     "realizzati": 2444.5,
+     "potenziali": 2610,
+     "presidente": "Oddi e Jurgen",
+     "scartoPerVoto": 0.271
+    },
+    {
+     "pos": 5,
+     "squadra": "Top Team",
+     "partite": 34,
+     "scarto": 172.5,
+     "voti": 587,
+     "realizzati": 2407.5,
+     "potenziali": 2580,
+     "presidente": "Ricky",
+     "scartoPerVoto": 0.294
+    },
+    {
+     "pos": 6,
+     "squadra": "Real Colizzati",
+     "partite": 35,
+     "scarto": 178,
+     "voti": 602,
+     "realizzati": 2434.5,
+     "potenziali": 2612.5,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.296
+    },
+    {
+     "pos": 7,
+     "squadra": "Hamana State Warriors",
+     "partite": 34,
+     "scarto": 186.5,
+     "voti": 629,
+     "realizzati": 2408,
+     "potenziali": 2594.5,
+     "presidente": "Mana e Manuel",
+     "scartoPerVoto": 0.297
+    },
+    {
+     "pos": 8,
+     "squadra": "Acqua Brillante",
+     "partite": 35,
+     "scarto": 232.5,
+     "voti": 659,
+     "realizzati": 2490.5,
+     "potenziali": 2723,
+     "presidente": "Martins Maggio e Ciba",
+     "scartoPerVoto": 0.353
+    },
+    {
+     "pos": 9,
+     "squadra": "Bancomat",
+     "partite": 34,
+     "scarto": 224,
+     "voti": 630,
+     "realizzati": 2475,
+     "potenziali": 2699,
+     "presidente": "Gaul Fede e Pietro",
+     "scartoPerVoto": 0.356
+    },
+    {
+     "pos": 10,
+     "squadra": "The Animals",
+     "partite": 35,
+     "scarto": 229.5,
+     "voti": 557,
+     "realizzati": 2347.5,
+     "potenziali": 2469,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.412
+    }
+   ],
+   "migliore": {
+    "gio": 14,
+    "squadra": "ChinaGabber",
+    "realizzati": 69,
+    "potenziali": 69,
+    "modulo": "3-5-2",
+    "voti": 12,
+    "scarto": 0,
+    "label": "12a",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 28,
+    "squadra": "The Animals",
+    "realizzati": 58,
+    "potenziali": 4,
+    "modulo": "3-4-3",
+    "voti": 1,
+    "scarto": 54,
+    "label": "26a",
+    "scartoPerVoto": 54
+   }
+  },
+  {
+   "id": "2016-17",
+   "anno": "2016/17",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "Top Team",
+     "partite": 36,
+     "scarto": 140.5,
+     "voti": 600,
+     "realizzati": 2473,
+     "potenziali": 2613.5,
+     "presidente": "Ricky",
+     "scartoPerVoto": 0.234
+    },
+    {
+     "pos": 2,
+     "squadra": "Real Colizzati",
+     "partite": 36,
+     "scarto": 167,
+     "voti": 593,
+     "realizzati": 2527.5,
+     "potenziali": 2694.5,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.282
+    },
+    {
+     "pos": 3,
+     "squadra": "New Day",
+     "partite": 36,
+     "scarto": 167.5,
+     "voti": 571,
+     "realizzati": 2546,
+     "potenziali": 2713.5,
+     "presidente": "Pierini, Alle e Gare",
+     "scartoPerVoto": 0.293
+    },
+    {
+     "pos": 4,
+     "squadra": "The Animals",
+     "partite": 36,
+     "scarto": 199,
+     "voti": 653,
+     "realizzati": 2457.5,
+     "potenziali": 2656.5,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.305
+    },
+    {
+     "pos": 5,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 202,
+     "voti": 645,
+     "realizzati": 2654,
+     "potenziali": 2856,
+     "presidente": "Gaul, Peter e Fede",
+     "scartoPerVoto": 0.313
+    },
+    {
+     "pos": 6,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 195,
+     "voti": 591,
+     "realizzati": 2456.5,
+     "potenziali": 2651.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.33
+    },
+    {
+     "pos": 7,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 209,
+     "voti": 621,
+     "realizzati": 2618,
+     "potenziali": 2827,
+     "presidente": "Maggio, Martins e Ciba",
+     "scartoPerVoto": 0.337
+    },
+    {
+     "pos": 8,
+     "squadra": "ChinaGabber",
+     "partite": 36,
+     "scarto": 195.5,
+     "voti": 554,
+     "realizzati": 2497.5,
+     "potenziali": 2693,
+     "presidente": "Livro e Gabri",
+     "scartoPerVoto": 0.353
+    },
+    {
+     "pos": 9,
+     "squadra": "Hamana Club",
+     "partite": 36,
+     "scarto": 242.5,
+     "voti": 672,
+     "realizzati": 2502,
+     "potenziali": 2744.5,
+     "presidente": "Mana",
+     "scartoPerVoto": 0.361
+    },
+    {
+     "pos": 10,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 36,
+     "scarto": 238.5,
+     "voti": 659,
+     "realizzati": 2485.5,
+     "potenziali": 2724,
+     "presidente": "Jurgen e Oddi",
+     "scartoPerVoto": 0.362
+    }
+   ],
+   "migliore": {
+    "gio": 11,
+    "squadra": "Top Team",
+    "realizzati": 72.5,
+    "potenziali": 72.5,
+    "modulo": "4-3-3",
+    "voti": 15,
+    "scarto": 0,
+    "label": "9a Camp. (1a Andata)",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 38,
+    "squadra": "ChinaGabber",
+    "realizzati": 43,
+    "potenziali": 69.5,
+    "modulo": "3-4-3",
+    "voti": 14,
+    "scarto": 26.5,
+    "label": "36a Camp. (2o Ritorno)",
+    "scartoPerVoto": 1.893
+   }
+  },
+  {
+   "id": "2015-16",
+   "anno": "2015/16",
+   "fonte": "ricalcolo dai tabellini",
+   "confronto": null,
+   "giornate": 36,
+   "classifica": [
+    {
+     "pos": 1,
+     "squadra": "New Team",
+     "partite": 36,
+     "scarto": 153,
+     "voti": 650,
+     "realizzati": 2510,
+     "potenziali": 2663,
+     "presidente": "Manuel, Gugo e Pierini",
+     "scartoPerVoto": 0.235
+    },
+    {
+     "pos": 2,
+     "squadra": "ChinaGabber",
+     "partite": 36,
+     "scarto": 145.5,
+     "voti": 582,
+     "realizzati": 2411.5,
+     "potenziali": 2557,
+     "presidente": "Livro e Gabri",
+     "scartoPerVoto": 0.25
+    },
+    {
+     "pos": 3,
+     "squadra": "The Animals",
+     "partite": 36,
+     "scarto": 151.5,
+     "voti": 554,
+     "realizzati": 2406,
+     "potenziali": 2557.5,
+     "presidente": "Dag e Mascia",
+     "scartoPerVoto": 0.273
+    },
+    {
+     "pos": 4,
+     "squadra": "Bancomat",
+     "partite": 36,
+     "scarto": 160,
+     "voti": 568,
+     "realizzati": 2495,
+     "potenziali": 2655,
+     "presidente": "Gaul, Peter e Fede",
+     "scartoPerVoto": 0.282
+    },
+    {
+     "pos": 5,
+     "squadra": "Piazza Affari",
+     "partite": 36,
+     "scarto": 164.5,
+     "voti": 569,
+     "realizzati": 2387,
+     "potenziali": 2551.5,
+     "presidente": "Bob e Pedar",
+     "scartoPerVoto": 0.289
+    },
+    {
+     "pos": 6,
+     "squadra": "RC Auto",
+     "partite": 36,
+     "scarto": 194.5,
+     "voti": 626,
+     "realizzati": 2490.5,
+     "potenziali": 2685,
+     "presidente": "Ricky e Ciba",
+     "scartoPerVoto": 0.311
+    },
+    {
+     "pos": 7,
+     "squadra": "Acqua Brillante",
+     "partite": 36,
+     "scarto": 207.5,
+     "voti": 658,
+     "realizzati": 2414.5,
+     "potenziali": 2622,
+     "presidente": "Maggio e Martins",
+     "scartoPerVoto": 0.315
+    },
+    {
+     "pos": 8,
+     "squadra": "Real Colizzati",
+     "partite": 36,
+     "scarto": 200.5,
+     "voti": 627,
+     "realizzati": 2612.5,
+     "potenziali": 2813,
+     "presidente": "Ajo e Delle",
+     "scartoPerVoto": 0.32
+    },
+    {
+     "pos": 9,
+     "squadra": "Hamana Club",
+     "partite": 36,
+     "scarto": 226,
+     "voti": 678,
+     "realizzati": 2432.5,
+     "potenziali": 2658.5,
+     "presidente": "Mana",
+     "scartoPerVoto": 0.333
+    },
+    {
+     "pos": 10,
+     "squadra": "Los Pollos Chiarenzanos",
+     "partite": 36,
+     "scarto": 203.5,
+     "voti": 607,
+     "realizzati": 2456.5,
+     "potenziali": 2660,
+     "presidente": "Jurgen, Alle E Oddi",
+     "scartoPerVoto": 0.335
+    }
+   ],
+   "migliore": {
+    "gio": 18,
+    "squadra": "ChinaGabber",
+    "realizzati": 56.5,
+    "potenziali": 56.5,
+    "modulo": "3-4-3",
+    "voti": 11,
+    "scarto": 0,
+    "label": "17a Camp. (1o Ritorno)",
+    "scartoPerVoto": 0
+   },
+   "peggiore": {
+    "gio": 22,
+    "squadra": "The Animals",
+    "realizzati": 65,
+    "potenziali": 83,
+    "modulo": "4-3-3",
+    "voti": 16,
+    "scarto": 18,
+    "label": "21a Camp. (2a Andata)",
+    "scartoPerVoto": 1.125
+   }
+  }
+ ],
+ "allTime": [
+  {
+   "pos": 1,
+   "squadra": "Piazza Affari",
+   "stagioni": 11,
+   "partite": 394,
+   "scarto": 1942,
+   "voti": 6624,
+   "vittorie": 3,
+   "scartoPerVoto": 0.293
+  },
+  {
+   "pos": 2,
+   "squadra": "Hellfire F.C.",
+   "stagioni": 11,
+   "partite": 394,
+   "scarto": 1924,
+   "voti": 6567,
+   "vittorie": 2,
+   "scartoPerVoto": 0.293
+  },
+  {
+   "pos": 3,
+   "squadra": "ChinaGhebber",
+   "stagioni": 11,
+   "partite": 394,
+   "scarto": 2030,
+   "voti": 6557,
+   "vittorie": 1,
+   "scartoPerVoto": 0.31
+  },
+  {
+   "pos": 4,
+   "squadra": "Justice League Unlimited",
+   "stagioni": 11,
+   "partite": 393,
+   "scarto": 2161.5,
+   "voti": 6902,
+   "vittorie": 0,
+   "scartoPerVoto": 0.313
+  },
+  {
+   "pos": 5,
+   "squadra": "Top Team",
+   "stagioni": 11,
+   "partite": 393,
+   "scarto": 2198.5,
+   "voti": 6970,
+   "vittorie": 2,
+   "scartoPerVoto": 0.315
+  },
+  {
+   "pos": 6,
+   "squadra": "Baroque Works",
+   "stagioni": 11,
+   "partite": 393,
+   "scarto": 2211,
+   "voti": 6975,
+   "vittorie": 1,
+   "scartoPerVoto": 0.317
+  },
+  {
+   "pos": 7,
+   "squadra": "Arro-Gandhi",
+   "stagioni": 11,
+   "partite": 394,
+   "scarto": 2154,
+   "voti": 6753,
+   "vittorie": 1,
+   "scartoPerVoto": 0.319
+  },
+  {
+   "pos": 8,
+   "squadra": "Bancomat",
+   "stagioni": 11,
+   "partite": 394,
+   "scarto": 2241,
+   "voti": 6995,
+   "vittorie": 1,
+   "scartoPerVoto": 0.32
+  },
+  {
+   "pos": 9,
+   "squadra": "Acqua Brillante",
+   "stagioni": 11,
+   "partite": 395,
+   "scarto": 2402,
+   "voti": 7055,
+   "vittorie": 0,
+   "scartoPerVoto": 0.34
+  },
+  {
+   "pos": 10,
+   "squadra": "Albanian Sniper",
+   "stagioni": 11,
+   "partite": 395,
+   "scarto": 2361.5,
+   "voti": 6949,
+   "vittorie": 0,
+   "scartoPerVoto": 0.34
+  }
+ ]
+}

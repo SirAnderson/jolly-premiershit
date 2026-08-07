@@ -16,6 +16,13 @@ franchigie.json       override manuali dell'identita delle squadre (di norma vuo
 correzioni.json       cio' che i backup non sanno: soprannomi della stessa persona,
                       nomi di squadra pre-archivio, righe dell'albo da scartare
                       o da correggere
+finanze.json          il tariffario del capitale sociale e i piazzamenti delle coppe
+                      inter-lega, che nei backup non ci sono
+tools/genera-finanze.mjs    calcola il capitale iniziale -> docs/finanze.json
+tools/genera-documenti.py   scrive i due .docx della lega da docs/finanze.json
+Top Manager/          i dati veri del Top Manager esportati da FMS, una giornata per
+                      file: dove ci sono fanno testo sul ricalcolo
+tools/top-manager.mjs       la classifica del Miglior Fantamister -> docs/top-manager.json
 ```
 
 ## Aggiungere una stagione
@@ -138,6 +145,82 @@ Scelte che vale la pena conoscere:
 - **Numero di stagione.** Nei backup 2020/21 e 2021/22 il campo `stagione` vale 12 in
   entrambi (errore nell'export originale). Ordinamenti e identificatori usano l'annata,
   che è univoca.
+
+## Il capitale sociale (pagina «Fantamilioni»)
+
+Ogni squadra parte la stagione con **260 fantamilioni dalla lega**, più quello che non ha
+speso l'anno prima, più i **ricavi dei piazzamenti**, che si incassano all'inizio della
+stagione successiva a quella in cui sono stati vinti. La regola è in `regole soldi.txt`.
+
+```bash
+node tools/top-manager.mjs         # docs/top-manager.json, serve al premio FantaMister
+node tools/genera-finanze.mjs      # docs/finanze.json, la pagina Fantamilioni
+python tools/genera-documenti.py   # i due .docx da consegnare alla lega
+```
+
+Il calcolo prende dall'archivio tutto ciò che l'archivio sa — il **riporto** è il credito
+residuo della squadra a fine mercato, i piazzamenti di campionato vengono dalla classifica
+finale, quelli di Coppa e Supercoppa Jolly dal girone `Finale` — e da `finanze.json` solo
+ciò che l'archivio non può sapere: le **coppe inter-lega** contro la Zibelliga.
+
+Tre premi non sono competizioni ma metriche di classifica, e vengono calcolati:
+
+| Premio | Come |
+|---|---|
+| Miglior Rosa | media punti **senza modificatore** più alta in campionato |
+| FantaSfiga | media punti **degli avversari** più alta — la stessa di «Fortuna del calendario» |
+| FantaMister | il primo della classifica **Top Manager** (vedi sotto) |
+
+Il metodo è stato verificato sul 2024/25, l'unica stagione con un documento dei piazzamenti
+già compilato: entrambe le classifiche riproducono le assegnazioni dichiarate dalla lega.
+
+Due limiti di regolamento, in `finanze.json` sotto `limiti`:
+
+- **Riporto massimo 80 mln.** L'eccedenza si perde. Il taglio è automatico, ma non è mai
+  silenzioso: il credito residuo vero resta scritto accanto al riporto («80 · da 83, −3»),
+  il generatore lo stampa come avviso e il documento apre con una nota che dice chi ha
+  perso quanto.
+- **Divario massimo 100 mln** fra la squadra più ricca e la più povera. Qui il generatore
+  **verifica e basta**: come rientrare nel limite (chi cede, chi riceve, quanto) è una
+  decisione della lega, non un calcolo, quindi se il divario salta viene dichiarato in
+  pagina e in testa al documento invece di essere aggiustato d'ufficio.
+
+Vale anche qui la regola del progetto: **ciò che non si sa viene dichiarato, non
+indovinato**. Un posto senza nome può esserlo per due motivi diversi, e la pagina li tiene
+distinti — la coppa vinta dall'altra lega è *assegnata* (i soldi semplicemente non entrano
+in Premiershit), il premio ancora da compilare è *in sospeso*, e il totale in sospeso è
+scritto sia in cima alla pagina sia in testa al documento.
+
+## Il Top Manager (pagina «Top Manager»)
+
+È il **Miglior Fantamister** delle regole: misura quanti fantapunti un allenatore ha
+lasciato in panchina. Per ogni squadra e ogni giornata di campionato si confrontano due
+numeri, entrambi **senza modificatore**:
+
+- i **realizzati**, cioè i fantapunti degli undici che hanno contato;
+- i **potenziali**, cioè il miglior undici componibile con *tutti* i giocatori della rosa
+  che quel giorno hanno preso voto — titolari, panchina e tribuna — su qualunque modulo
+  con 3-6 difensori, 3-6 centrocampisti e 1-3 attaccanti. Un posto che la rosa non copre
+  vale 0.
+
+La differenza è lo **scarto**, e la classifica è la somma degli scarti divisa per la somma
+dei giocatori a voto: *quanti punti hai buttato per ogni giocatore che avevi a
+disposizione*. **Più basso è meglio.** Si divide per i voti perché una giornata con mezza
+rosa a riposo offre meno scelte, e sbagliarla pesa meno.
+
+La metrica non è documentata da nessuna parte: è stata ricavata e verificata contro i dati
+veri di FMS. Se in `Top Manager/` ci sono i file `TopManagerDati<N>.php` di una stagione,
+il generatore riconosce da sé a quale appartengono (confrontando i realizzati) e **usa
+quelli** invece del proprio conto; la pagina dichiara sempre quale fonte ha usato.
+
+Le due verifiche che reggono il metodo:
+
+- sulle **326 righe su 360** del 2025/26 in cui archivio e dati FMS partono dagli stessi
+  voti, i potenziali ricalcolati coincidono **325 volte**. Le righe che divergono stanno
+  tutte sulle giornate 16 e 24, dove il backup ha meno voti di quanti ne avesse FMS;
+- i vincitori FantaMister dichiarati dalla lega per il 2023/24 sono riprodotti **tutti e
+  quattro, nell'ordine**. Gli elenchi del 2022/23 e del 2021/22 invece non tornano, e
+  nessun'altra classifica dell'archivio li spiega: restano un caso aperto.
 
 ## Sorgenti nel repository
 
